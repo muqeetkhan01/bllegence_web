@@ -54,7 +54,7 @@ const Page = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-white/15 lg:bg-gradient-to-r lg:from-black/10 lg:via-transparent lg:to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-            <img src="/vector.png" className="w-14 md:w-16" alt="App logo" />
+            <img src="/logo.png" className="w-14 md:w-16" alt="App logo" />
             <h2 className="mt-3 text-[18px] font-semibold tracking-[-0.02em] text-white md:text-[20px]">
               Bellegence
             </h2>

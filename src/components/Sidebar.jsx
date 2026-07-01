@@ -42,7 +42,7 @@ function SidebarContent({ onClose, role }) {
   return (
     <>
       <div className="mb-10 flex flex-col items-center">
-        <img src="/vector.png" alt="App logo" className="w-16" />
+        <img src="/logo.png" alt="App logo" className="w-16" />
         <p className="mt-2 text-[10px] font-semibold">Bellegence</p>
       </div>
 
