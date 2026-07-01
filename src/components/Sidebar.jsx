@@ -25,7 +25,6 @@ const sidebarConfig = {
   ],
   teacher: [
     { label: "Home", href: "/teacher-home", icon: "/icons/home.png" },
-    { label: "Students", href: "/teacher-student", icon: "/icons/modules.png" },
     { label: "FAQs", href: "/teacher-faqs", icon: "/icons/faq.png" },
     { label: "Support", href: "/teacher-support", icon: "/icons/support.png" },
   ],
@@ -43,7 +42,7 @@ function SidebarContent({ onClose, role }) {
     <>
       <div className="mb-10 flex flex-col items-center">
         <img src="/logo.png" alt="App logo" className="w-16" />
-        <p className="mt-2 text-[10px] font-semibold">Bellegence</p>
+        <p className="mt-2 text-[10px] font-semibold">Bllegence</p>
       </div>
 
       <nav className="flex flex-1 flex-col gap-4">

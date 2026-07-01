@@ -200,37 +200,54 @@ function MeetingHome({
 
   return (
     <>
-      <div className="mb-9 flex min-h-[58px] flex-col gap-3 rounded-[24px] border border-[#DCCFC3] bg-transparent px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-[28px] sm:py-[10px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
-          Teacher Meeting Bookings
-        </h2>
+   <div className="mb-9 flex flex-col gap-4 rounded-[24px] border border-[#DCCFC3] bg-transparent px-4 py-3 sm:px-[28px] sm:py-[10px]">
+  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+      Teacher Meeting Bookings
+    </h2>
 
-        <div className="flex items-center self-start rounded-full border border-[#D9D0C7] bg-[#F7F2ED] p-[3px] sm:self-auto">
-          <button
-            type="button"
-            onClick={() => setActiveTab("upcoming")}
-            className={`inline-flex h-[34px] min-w-[98px] items-center justify-center rounded-full px-4 text-[14px] font-[500] transition ${
-              activeTab === "upcoming"
-                ? "bg-[#A76B3C] text-white"
-                : "bg-transparent text-[#19162F]"
-            }`}
-          >
-            Upcoming
-          </button>
+    <div className="flex items-center gap-3">
+      <div className="flex items-center rounded-full border border-[#D9D0C7] bg-[#F7F2ED] p-[3px]">
+        <button
+          type="button"
+          onClick={() => setActiveTab("upcoming")}
+          className={`inline-flex h-[34px] min-w-[98px] items-center justify-center rounded-full px-4 text-[14px] font-[500] transition ${
+            activeTab === "upcoming"
+              ? "bg-[#A76B3C] text-white"
+              : "bg-transparent text-[#19162F]"
+          }`}
+        >
+          Upcoming
+        </button>
 
-          <button
-            type="button"
-            onClick={() => setActiveTab("previous")}
-            className={`inline-flex h-[34px] min-w-[88px] items-center justify-center rounded-full px-4 text-[14px] font-[500] transition ${
-              activeTab === "previous"
-                ? "bg-[#A76B3C] text-white"
-                : "bg-transparent text-[#19162F]"
-            }`}
-          >
-            Previous
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => setActiveTab("previous")}
+          className={`inline-flex h-[34px] min-w-[88px] items-center justify-center rounded-full px-4 text-[14px] font-[500] transition ${
+            activeTab === "previous"
+              ? "bg-[#A76B3C] text-white"
+              : "bg-transparent text-[#19162F]"
+          }`}
+        >
+          Previous
+        </button>
       </div>
+
+ 
+    </div>
+    
+  </div>
+  
+</div>
+  <div className="mb-6 flex justify-end">
+  <button
+    type="button"
+    onClick={onCreateBooking}
+    className="inline-flex h-[48px] items-center justify-center rounded-full bg-[#A76B3C] px-7 text-[15px] font-[600] text-white transition hover:bg-[#91592f]"
+  >
+    Create Booking
+  </button>
+</div>
 
       {activeTab === "upcoming" ? (
         hasUpcomingData ? (

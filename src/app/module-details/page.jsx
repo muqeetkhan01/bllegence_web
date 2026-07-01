@@ -169,18 +169,18 @@ const ModulesDetailPage = () => {
     >
       <Sidebar />
 
-      <div className="min-h-screen lg:ml-[250px]">
+      <div className="min-h-screen lg:ml-[245px]">
         <main className="px-4 py-6 sm:px-6 lg:px-9 lg:py-8">
           <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <p className="text-[16px] font-[500] leading-none text-[#7F6AAE] sm:text-[18px]">
-                Good Morning Sarah ☀️
-              </p>
+                <div>
+            <p className="text-base font-[500] mt-3.5 leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+              Good Morning Sarah ☀️
+            </p>
 
-              <h1 className="mt-[8px] text-[22px] font-[600] leading-none text-[#B27339] sm:text-[24px]">
-                Grade 2 Student
-              </h1>
-            </div>
+            <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+              Grade 2 Student
+            </h1>
+          </div>
 
             <div className="flex items-center gap-3 self-start sm:self-auto">
               <NotificationDropdown />

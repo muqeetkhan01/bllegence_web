@@ -1,184 +1,171 @@
-// src/app/teacher-home/page.jsx
+// app/students/page.jsx
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import NotificationDropdown from "@/components/Notifications";
 import Profilebutton from "@/components/Profilebutton";
-import NewEvent from "@/components/newevent";
+import StudentsDetail from "@/components/studentsdetail";
 
-const upcomingEvents = [
+const stats = [
   {
-    title: "School Event Name",
-    date: "Jun 14 · 3:00 PM",
-    type: "Type",
-    location: "Inside School",
-    grade: "1,2 3",
-    image: "/event.png",
+    icon: "/icons/total-students.png",
+    value: "120",
+    label: "Total Students",
   },
   {
-    title: "School Event Name",
-    date: "Jun 14 · 3:00 PM",
-    type: "Type",
-    location: "Inside School",
-    grade: "1,2 3",
-    image: "/event.png",
-  },
-];
-
-const newsItems = [
-  {
-    title: "New Curriculum Update Released",
-    time: "2 Hours ago",
-    description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
+    icon: "/icons/at-risk.png",
+    value: "15",
+    label: "At Risk",
   },
   {
-    title: "New Curriculum Update Released",
-    time: "2 Hours ago",
-    description:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
+    icon: "/icons/book.png",
+    value: "110",
+    label: "Total Active Today",
   },
 ];
 
-function EventCard({ item }) {
-  return (
-    <div className="w-full overflow-hidden rounded-[18px] bg-white shadow-[0_2px_10px_rgba(35,29,65,0.03)]">
-      <img
-        src={item.image}
-        alt={item.title}
-        className="h-[155px] w-full object-cover"
-      />
-
-      <div className="px-[22px] pb-[16px] pt-[12px]">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h3 className="text-[15px] font-[500] leading-[20px] text-[#231D41]">
-              {item.title}
-            </h3>
-
-            <div className="mt-[8px] flex items-center gap-[5px] text-[12px] font-[400] leading-none text-[#B8B2BA]">
-              <img
-                src="/icons/calender.png"
-                alt="calendar"
-                className="h-[12px] w-[12px] shrink-0 object-contain opacity-80"
-              />
-              <span>{item.date}</span>
-            </div>
-          </div>
-
-          <span className="mt-[6px] inline-flex h-[24px] min-w-[68px] items-center justify-center rounded-full bg-[#FAF5EC] px-[16px] text-[12px] font-[400] leading-none text-[#C8A27A]">
-            {item.type}
-          </span>
-        </div>
-
-        <div className="mt-[10px] flex items-center justify-between gap-4">
-          <p className="text-[12px] font-[400] leading-none text-[#B8B2BA]">
-            Location:{" "}
-            <span className="font-[600] text-[#A76B3C]">{item.location}</span>
-          </p>
-
-          <p className="shrink-0 text-[12px] font-[400] leading-none text-[#B8B2BA]">
-            Grade:
-            <span className="ml-[2px] font-[600] text-[#A76B3C]">
-              {item.grade}
-            </span>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function NewsCard({ item }) {
-  return (
-    <div className="w-full rounded-[14px] bg-white px-[24px] py-[20px] shadow-[0_2px_10px_rgba(35,29,65,0.03)]">
-      <div className="flex items-start justify-between gap-4">
-        <h3 className="text-[14px] font-semibold leading-none text-[#A76B3C]">
-          {item.title}
-        </h3>
-
-        <span className="shrink-0 text-[13px] font-[400] leading-none text-[#231D41]">
-          {item.time}
-        </span>
-      </div>
-
-      <p className="mt-[14px] max-w-[360px] text-[13px] font-[400] leading-[20px] text-[#8D8790]">
-        {item.description}
-      </p>
-    </div>
-  );
-}
+const students = Array.from({ length: 10 }).map((_, index) => ({
+  id: index + 1,
+  name: "Student Name",
+  grade: "Grade 2",
+  progress: "90%",
+  image: "/avatar.png",
+  summary:
+    "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966. Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+}));
 
 export default function Page() {
-  const [showNewEvent, setShowNewEvent] = useState(false);
+  const [selectedStudent, setSelectedStudent] = useState(null);
+  const studentList = useMemo(() => students, []);
 
   return (
     <div
-      className="min-h-screen bg-[#F8F0EA]"
+      className="relative min-h-screen overflow-x-hidden bg-[#F8EFE8]"
       style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
     >
       <Sidebar />
 
-      <div className="min-h-screen lg:ml-[280px]">
-        <main className="px-4 py-6 sm:px-6 lg:px-9 lg:py-8">
-          <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-            <div>
-              <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-                Good Morning Sarah ☀️
-              </p>
-               <h2 className="mt-2 text-[28px] font-semibold leading-none text-[#A76B3C] sm:text-[22px]">
-                Grade 2 Student
-              </h2>
-            </div>
+      <div className="min-h-screen lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
+        <main className="px-4 py-20 sm:px-6 lg:px-[28px] lg:py-[45px]">
+          {selectedStudent ? (
+            <StudentsDetail
+              student={selectedStudent}
+              headerTitle="Student Detail"
+            />
+          ) : (
+            <>
+              {/* Header */}
+              <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+                    Good Morning Sarah ☀️
+                  </p>
 
-            <div className="flex items-center gap-3 self-end sm:self-auto">
-              <NotificationDropdown />
-              <Profilebutton />
-            </div>
-          </header>
-
-          <div className="w-full lg:max-w-[50%]">
-            {showNewEvent ? (
-              <NewEvent />
-            ) : (
-              <>
-                <section>
-                  <h2 className="text-[22px] font-semibold leading-none text-[#231D41]">
-                    Upcoming Events
-                  </h2>
-
-                  <div className="mt-[24px] grid grid-cols-1 gap-[16px] xl:grid-cols-2 xl:gap-[20px]">
-                    {upcomingEvents.map((item, index) => (
-                      <EventCard key={index} item={item} />
-                    ))}
-                  </div>
-                </section>
-
-                <section className="mt-[48px]">
-                  <h2 className="text-[24px] font-[800] uppercase leading-none text-[#231D41]">
-                    Daily News
-                  </h2>
-
-                  <div className="mt-[22px] grid grid-cols-1 gap-[18px] xl:grid-cols-2 xl:gap-[20px]">
-                    {newsItems.map((item, index) => (
-                      <NewsCard key={index} item={item} />
-                    ))}
-                  </div>
-                </section>
-
-                <div className="mt-[56px]">
-                  <button
-                    type="button"
-                    onClick={() => setShowNewEvent(true)}
-                    className="flex h-[50px] w-[300px] max-w-full items-center justify-center rounded-full bg-[#A76B3C] text-[17px] font-[500] leading-none text-white"
-                  >
-                    Add New Event/News
-                  </button>
+                  <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+                    Grade 2 Student
+                  </h1>
                 </div>
-              </>
-            )}
-          </div>
+
+                <div className="flex items-center gap-3 self-end sm:self-auto">
+                  <NotificationDropdown />
+                  <Profilebutton />
+                </div>
+              </header>
+
+              {/* Title */}
+              <div className="mb-8">
+                <div className="flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-4 sm:px-[28px]">
+                  <h1 className="text-[22px] font-[500] leading-none text-[#19162F]">
+                    Students
+                  </h1>
+                </div>
+              </div>
+
+              {/* Stats */}
+              <div className="mt-8 flex flex-wrap gap-4 sm:gap-6">
+                {stats.map((item) => (
+                  <div
+                    key={item.label}
+                    className="h-[190px] w-full rounded-[28px] border border-[#D6CCC2] px-7 py-5 sm:w-[210px]"
+                  >
+                    <div className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-white">
+                      <img
+                        src={item.icon}
+                        alt={item.label}
+                        className="h-[22px] w-[22px] object-contain"
+                      />
+                    </div>
+
+                    <h3 className="mt-6 text-[22px] font-semibold text-[#A76B3C]">
+                      {item.value}
+                    </h3>
+
+                    <p className="text-[15px] text-[#333333]">
+                      {item.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Search */}
+              <div className="mt-12 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <h2 className="text-[22px] font-semibold text-[#20203A]">
+                  All Students
+                </h2>
+
+                <div className="flex h-[56px] w-full items-center rounded-full border border-[#A76B3C] bg-transparent px-6 lg:w-[430px]">
+                  <input
+                    placeholder="Search here..."
+                    className="flex-1 bg-transparent text-[15px] text-[#222222] outline-none placeholder:text-[#7A7A7A]"
+                  />
+                  <img
+                    src="/icons/search.png"
+                    alt="Search"
+                    className="h-6 w-6 object-contain"
+                  />
+                </div>
+              </div>
+
+              {/* Students List */}
+              <div className="mt-8 grid max-w-[1100px] grid-cols-1 gap-5 xl:grid-cols-2">
+                {studentList.map((student) => (
+                  <button
+                    key={student.id}
+                    type="button"
+                    onClick={() => setSelectedStudent(student)}
+                    className="flex items-center justify-between rounded-[24px] bg-white px-5 py-4 text-left shadow-[0_8px_35px_rgba(0,0,0,0.05)] transition-all"
+                  >
+                    <div className="flex min-w-0 items-center gap-4">
+                      <img
+                        src={student.image}
+                        alt={student.name}
+                        className="h-14 w-14 shrink-0 rounded-full object-cover"
+                      />
+
+                      <div className="min-w-0">
+                        <h3 className="truncate text-[18px] font-medium text-[#262626]">
+                          {student.name}
+                        </h3>
+                        <p className="text-[16px] text-[#A0A0A0]">
+                          {student.grade}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 text-right">
+                      <h3 className="text-[22px] font-semibold text-[#A76B3C]">
+                        {student.progress}
+                      </h3>
+                      <p className="text-[14px] text-[#B4B4B4]">
+                        Progress
+                      </p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
         </main>
       </div>
     </div>

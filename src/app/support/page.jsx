@@ -26,21 +26,24 @@ export default function Page() {
 
   return (
     <div
-      className="min-h-screen bg-[#F8EFE8]"
+      className="relative min-h-screen overflow-x-hidden bg-[#F8EFE8]"
       style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
     >
       <Sidebar />
 
-      <div className="min-h-screen lg:ml-[250px]">
-        <main className="px-4 py-6 sm:px-6 lg:px-9 lg:py-8">
-          <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="min-h-screen lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
+        <main className="px-4 py-20 sm:px-6 lg:px-[28px] lg:py-[45px]">
+          
+          {/* Header */}
+          <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+              <p className="text-base font-[500]  leading-[22px] text-[#7C6A9A] sm:text-[18px]">
                 Good Morning Sarah ☀️
               </p>
-                 <h2 className="mt-2 text-[28px] font-semibold leading-none text-[#A76B3C] sm:text-[22px]">
+
+              <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
                 Grade 2 Student
-              </h2>
+              </h1>
             </div>
 
             <div className="flex items-center gap-3 self-end sm:self-auto">
@@ -49,14 +52,18 @@ export default function Page() {
             </div>
           </header>
 
-          <div className="mb-8 flex min-h-[56px] items-center rounded-[24px] border border-[#DCCFC3] px-5 sm:px-[28px]">
+          {/* Title */}
+          <div className="mb-8 flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-4 sm:px-[28px]">
             <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
               Support
             </h2>
           </div>
 
-          <form onSubmit={handleSubmit} className="max-w-[900px]">
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="w-full max-w-[900px]">
             <div className="grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
+              
+              {/* Name */}
               <div>
                 <label className="mb-3 block text-[16px] font-[500] text-[#19162F]">
                   Name
@@ -67,10 +74,11 @@ export default function Page() {
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Enter name"
-                  className="h-[56px] w-full rounded-full bg-white px-7 text-[15px] text-[#19162F] outline-none placeholder:text-[#A7A2AB]"
+                  className="h-[54px] w-full rounded-full bg-white px-6 text-[15px] text-[#19162F] outline-none placeholder:text-[#A7A2AB] sm:h-[56px] sm:px-7"
                 />
               </div>
 
+              {/* Email */}
               <div>
                 <label className="mb-3 block text-[16px] font-[500] text-[#19162F]">
                   Email Address
@@ -81,10 +89,11 @@ export default function Page() {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="Enter email"
-                  className="h-[56px] w-full rounded-full bg-white px-7 text-[15px] text-[#19162F] outline-none placeholder:text-[#A7A2AB]"
+                  className="h-[54px] w-full rounded-full bg-white px-6 text-[15px] text-[#19162F] outline-none placeholder:text-[#A7A2AB] sm:h-[56px] sm:px-7"
                 />
               </div>
 
+              {/* Subject */}
               <div className="md:col-span-2">
                 <label className="mb-3 block text-[16px] font-[500] text-[#19162F]">
                   Subject
@@ -95,10 +104,11 @@ export default function Page() {
                   value={formData.subject}
                   onChange={handleChange}
                   placeholder="Enter subject"
-                  className="h-[56px] w-full rounded-full bg-white px-7 text-[15px] text-[#19162F] outline-none placeholder:text-[#A7A2AB]"
+                  className="h-[54px] w-full rounded-full bg-white px-6 text-[15px] text-[#19162F] outline-none placeholder:text-[#A7A2AB] sm:h-[56px] sm:px-7"
                 />
               </div>
 
+              {/* Description */}
               <div className="md:col-span-2">
                 <label className="mb-3 block text-[16px] font-[500] text-[#19162F]">
                   Description
@@ -109,14 +119,15 @@ export default function Page() {
                   onChange={handleChange}
                   placeholder="Enter description here"
                   rows={8}
-                  className="min-h-[180px] w-full resize-none rounded-[24px] bg-white px-7 py-5 text-[15px] text-[#19162F] outline-none placeholder:text-[#A7A2AB]"
+                  className="min-h-[180px] w-full resize-none rounded-[24px] bg-white px-6 py-5 text-[15px] text-[#19162F] outline-none placeholder:text-[#A7A2AB] sm:px-7"
                 />
               </div>
             </div>
 
+            {/* Button */}
             <button
               type="submit"
-              className="mt-12 inline-flex h-[45px] min-w-[200px] items-center justify-center rounded-full bg-[#A76B3C] px-10 text-[16px] font-[600] text-white transition hover:opacity-95"
+              className="mt-10 inline-flex h-[48px] w-full max-w-[220px] items-center justify-center rounded-full bg-[#A76B3C] px-10 text-[16px] font-[600] text-white transition hover:opacity-95 sm:mt-12 sm:w-auto sm:min-w-[200px]"
             >
               Send
             </button>

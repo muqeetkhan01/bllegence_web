@@ -196,7 +196,7 @@ export default function ReportPage() {
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-8">
             {achievements.map((item) => (
               <article key={item.id} className="text-center">
-                <div className="rounded-[22px] bg-white/85 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                <div className="rounded-[22px] bg-white/85 p-8 shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
                   <div className="mx-auto flex h-[66px] w-[66px] items-center justify-center rounded-[18px] bg-[#FBF3EC]">
                     <div className="relative h-8 w-8">
                       <Image

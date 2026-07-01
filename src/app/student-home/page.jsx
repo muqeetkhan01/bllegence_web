@@ -239,11 +239,12 @@ const HomePage = () => {
 
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div>
-            <p className="text-base font-[500] text-[#7C6A9A] sm:text-lg">
+           <div>
+            <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
               Good Morning Sarah ☀️
             </p>
-            <h1 className="text-xl font-[600] text-[#A46532] sm:text-2xl">
+
+            <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
               Grade 2 Student
             </h1>
           </div>
@@ -490,8 +491,8 @@ const HomePage = () => {
             <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
               {achievements.map((item) => (
                 <div key={item.label} className="text-center">
-                  <div className="flex h-[105px] items-center justify-center rounded-2xl bg-white shadow-sm">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FBF2EA]">
+                  <div className="flex h-[135px] w-[150px] items-center justify-center rounded-2xl bg-white shadow-sm">
+                    <div className="flex h-18 w-18 items-center justify-center rounded-2xl bg-[#FBF2EA]">
                       <img
                         src={item.icon}
                         alt=""
@@ -500,7 +501,7 @@ const HomePage = () => {
                     </div>
                   </div>
 
-                  <p className="mt-3 text-sm leading-tight text-[#A7A2AB]">
+                  <p className="mt-3 mr-5 text-sm leading-tight text-[#A7A2AB]">
                     {item.label}
                   </p>
                 </div>

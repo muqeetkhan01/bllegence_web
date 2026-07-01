@@ -321,7 +321,7 @@ const ProgressPage = () => {
             {quizItems.map((item, index) => (
               <div
                 key={index}
-                className="flex min-h-[58px] items-center justify-between rounded-[12px] bg-white px-[18px] shadow-sm"
+                className="flex min-h-[78px] items-center justify-between rounded-[12px] bg-white px-[18px] shadow-sm"
               >
                 <div className="flex items-center gap-[12px]">
                   <div className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#FFF6E9]">
@@ -333,10 +333,10 @@ const ProgressPage = () => {
                   </div>
 
                   <div>
-                    <h3 className="text-[10px] font-semibold leading-none text-[#19162F]">
+                    <h3 className="text-[14px] font-semibold leading-none text-[#19162F]">
                       {item.module}
                     </h3>
-                    <p className="mt-[4px] text-[10px] font-[400] leading-none text-[#A7A2AB]">
+                    <p className="mt-[4px] text-[14px] font-[400] leading-none text-[#A7A2AB]">
                       {item.topic}
                     </p>
                   </div>
@@ -359,13 +359,13 @@ const ProgressPage = () => {
             {skills.map((skill, index) => (
               <div
                 key={index}
-                className="flex min-h-[82px] flex-col items-center justify-center rounded-[14px] border border-[#E2C8B3] bg-transparent"
+                className="flex min-h-[120px] flex-col items-center justify-center rounded-[14px] border border-[#E2C8B3] bg-transparent"
               >
-                <h3 className="text-[24px] font-semibold leading-none text-[#A76B3C]">
+                <h3 className="text-[28px] font-semibold leading-none text-[#A76B3C]">
                   {skill.value}
                 </h3>
 
-                <p className="mt-[10px] whitespace-pre-line text-center text-[10px] font-[500] leading-[12px] text-[#19162F]">
+                <p className="mt-[10px] whitespace-pre-line text-center text-[14px] font-[500] leading-[12px] text-[#19162F]">
                   {skill.label}
                 </p>
               </div>
@@ -383,15 +383,15 @@ const ProgressPage = () => {
             {videoStats.map((item, index) => (
               <div
                 key={index}
-                className={`flex min-h-[58px] flex-col justify-center rounded-[12px] border border-[#E2D8CF] px-[18px] ${
+                className={`flex min-h-[75px] flex-col justify-center rounded-[12px] border border-[#E2D8CF] px-[18px] ${
                   item.active ? "bg-[#FFF6EF]" : "bg-white"
                 }`}
               >
-                <h3 className="text-[18px] font-semibold leading-none text-[#A76B3C]">
+                <h3 className="text-[24px] font-semibold leading-none text-[#A76B3C]">
                   {item.value}
                 </h3>
 
-                <p className="mt-[6px] text-[9px] font-[500] leading-none text-[#19162F]">
+                <p className="mt-[6px] text-[14px] font-[500] leading-none text-[#19162F]">
                   {item.label}
                 </p>
               </div>
@@ -438,16 +438,16 @@ const ProgressPage = () => {
                     <img
                       src={item.icon}
                       alt=""
-                      className="h-[12px] w-[12px] object-contain"
+                      className="h-[14px] w-[14px] object-contain"
                     />
                   </div>
 
                   <div>
-                    <h3 className="text-[12px] font-medium leading-none text-[#19162F]">
+                    <h3 className="text-[14px] font-medium leading-none text-[#19162F]">
                       {item.title}
                     </h3>
 
-                    <p className="mt-[5px] text-[10px] font-[400] leading-none text-[#A7A2AB]">
+                    <p className="mt-[5px] text-[12px] font-[400] leading-none text-[#A7A2AB]">
                       {item.subtitle}
                     </p>
                   </div>

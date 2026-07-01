@@ -56,7 +56,7 @@ const Page = () => {
           <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
             <img src="/logo.png" className="w-14 md:w-16" alt="App logo" />
             <h2 className="mt-3 text-[18px] font-semibold tracking-[-0.02em] text-white md:text-[20px]">
-              Bellegence
+              Bllegence
             </h2>
      
           </div>

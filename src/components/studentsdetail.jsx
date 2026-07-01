@@ -46,34 +46,40 @@ function SkillCard({ value, label, color }) {
   );
 }
 
-export default function StudentsDetail({ student, headerTitle = "Student Detail" }) {
+export default function StudentsDetail({
+  student,
+  headerTitle = "Student Detail",
+}) {
   return (
     <div>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      {/* Header (UPDATED SAME AS SUPPORT PAGE) */}
+      <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-[16px] leading-none text-[#7F6AAE] sm:text-[18px]">
+          <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
             Good Morning Sarah ☀️
           </p>
 
-          <h2 className="mt-2 text-[28px] font-semibold leading-none text-[#A76B3C] sm:text-[22px]">
+          <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
             Grade 2 Student
-          </h2>
+          </h1>
         </div>
 
-        <div className="flex items-center gap-3 self-start sm:self-auto">
+        <div className="flex items-center gap-3 self-end sm:self-auto">
           <NotificationDropdown />
           <Profilebutton />
         </div>
-      </div>
+      </header>
 
-      <div className="mt-5">
-        <div className="flex h-[62px] items-center rounded-[28px] border border-[#D6CCC2] px-6 sm:px-8">
-          <h1 className="text-[22px] font-medium text-[#222222]">
+      {/* Title (UPDATED) */}
+      <div className="mb-8">
+        <div className="flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-4 sm:px-[28px]">
+          <h1 className="text-[22px] font-[500] leading-none text-[#19162F]">
             {headerTitle}
           </h1>
         </div>
       </div>
 
+      {/* Profile */}
       <div className="mx-auto mt-[68px] flex max-w-[980px] flex-col items-center">
         <div className="h-[140px] w-[140px] overflow-hidden rounded-full border-[2px] border-[#A76B3C]">
           <img
@@ -92,7 +98,8 @@ export default function StudentsDetail({ student, headerTitle = "Student Detail"
         </p>
       </div>
 
-      <div className="mt-[46px] rounded-[24px] bg-[#A76B3C]/10 border border-[#BB8752] px-5 py-5 sm:px-7 sm:py-7">
+      {/* Summary */}
+      <div className="mt-[46px] rounded-[24px] border border-[#BB8752] bg-[#A76B3C]/10 px-5 py-5 sm:px-7 sm:py-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h3 className="text-[22px] font-semibold text-[#222222]">
@@ -107,10 +114,11 @@ export default function StudentsDetail({ student, headerTitle = "Student Detail"
 
         <p className="mt-5 max-w-[1000px] text-[16px] leading-[1.45] text-[#9A9AA6]">
           {student?.summary ||
-            "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966. Lorem Ipsum is simply dummy text of the printing and typesetting industry."}
+            "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966."}
         </p>
       </div>
 
+      {/* Skills */}
       <div className="mt-10 grid grid-cols-1 gap-10 xl:grid-cols-[1.6fr_1.1fr_0.95fr]">
         <div>
           <h3 className="text-[22px] font-semibold text-[#25213A]">
