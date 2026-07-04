@@ -4,6 +4,7 @@
 import React, { useState } from "react";
 import Sidebar from "../../components/Sidebar";
 import Profilebutton from "@/components/Profilebutton";
+import StudentWellbeingHub from "@/components/StudentWellbeingHub";
 
 const journeyCards = [
   {
@@ -266,6 +267,8 @@ const HomePage = () => {
         </header>
 
         {isNotificationsOpen && <NotificationsPanel />}
+
+        <StudentWellbeingHub />
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <section className="rounded-2xl border border-[#A76B3C] bg-[#FFF9F3] p-4 sm:p-6">
@@ -532,7 +535,7 @@ const HomePage = () => {
 
                     <p className="mt-1 flex items-center gap-1 text-xs text-[#A7A2AB]">
                       <img
-                        src="/icons/calendar.png"
+                        src="/icons/calender.png"
                         alt=""
                         className="h-3.5 w-3.5 object-contain"
                       />
@@ -555,8 +558,7 @@ const HomePage = () => {
               </p>
 
               <h3 className="max-w-[460px] pr-10 text-base font-[600] leading-snug text-[#19162F] sm:text-lg">
-                &quot;Confidence is not about being perfect. It&apos;s about
-                believing in yourself.&quot;
+                {`"Confidence is not about being perfect. It's about believing in yourself."`}
               </h3>
 
               <p className="mt-6 text-sm font-[400] text-[#A7A2AB]">
