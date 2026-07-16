@@ -1,0 +1,101 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isSuperAdmin() {
+      return signedIn() && profile().role == "super-admin";
+    }
+
+    function isSchoolAdminFor(schoolId) {
+      return signedIn() &&
+        profile().role == "school-admin" &&
+        profile().schoolId == schoolId;
+    }
+
+    function isTeacherFor(schoolId, gradeId) {
+      return signedIn() &&
+        profile().role == "teacher" &&
+        profile().schoolId == schoolId &&
+        gradeId in profile().gradeIds;
+    }
+
+    function isParentFor(schoolId, studentId) {
+      return signedIn() &&
+        profile().role == "parent" &&
+        profile().schoolId == schoolId &&
+        studentId in profile().studentIds;
+    }
+
+    function sameSchool(schoolId) {
+      return isSuperAdmin() || isSchoolAdminFor(schoolId);
+    }
+
+    match /users/{userId} {
+      allow read: if isSuperAdmin() ||
+        request.auth.uid == userId ||
+        sameSchool(resource.data.schoolId);
+      allow create, update: if isSuperAdmin() ||
+        isSchoolAdminFor(request.resource.data.schoolId);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /schools/{schoolId} {
+      allow read: if isSuperAdmin() || isSchoolAdminFor(schoolId);
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /grades/{gradeId} {
+      allow read: if sameSchool(resource.data.schoolId) ||
+        isTeacherFor(resource.data.schoolId, gradeId);
+      allow create, update: if sameSchool(request.resource.data.schoolId);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /students/{studentId} {
+      allow read: if isSuperAdmin() ||
+        isSchoolAdminFor(resource.data.schoolId) ||
+        isTeacherFor(resource.data.schoolId, resource.data.gradeId) ||
+        isParentFor(resource.data.schoolId, studentId) ||
+        request.auth.uid == studentId;
+      allow create, update: if sameSchool(request.resource.data.schoolId);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /parents/{parentId} {
+      allow read: if isSuperAdmin() ||
+        request.auth.uid == parentId ||
+        sameSchool(resource.data.schoolId);
+      allow create, update: if sameSchool(request.resource.data.schoolId);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /teacherGradeAssignments/{assignmentId} {
+      allow read: if sameSchool(resource.data.schoolId) ||
+        request.auth.uid == resource.data.teacherId;
+      allow create, update: if sameSchool(request.resource.data.schoolId);
+      allow delete: if sameSchool(resource.data.schoolId);
+    }
+
+    match /parentStudentLinks/{linkId} {
+      allow read: if sameSchool(resource.data.schoolId) ||
+        request.auth.uid == resource.data.parentId ||
+        request.auth.uid == resource.data.studentId;
+      allow create, update: if sameSchool(request.resource.data.schoolId);
+      allow delete: if sameSchool(resource.data.schoolId);
+    }
+
+    match /studentSerialCounters/{counterId} {
+      allow read: if signedIn();
+      allow create, update: if sameSchool(request.resource.data.schoolId);
+      allow delete: if isSuperAdmin();
+    }
+  }
+}

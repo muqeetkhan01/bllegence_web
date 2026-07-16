@@ -1,0 +1,12 @@
+{
+  "projects": {
+    "default": "bllegance-app"
+  },
+  "targets": {
+    "bllegance-app": {
+      "hosting": {
+        "bllegance-school": ["bllegance-school"]
+      }
+    }
+  }
+}

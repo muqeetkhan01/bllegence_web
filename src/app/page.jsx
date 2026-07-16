@@ -8,6 +8,10 @@ import InputField from "../components/ui/InputField";
 import PrimaryButton from "../components/ui/PrimaryButton";
 import SocialButton from "../components/ui/SocialButton";
 import Divider from "../components/ui/Divider";
+import StatusNotice from "../components/auth/StatusNotice";
+import { loginWithEmail } from "@/lib/auth/authService";
+import { ROLE_HOME_PATHS, USER_ROLES } from "@/lib/auth/constants.mjs";
+import { friendlyAuthError } from "@/lib/auth/errors";
 import {
   PageTitle,
   PageSubtitle,
@@ -15,21 +19,46 @@ import {
 } from "../components/ui/Typography";
 
 const roleOptions = [
-  { key: "student", label: "Student", home: "/student-home" },
-  { key: "parent", label: "Parent", home: "/parent-home" },
-  { key: "teacher", label: "Teacher", home: "/teacher-home" },
+  { key: USER_ROLES.STUDENT, label: "Student", home: "/student-home" },
+  { key: USER_ROLES.PARENT, label: "Parent", home: "/parent-home" },
+  { key: USER_ROLES.TEACHER, label: "Teacher", home: "/teacher-home" },
 ];
 
 const Page = () => {
   const router = useRouter();
-  const [selectedRole, setSelectedRole] = useState("student");
+  const [selectedRole, setSelectedRole] = useState(USER_ROLES.STUDENT);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [status, setStatus] = useState({ type: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleStaticLogin = () => {
-    const selectedRoleConfig =
-      roleOptions.find((role) => role.key === selectedRole) || roleOptions[0];
+  const handleLogin = async () => {
+    if (!email.trim()) {
+      setStatus({ type: "error", message: "Please enter your email address." });
+      return;
+    }
 
-    localStorage.setItem("userRole", selectedRoleConfig.key);
-    router.push(selectedRoleConfig.home);
+    if (!password) {
+      setStatus({ type: "error", message: "Please enter your password." });
+      return;
+    }
+
+    setIsSubmitting(true);
+    setStatus({ type: "loading", message: "Signing you in and checking access..." });
+
+    try {
+      const result = await loginWithEmail({
+        email,
+        password,
+        expectedRole: selectedRole,
+      });
+      setStatus({ type: "success", message: "Login successful. Opening your dashboard..." });
+      router.push(result.homePath || ROLE_HOME_PATHS[selectedRole]);
+    } catch (error) {
+      setStatus({ type: "error", message: friendlyAuthError(error) });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -75,6 +104,8 @@ const Page = () => {
                 type="email"
                 placeholder="johnveherl@gmail.com"
                 icon="/icons/email.png"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
                 className="h-[46px] rounded-full"
                 inputClassName="h-[46px] px-4 py-0 text-[14px] placeholder:text-[#B6B6C2]"
               />
@@ -87,6 +118,8 @@ const Page = () => {
                 placeholder="Enter your password"
                 icon="/icons/lock.png"
                 variant="filled"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
                 className="h-[46px] rounded-full"
                 inputClassName="h-[46px] px-4 py-0 text-[14px] placeholder:text-[#B6B6C2]"
                 rightIcon={
@@ -142,10 +175,13 @@ const Page = () => {
 
             <PrimaryButton
               className="mt-5 h-[44px] rounded-full text-[14px] font-semibold"
-              onClick={handleStaticLogin}
+              onClick={handleLogin}
+              disabled={isSubmitting}
             >
-              Login
+              {isSubmitting ? "Logging in..." : "Login"}
             </PrimaryButton>
+
+            <StatusNotice type={status.type}>{status.message}</StatusNotice>
 
             <p className="mt-4 text-center text-[14px] font-medium text-[#555555]">
               Don&apos;t have an account?{" "}

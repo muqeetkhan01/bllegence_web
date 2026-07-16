@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Bllegence Web
+
+Frontend app plus Firebase-backed authentication and user-management foundation.
 
 ## Getting Started
 
-First, run the development server:
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Firebase Auth Setup
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+The app uses Firebase Auth and Firestore project `bllegance-app`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+For immediate local testing, click **Open Demo Super Admin** on the login
+screen. Demo mode stores schools, grades, users, roll numbers, and parent-child
+links in browser local storage. Generated demo accounts can log in with their
+generated email and the default password below.
 
-## Learn More
+Before using `/admin`, create the first Super Admin Auth account in Firebase
+Console, then create a matching Firestore document:
 
-To learn more about Next.js, take a look at the following resources:
+Collection: `users`
+Document ID: Firebase Auth UID
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```json
+{
+  "uid": "<Firebase Auth UID>",
+  "email": "superadmin@example.com",
+  "fullName": "Super Admin",
+  "role": "super-admin",
+  "status": "active",
+  "defaultPasswordChangeRequired": false
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+After that, the Super Admin can create schools. School creation automatically
+creates the first School Admin account and generated credentials.
 
-## Deploy on Vercel
+## Auth Model
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `schools`: one record per school.
+- `grades`: school-scoped grades/classes.
+- `users`: all login profiles with role and school scope.
+- `students`: student records keyed by student Auth UID.
+- `parents`: parent records keyed by parent Auth UID.
+- `teacherGradeAssignments`: many-to-many teacher-grade links.
+- `parentStudentLinks`: many-to-many parent-student links.
+- `studentSerialCounters`: transactional roll-number counters per school/grade.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Checks
+
+```bash
+npm run lint
+npm test
+npm run build
+```

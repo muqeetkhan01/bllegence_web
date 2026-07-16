@@ -3,7 +3,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/components/auth/AuthProvider";
+import { ROLE_HOME_PATHS, USER_ROLES } from "@/lib/auth/constants.mjs";
 
 const sidebarConfig = {
   parent: [
@@ -34,7 +36,14 @@ function getSidebarItems(role) {
   return sidebarConfig[role] || sidebarConfig.student;
 }
 
-function SidebarContent({ onClose, role }) {
+function getExpectedRole(pathname) {
+  if (pathname.startsWith("/parent-")) return USER_ROLES.PARENT;
+  if (pathname.startsWith("/teacher-")) return USER_ROLES.TEACHER;
+  if (pathname === "/profile") return null;
+  return USER_ROLES.STUDENT;
+}
+
+function SidebarContent({ onClose, role, onLogout }) {
   const pathname = usePathname();
   const sidebarItems = useMemo(() => getSidebarItems(role), [role]);
 
@@ -76,35 +85,58 @@ function SidebarContent({ onClose, role }) {
         })}
       </nav>
 
-      <Link
-        href="/"
-        onClick={() => {
-          localStorage.removeItem("userRole");
+      <button
+        type="button"
+        onClick={async () => {
+          await onLogout?.();
           onClose?.();
         }}
         className="mt-auto flex h-9 items-center justify-center rounded-full bg-white/15 text-sm font-bold text-white transition hover:bg-white/25"
       >
         Logout
-      </Link>
+      </button>
     </>
   );
 }
 
 export default function Sidebar({ role: roleProp }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [role, setRole] = useState(roleProp || "student");
+  const pathname = usePathname();
+  const router = useRouter();
+  const { firebaseUser, profile, isAuthLoading, logout } = useAuth();
+  const role = useMemo(() => {
+    if (roleProp) return roleProp;
+    if (profile?.role && sidebarConfig[profile.role]) return profile.role;
+    if (typeof window !== "undefined") {
+      const storedRole = localStorage.getItem("userRole");
+      if (storedRole && sidebarConfig[storedRole]) return storedRole;
+    }
+    return "student";
+  }, [profile, roleProp]);
 
   useEffect(() => {
-    if (roleProp) {
-      setRole(roleProp);
+    if (isAuthLoading) return;
+
+    if ((!firebaseUser && !profile?.isDemo) || !profile) {
+      router.replace("/");
       return;
     }
 
-    const storedRole = localStorage.getItem("userRole");
-    if (storedRole && sidebarConfig[storedRole]) {
-      setRole(storedRole);
+    if (profile.role === USER_ROLES.SUPER_ADMIN || profile.role === USER_ROLES.SCHOOL_ADMIN) {
+      router.replace("/");
+      return;
     }
-  }, [roleProp]);
+
+    const expectedRole = getExpectedRole(pathname);
+    if (expectedRole && profile.role !== expectedRole) {
+      router.replace(ROLE_HOME_PATHS[profile.role] || "/");
+    }
+  }, [firebaseUser, isAuthLoading, pathname, profile, router]);
+
+  const handleLogout = async () => {
+    await logout();
+    router.push("/");
+  };
 
   return (
     <>
@@ -118,7 +150,7 @@ export default function Sidebar({ role: roleProp }) {
       </button>
 
       <aside className="fixed left-[28px] top-[45px] z-50 hidden h-[calc(100vh-90px)] w-[225px] shrink-0 flex-col rounded-[24.53px] bg-[#A76B3C] px-4 py-10 text-white lg:flex">
-        <SidebarContent role={role} />
+        <SidebarContent role={role} onLogout={handleLogout} />
       </aside>
 
       <div
@@ -142,7 +174,11 @@ export default function Sidebar({ role: roleProp }) {
           ×
         </button>
 
-        <SidebarContent role={role} onClose={() => setIsOpen(false)} />
+        <SidebarContent
+          role={role}
+          onClose={() => setIsOpen(false)}
+          onLogout={handleLogout}
+        />
       </aside>
     </>
   );
