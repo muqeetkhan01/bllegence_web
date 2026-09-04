@@ -11,6 +11,7 @@ import ParentConfirmedBooking from "@/components/parent-confirmedbooking";
 import ParentChangeDate from "@/components/parentchangedate";
 import ParentRequestSent from "@/components/parent-requestsent";
 import ParentConfirmBooking from "@/components/parent-confirm-Booking";
+import { useLearningData } from "@/lib/useLearningData";
 
 const showUpcomingData = true;
 const showPreviousData = true;
@@ -273,6 +274,7 @@ export default function Page() {
   const [activeTab, setActiveTab] = useState("upcoming");
   const [view, setView] = useState("home");
   const [selectedBooking, setSelectedBooking] = useState(null);
+  const learning = useLearningData();
 
   const handleOpenConfirmedBooking = (item) => {
     setSelectedBooking(item.details || null);
@@ -300,10 +302,10 @@ export default function Page() {
         <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-              Good Morning Sarah ☀️
+              Good Morning {learning.greetingName}
             </p>
             <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-              Grade 2 Student
+              {learning.gradeLabel || "Student"}
             </h1>
           </div>
 

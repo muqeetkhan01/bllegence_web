@@ -3,38 +3,26 @@
 
 import React from "react";
 
-const scoreStats = [
-  {
-    value: "8/10",
-    label: "MCQs Correct",
-  },
-  {
-    value: "30 Min",
-    label: "Time Taken",
-  },
-];
+const QuizResult = ({ result, onBackToModule }) => {
+  const scorePercent = Number(result?.scorePercent || 0);
+  const passingScore = Number(result?.passingScore || 70);
+  const passed = scorePercent >= passingScore;
+  const scoreStats = [
+    {
+      value: `${result?.correctAnswers || 0}/${result?.totalQuestions || 0}`,
+      label: "MCQs Correct",
+    },
+    {
+      value: result?.quiz?.duration || "Self paced",
+      label: "Time",
+    },
+  ];
+  const categoryStats = result?.categoryStats?.length
+    ? result.categoryStats
+    : [{ label: "Module", correct: result?.correctAnswers || 0, total: result?.totalQuestions || 0 }];
 
-const categoryStats = [
-  {
-    value: "2/2",
-    label: "Vocabulary",
-  },
-  {
-    value: "3/4",
-    label: "Concept Application",
-  },
-  {
-    value: "3/4",
-    label: "Critical Thinking",
-  },
-];
-
-const QuizResult = ({ onBackToModule }) => {
   return (
-    <div
-      className="w-full"
-      style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
-    >
+    <div className="w-full" style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}>
       <div className="mb-[64px] flex min-h-[56px] items-center rounded-[24px] border border-[#D8CFC7] bg-transparent px-[30px]">
         <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
           Quiz Details
@@ -44,7 +32,7 @@ const QuizResult = ({ onBackToModule }) => {
       <section className="flex flex-col items-center">
         <div className="flex h-[180px] w-[180px] flex-col items-center justify-center rounded-full border border-[#A76B3C]">
           <h1 className="text-[34px] font-[500] leading-none text-[#A46532]">
-            80%
+            {scorePercent}%
           </h1>
 
           <p className="mt-[14px] text-[15px] font-[400] leading-none text-[#8D878F]">
@@ -52,8 +40,8 @@ const QuizResult = ({ onBackToModule }) => {
           </p>
         </div>
 
-        <div className="mt-[22px] flex h-[34px] min-w-[102px] items-center justify-center rounded-full bg-[#39D39F] px-[28px] text-[14px] font-[600] leading-none text-white">
-          Pass
+        <div className={`mt-[22px] flex h-[34px] min-w-[102px] items-center justify-center rounded-full px-[28px] text-[14px] font-[600] leading-none text-white ${passed ? "bg-[#39D39F]" : "bg-[#D9534F]"}`}>
+          {passed ? "Pass" : "Review"}
         </div>
 
         <div className="mt-[50px] grid w-full max-w-[485px] grid-cols-1 gap-[20px] sm:grid-cols-2">
@@ -80,7 +68,7 @@ const QuizResult = ({ onBackToModule }) => {
               className="flex min-h-[104px] flex-col items-center justify-center rounded-[14px] border border-[#E2C8B3] bg-transparent px-4"
             >
               <h3 className="text-[28px] font-[600] leading-none text-[#A46532]">
-                {item.value}
+                {item.correct}/{item.total}
               </h3>
 
               <p className="mt-[12px] text-center text-[12px] font-[400] leading-none text-[#19162F]">

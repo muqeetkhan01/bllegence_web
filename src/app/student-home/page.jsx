@@ -2,30 +2,12 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Sidebar from "../../components/Sidebar";
 import Profilebutton from "@/components/Profilebutton";
 import StudentWellbeingHub from "@/components/StudentWellbeingHub";
-
-const journeyCards = [
-  {
-    number: "01",
-    title: "Introduction to Self-Awareness",
-    score: "90%",
-    icon: "/icons/book.png",
-  },
-  {
-    number: "02",
-    title: "The Power of mindset",
-    score: "88%",
-    icon: "/icons/book.png",
-  },
-  {
-    number: "03",
-    title: "Emotional Intelligence",
-    score: "95%",
-    icon: "/icons/book.png",
-  },
-];
+import { LearningStatus } from "@/components/LearningDataControls";
+import { useLearningData } from "@/lib/useLearningData";
 
 const achievements = [
   {
@@ -43,24 +25,6 @@ const achievements = [
   {
     icon: "/icons/crown.png",
     label: "Mind Master",
-  },
-];
-
-const stats = [
-  {
-    icon: "/icons/book.png",
-    value: "4/12",
-    label: "Completed",
-  },
-  {
-    icon: "/icons/star.png",
-    value: "84%",
-    label: "Avg Score",
-  },
-  {
-    icon: "/icons/fire.png",
-    value: "7 Days",
-    label: "Streak",
   },
 ];
 
@@ -228,8 +192,12 @@ const HomePage = () => {
   const [activityRange, setActivityRange] = useState("week");
   const [isActivityOpen, setIsActivityOpen] = useState(false);
   const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
+  const learning = useLearningData();
 
   const currentActivity = activityData[activityRange];
+  const activeModule = learning.activeModule;
+  const activeProgress = learning.moduleProgress(activeModule);
+  const journeyModules = learning.modules.slice(0, 3);
 
   return (
     <main
@@ -242,11 +210,11 @@ const HomePage = () => {
         <header className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
            <div>
             <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-              Good Morning Sarah ☀️
+              Good Morning {learning.greetingName}
             </p>
 
             <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-              Grade 2 Student
+              {learning.gradeLabel || "Student"}
             </h1>
           </div>
 
@@ -269,6 +237,7 @@ const HomePage = () => {
         {isNotificationsOpen && <NotificationsPanel />}
 
         <StudentWellbeingHub />
+        <LearningStatus status={learning.status} />
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <section className="rounded-2xl border border-[#A76B3C] bg-[#FFF9F3] p-4 sm:p-6">
@@ -276,41 +245,50 @@ const HomePage = () => {
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <span className="rounded-full bg-[#FBF6EE] px-4 py-2 text-xs font-[400] text-[#A76B3C] sm:text-sm">
-                    Module 4 of 12 - In Progress
+                    {activeModule
+                      ? `Module ${learning.moduleNumber(activeModule, 0)} of ${learning.modules.length} - ${
+                          activeProgress >= 100 ? "Completed" : "In Progress"
+                        }`
+                      : "No module assigned"}
                   </span>
 
                   <h2 className="mt-5 text-xl font-[600] text-[#19162F] sm:text-2xl">
-                    Building Confidence
+                    {activeModule?.title || "Assigned modules will appear here"}
                   </h2>
 
                   <p className="mt-1 text-sm font-[400] text-[#A5A0AA]">
-                    Life Skills · Intermediate Level
+                    {activeModule
+                      ? `${activeModule.lessonCount || 0} lessons · ${activeModule.estimatedTime || "Self paced"}`
+                      : "Ask your admin to assign a module."}
                   </p>
                 </div>
 
-                <button className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#A76B3C] sm:h-14 sm:w-14">
+                <Link
+                  href={activeModule ? `/module-details?moduleId=${activeModule.id}` : "/modules"}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#A76B3C] sm:h-14 sm:w-14"
+                >
                   <img
                     src="/icons/arrow-up-right.png"
                     alt="Open module"
                     className="h-6 w-6 object-contain"
                   />
-                </button>
+                </Link>
               </div>
 
               <div className="mt-6">
                 <div className="mb-2 flex justify-between text-sm font-[400] text-[#A76B3C]">
                   <span>Progress</span>
-                  <span>60%</span>
+                  <span>{activeProgress}%</span>
                 </div>
 
                 <div className="h-2 rounded-full bg-[#FFF0D9]">
-                  <div className="h-full w-[60%] rounded-full bg-[#A76B3C]" />
+                  <div className="h-full rounded-full bg-[#A76B3C]" style={{ width: `${activeProgress}%` }} />
                 </div>
               </div>
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {stats.map((item) => (
+              {learning.stats.map((item) => (
                 <div
                   key={item.label}
                   className="rounded-2xl border border-[#E2C8B3] bg-[#FFF9F3] p-5"
@@ -438,25 +416,26 @@ const HomePage = () => {
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {journeyCards.map((card) => (
-                <div
-                  key={card.number}
+              {journeyModules.map((module, index) => (
+                <Link
+                  key={module.id}
+                  href={`/module-details?moduleId=${module.id}`}
                   className="min-h-[150px] rounded-2xl bg-white p-5 shadow-sm"
                 >
                   <div className="mb-6 flex items-center justify-between">
                     <span className="rounded-full bg-[#FBF6EE] px-3 py-2 text-sm text-[#A76B3C]">
-                      {card.number}
+                      {learning.moduleNumber(module, index)}
                     </span>
 
                     <img
-                      src={card.icon}
+                      src={module.coverImageUrl || "/icons/book.png"}
                       alt=""
-                      className="h-5 w-5 object-contain"
+                      className="h-5 w-5 rounded-full object-cover"
                     />
                   </div>
 
                   <h3 className="text-sm font-bold leading-tight text-[#19162F]">
-                    {card.title}
+                    {module.title}
                   </h3>
 
                   <p className="mt-3 flex items-center gap-1 text-sm text-[#A7A2AB]">
@@ -465,10 +444,15 @@ const HomePage = () => {
                       alt=""
                       className="h-4 w-4 object-contain"
                     />
-                    {card.score}
+                    {learning.moduleProgress(module)}%
                   </p>
-                </div>
+                </Link>
               ))}
+              {!journeyModules.length && learning.status.type !== "loading" ? (
+                <div className="rounded-2xl bg-white p-5 text-sm font-semibold text-[#7C6A9A] shadow-sm">
+                  No assigned modules yet.
+                </div>
+              ) : null}
             </div>
           </section>
 

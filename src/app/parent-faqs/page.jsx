@@ -5,6 +5,7 @@ import React, { useMemo, useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import NotificationDropdown from "@/components/Notifications";
 import Profilebutton from "@/components/Profilebutton";
+import { useLearningData } from "@/lib/useLearningData";
 
 const faqs = [
   {
@@ -84,6 +85,7 @@ function FaqItem({ faq, isOpen, onToggle }) {
 export default function Page() {
   const [openIndex, setOpenIndex] = useState(0);
   const [search, setSearch] = useState("");
+  const learning = useLearningData();
 
   const filteredFaqs = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -108,10 +110,10 @@ export default function Page() {
         <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-              Good Morning Sarah ☀️
+              Good Morning {learning.greetingName}
             </p>
             <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-              Grade 2 Student
+              {learning.gradeLabel || "Student"}
             </h1>
           </div>
 

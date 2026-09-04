@@ -7,13 +7,8 @@ import Sidebar from "@/components/Sidebar";
 import NotificationDropdown from "@/components/Notifications";
 import Profilebutton from "@/components/Profilebutton";
 import ParentModuleDetails from "@/components/parent-module-details";
-
-const completedModules = Array.from({ length: 6 }, (_, index) => ({
-  id: index + 1,
-  number: "01",
-  title: "Introduction to\nSelf-Awareness",
-  score: "90%",
-}));
+import { ChildSelector, LearningStatus } from "@/components/LearningDataControls";
+import { useLearningData } from "@/lib/useLearningData";
 
 const masteryStats = [
   { value: "80%", label: "Vocabulary" },
@@ -23,11 +18,18 @@ const masteryStats = [
 
 export default function ProgressPage() {
   const [selectedModule, setSelectedModule] = useState(null);
+  const learning = useLearningData();
+  const activeModule = learning.activeModule;
+  const activeProgress = learning.moduleProgress(activeModule);
+  const moduleCards = learning.modules.length
+    ? learning.modules
+    : [];
 
   if (selectedModule) {
     return (
       <ParentModuleDetails
         module={selectedModule}
+        learning={learning}
         onBack={() => setSelectedModule(null)}
       />
     );
@@ -44,14 +46,22 @@ export default function ProgressPage() {
         <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-              Good Morning Sarah ☀️
+              Good Morning {learning.greetingName}
             </p>
             <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-              Grade 2 Student
+              {learning.displayName}
             </h1>
+            <p className="mt-1 text-sm font-medium text-[#7C6A9A]">
+              {learning.gradeLabel || "Student"}
+            </p>
           </div>
 
           <div className="flex items-center gap-3 self-end sm:self-auto">
+            <ChildSelector
+              childrenProfiles={learning.children}
+              selectedChildId={learning.selectedChildId}
+              onChange={learning.setSelectedChild}
+            />
             <NotificationDropdown />
             <Profilebutton />
           </div>
@@ -63,14 +73,18 @@ export default function ProgressPage() {
           </h2>
         </div>
 
+        <LearningStatus status={learning.status} />
+
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,0.96fr)_minmax(520px,1.04fr)]">
           <section className="rounded-[24px] bg-white/70 p-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)] sm:p-6">
             <h3 className="text-[28px] font-[600] leading-[34px] text-[#19162F]">
-              Building Confidence
+              {activeModule?.title || "Assigned modules will appear here"}
             </h3>
 
             <p className="mt-2 text-[16px] font-[400] leading-[22px] text-[#A6A0AC]">
-              Module 4 from 12
+              {activeModule
+                ? `Module ${learning.moduleNumber(activeModule, 0)} from ${learning.modules.length}`
+                : "No assigned module"}
             </p>
 
             <div className="mt-6">
@@ -79,12 +93,12 @@ export default function ProgressPage() {
                   Progress
                 </span>
                 <span className="text-[15px] font-[500] text-[#A76B3C]">
-                  60%
+                  {activeProgress}%
                 </span>
               </div>
 
               <div className="h-[10px] rounded-full bg-[#F2E7CF]">
-                <div className="h-[10px] w-[36%] rounded-full bg-[#A76B3C]" />
+                <div className="h-[10px] rounded-full bg-[#A76B3C]" style={{ width: `${activeProgress}%` }} />
               </div>
             </div>
 
@@ -108,16 +122,16 @@ export default function ProgressPage() {
 
                   <div>
                     <p className="text-[20px] font-[500] leading-none text-[#19162F]">
-                      Module 1
+                      {activeModule ? `Module ${learning.moduleNumber(activeModule, 0)}` : "No module"}
                     </p>
                     <p className="mt-2 text-[14px] font-[400] leading-none text-[#A6A0AC]">
-                      Self awareness
+                      {activeModule?.title || "No quiz recorded yet"}
                     </p>
                   </div>
                 </div>
 
                 <div className="text-[24px] font-[600] text-[#A76B3C] sm:text-[28px]">
-                  90%
+                  {Number(activeModule?.scorePercent ?? activeModule?.averageScore ?? activeProgress) || 0}%
                 </div>
               </div>
             </div>
@@ -147,11 +161,11 @@ export default function ProgressPage() {
 
           <section>
             <h3 className="mb-5 text-[24px] font-[600] leading-[30px] text-[#A76B3C]">
-              Completed Modules
+              Assigned Modules
             </h3>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {completedModules.map((module) => (
+              {moduleCards.map((module, index) => (
                 <button
                   key={module.id}
                   type="button"
@@ -160,7 +174,7 @@ export default function ProgressPage() {
                 >
                   <div className="mb-8 flex items-start justify-between">
                     <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#E5D7CC] bg-[#F7F0E9] text-[20px] font-[500] text-[#A76B3C]">
-                      {module.number}
+                      {learning.moduleNumber(module, index)}
                     </div>
 
                     <div className="relative h-7 w-7 opacity-70">
@@ -187,11 +201,16 @@ export default function ProgressPage() {
                       />
                     </div>
                     <span className="text-[16px] font-[400] text-[#9E99A5]">
-                      {module.score}
+                      {learning.moduleProgress(module)}%
                     </span>
                   </div>
                 </button>
               ))}
+              {!moduleCards.length && learning.status.type !== "loading" ? (
+                <div className="rounded-[24px] bg-white/70 p-6 text-sm font-semibold text-[#7C6A9A] shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                  No assigned modules found for this child.
+                </div>
+              ) : null}
             </div>
           </section>
         </div>

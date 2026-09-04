@@ -10,6 +10,7 @@ import NewChat from "@/components/Newchat";
 import Previouschat from "@/components/Previouschat";
 import SmartCoachTabs from "@/components/SmartCoachTabs";
 import Profilebutton from "@/components/Profilebutton";
+import { useLearningData } from "@/lib/useLearningData";
 
 const suggestions = [
   {
@@ -113,6 +114,7 @@ const SmartCoachSuggestions = ({ onOpenChat }) => {
 
 const SmartCoachPage = () => {
   const [activeTab, setActiveTab] = useState("suggestions");
+  const learning = useLearningData();
 
   const handleTabChange = (tab) => {
     setActiveTab(tab);
@@ -129,11 +131,11 @@ const SmartCoachPage = () => {
         <header className="mb-[18px] flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-              Good Morning Sarah ☀️
+              Good Morning {learning.greetingName}
             </p>
 
             <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-              Grade 2 Student
+              {learning.gradeLabel || "Student"}
             </h1>
           </div>
 

@@ -6,12 +6,8 @@ import Image from "next/image";
 import Sidebar from "@/components/Sidebar";
 import NotificationDropdown from "@/components/Notifications";
 import Profilebutton from "@/components/Profilebutton";
-
-const passedQuizzes = [
-  { id: 1, module: "Module 1", subtitle: "Self awareness", score: "90%" },
-  { id: 2, module: "Module 2", subtitle: "Self awareness", score: "90%" },
-  { id: 3, module: "Module 2", subtitle: "Self awareness", score: "90%" },
-];
+import { ChildSelector, LearningStatus } from "@/components/LearningDataControls";
+import { useLearningData } from "@/lib/useLearningData";
 
 const improvedAreas = [
   { id: 1, value: "80%", label: "Vocabulary" },
@@ -64,6 +60,14 @@ const timelineItems = [
 ];
 
 export default function ReportPage() {
+  const learning = useLearningData();
+  const passedQuizzes = learning.modules.slice(0, 3).map((module, index) => ({
+    id: module.id,
+    module: `Module ${learning.moduleNumber(module, index)}`,
+    subtitle: module.title,
+    score: `${Number(module.scorePercent ?? module.averageScore ?? module.score ?? learning.moduleProgress(module)) || 0}%`,
+  }));
+
   return (
     <main
       className="relative min-h-screen overflow-x-hidden bg-[#F8EFE8] px-4 py-20 sm:px-6 lg:px-[28px] lg:py-[45px]"
@@ -75,14 +79,22 @@ export default function ReportPage() {
         <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-              Good Morning Sarah ☀️
+              Good Morning {learning.greetingName}
             </p>
             <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-              Grade 2 Student
+              {learning.displayName}
             </h1>
+            <p className="mt-1 text-sm font-medium text-[#7C6A9A]">
+              {learning.gradeLabel || "Student"}
+            </p>
           </div>
 
           <div className="flex items-center gap-3 self-end sm:self-auto">
+            <ChildSelector
+              childrenProfiles={learning.children}
+              selectedChildId={learning.selectedChildId}
+              onChange={learning.setSelectedChild}
+            />
             <NotificationDropdown />
             <Profilebutton />
           </div>
@@ -101,6 +113,8 @@ export default function ReportPage() {
             <span className="text-[12px]">⌄</span>
           </button>
         </div>
+
+        <LearningStatus status={learning.status} />
 
         <section>
           <h3 className="mb-4 text-[24px] font-semibold leading-[30px] text-[#19162F]">
@@ -140,6 +154,11 @@ export default function ReportPage() {
                 </div>
               </article>
             ))}
+            {!passedQuizzes.length && learning.status.type !== "loading" ? (
+              <div className="rounded-[22px] bg-white/85 px-5 py-5 text-sm font-semibold text-[#7C6A9A] shadow-[0_2px_10px_rgba(0,0,0,0.02)] xl:col-span-3">
+                No quiz results have been recorded for this child yet.
+              </div>
+            ) : null}
           </div>
         </section>
 

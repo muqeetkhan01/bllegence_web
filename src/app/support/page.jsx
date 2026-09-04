@@ -5,8 +5,10 @@ import React, { useState } from "react";
 import Sidebar from "@/components/Sidebar";
 import NotificationDropdown from "@/components/Notifications";
 import Profilebutton from "@/components/Profilebutton";
+import { useLearningData } from "@/lib/useLearningData";
 
 export default function Page() {
+  const learning = useLearningData();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -38,11 +40,11 @@ export default function Page() {
           <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <p className="text-base font-[500]  leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-                Good Morning Sarah ☀️
+                Good Morning {learning.greetingName}
               </p>
 
               <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-                Grade 2 Student
+                {learning.gradeLabel || "Student"}
               </h1>
             </div>
 

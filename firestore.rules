@@ -38,22 +38,85 @@ service cloud.firestore {
       return isSuperAdmin() || isSchoolAdminFor(schoolId);
     }
 
+    function belongsToSchool(schoolId) {
+      return signedIn() && profile().schoolId == schoolId;
+    }
+
+    function isParentOrTeacher() {
+      return signedIn() && profile().role in ["parent", "teacher"];
+    }
+
+    function onlyUpdates(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    function progressStudent(progressData) {
+      return get(/databases/$(database)/documents/students/$(progressData.studentId)).data;
+    }
+
+    function linkStudent(linkData) {
+      return get(/databases/$(database)/documents/students/$(linkData.studentId)).data;
+    }
+
+    function canReadStudentProgress(progressData) {
+      let student = progressStudent(progressData);
+      return isSuperAdmin() ||
+        (signedIn() && request.auth.uid == progressData.studentId) ||
+        isSchoolAdminFor(student.schoolId) ||
+        isTeacherFor(student.schoolId, student.gradeId) ||
+        isParentFor(student.schoolId, progressData.studentId);
+    }
+
+    function isChessPlayer(roomData) {
+      return signedIn() &&
+        (roomData.whiteUserId == request.auth.uid ||
+          roomData.blackUserId == request.auth.uid);
+    }
+
+    function isJoiningChessRoom() {
+      return signedIn() &&
+        resource.data.blackUserId == "" &&
+        request.resource.data.whiteUserId == resource.data.whiteUserId &&
+        request.resource.data.blackUserId == request.auth.uid;
+    }
+
+    function canReadLearningSummary(summaryData) {
+      return isSuperAdmin() ||
+        (signedIn() && request.auth.uid == summaryData.teacherId) ||
+        (signedIn() && request.auth.uid == summaryData.studentId) ||
+        (signedIn() && request.auth.uid in summaryData.parentIds);
+    }
+
     match /users/{userId} {
       allow read: if isSuperAdmin() ||
         request.auth.uid == userId ||
         sameSchool(resource.data.schoolId);
-      allow create, update: if isSuperAdmin() ||
+      allow create: if isSuperAdmin() ||
+        (signedIn() &&
+          request.auth.uid == userId &&
+          request.resource.data.role in ["student", "parent", "teacher"]) ||
+        isSchoolAdminFor(request.resource.data.schoolId);
+      allow update: if isSuperAdmin() ||
+        request.auth.uid == userId ||
         isSchoolAdminFor(request.resource.data.schoolId);
       allow delete: if isSuperAdmin();
+
+      match /gameStats/{gameId} {
+        allow read, create, update: if isSuperAdmin() ||
+          (signedIn() && request.auth.uid == userId);
+        allow delete: if isSuperAdmin() ||
+          (signedIn() && request.auth.uid == userId);
+      }
     }
 
     match /schools/{schoolId} {
-      allow read: if isSuperAdmin() || isSchoolAdminFor(schoolId);
+      allow read: if true;
       allow create, update, delete: if isSuperAdmin();
     }
 
     match /grades/{gradeId} {
-      allow read: if sameSchool(resource.data.schoolId) ||
+      allow read: if true ||
+        sameSchool(resource.data.schoolId) ||
         isTeacherFor(resource.data.schoolId, gradeId);
       allow create, update: if sameSchool(request.resource.data.schoolId);
       allow delete: if isSuperAdmin();
@@ -65,7 +128,25 @@ service cloud.firestore {
         isTeacherFor(resource.data.schoolId, resource.data.gradeId) ||
         isParentFor(resource.data.schoolId, studentId) ||
         request.auth.uid == studentId;
-      allow create, update: if sameSchool(request.resource.data.schoolId);
+      allow create: if sameSchool(request.resource.data.schoolId) ||
+        (signedIn() &&
+          request.auth.uid == studentId &&
+          request.resource.data.role == "student");
+      allow update: if sameSchool(request.resource.data.schoolId) ||
+        request.auth.uid == studentId;
+      allow delete: if isSuperAdmin();
+    }
+
+    match /teachers/{teacherId} {
+      allow read: if isSuperAdmin() ||
+        sameSchool(resource.data.schoolId) ||
+        request.auth.uid == teacherId;
+      allow create: if sameSchool(request.resource.data.schoolId) ||
+        (signedIn() &&
+          request.auth.uid == teacherId &&
+          request.resource.data.role == "teacher");
+      allow update: if sameSchool(request.resource.data.schoolId) ||
+        request.auth.uid == teacherId;
       allow delete: if isSuperAdmin();
     }
 
@@ -73,29 +154,199 @@ service cloud.firestore {
       allow read: if isSuperAdmin() ||
         request.auth.uid == parentId ||
         sameSchool(resource.data.schoolId);
-      allow create, update: if sameSchool(request.resource.data.schoolId);
+      allow create: if sameSchool(request.resource.data.schoolId) ||
+        (signedIn() &&
+          request.auth.uid == parentId &&
+          request.resource.data.role == "parent");
+      allow update: if sameSchool(request.resource.data.schoolId) ||
+        request.auth.uid == parentId;
       allow delete: if isSuperAdmin();
     }
 
     match /teacherGradeAssignments/{assignmentId} {
       allow read: if sameSchool(resource.data.schoolId) ||
         request.auth.uid == resource.data.teacherId;
-      allow create, update: if sameSchool(request.resource.data.schoolId);
+      allow create, update: if sameSchool(request.resource.data.schoolId) ||
+        request.auth.uid == request.resource.data.teacherId;
       allow delete: if sameSchool(resource.data.schoolId);
     }
 
     match /parentStudentLinks/{linkId} {
       allow read: if sameSchool(resource.data.schoolId) ||
         request.auth.uid == resource.data.parentId ||
-        request.auth.uid == resource.data.studentId;
-      allow create, update: if sameSchool(request.resource.data.schoolId);
+        request.auth.uid == resource.data.studentId ||
+        isTeacherFor(linkStudent(resource.data).schoolId, linkStudent(resource.data).gradeId);
+      allow create, update: if sameSchool(request.resource.data.schoolId) ||
+        request.auth.uid == request.resource.data.parentId;
       allow delete: if sameSchool(resource.data.schoolId);
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isSuperAdmin() ||
+        (signedIn() && request.auth.uid == resource.data.recipientId);
+      allow create: if signedIn() &&
+        request.resource.data.createdBy == request.auth.uid;
+      allow update: if isSuperAdmin() ||
+        ((signedIn() && request.auth.uid == resource.data.recipientId) &&
+          onlyUpdates(["isRead", "updatedAt"]));
+      allow delete: if isSuperAdmin() ||
+        (signedIn() && request.auth.uid == resource.data.recipientId);
+    }
+
+    match /learningSummaries/{summaryId} {
+      allow read: if canReadLearningSummary(resource.data);
+      allow create: if signedIn() &&
+        profile().role == "teacher" &&
+        request.resource.data.teacherId == request.auth.uid &&
+        isTeacherFor(request.resource.data.schoolId, request.resource.data.gradeId);
+      allow update, delete: if isSuperAdmin() ||
+        (signedIn() && request.auth.uid == resource.data.teacherId);
+    }
+
+    match /studentRollLookups/{lookupId} {
+      allow read: if signedIn();
+      allow create: if isSuperAdmin() ||
+        isSchoolAdminFor(request.resource.data.schoolId) ||
+        (signedIn() && request.auth.uid == request.resource.data.studentId);
+      allow update, delete: if isSuperAdmin() || isSchoolAdminFor(resource.data.schoolId);
     }
 
     match /studentSerialCounters/{counterId} {
       allow read: if signedIn();
       allow create, update: if sameSchool(request.resource.data.schoolId);
       allow delete: if isSuperAdmin();
+    }
+
+    match /modules/{moduleId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /moduleAssignments/{assignmentId} {
+      allow read: if isSuperAdmin() || belongsToSchool(resource.data.schoolId);
+      allow create, update: if isSuperAdmin() || isSchoolAdminFor(request.resource.data.schoolId);
+      allow delete: if isSuperAdmin() || isSchoolAdminFor(resource.data.schoolId);
+    }
+
+    match /individualStudents/{studentId} {
+      allow read: if isSuperAdmin() || request.auth.uid == studentId;
+      allow create: if isSuperAdmin() ||
+        (signedIn() &&
+          request.auth.uid == studentId &&
+          request.resource.data.role == "student" &&
+          request.resource.data.studentType == "individual" &&
+          request.resource.data.isIndividual == true);
+      allow update: if isSuperAdmin() ||
+        (signedIn() &&
+          request.auth.uid == studentId &&
+          resource.data.studentType == "individual" &&
+          request.resource.data.studentId == studentId);
+      allow delete: if isSuperAdmin();
+    }
+
+    match /individualModuleAssignments/{assignmentId} {
+      allow read: if isSuperAdmin() || request.auth.uid == resource.data.studentId;
+      allow create, update, delete: if isSuperAdmin();
+    }
+
+    match /studentModuleProgress/{progressId} {
+      allow read: if (signedIn() && progressId.matches(request.auth.uid + "_.*")) ||
+        canReadStudentProgress(resource.data);
+      allow create: if signedIn() &&
+        request.auth.uid == request.resource.data.studentId &&
+        progressId.matches(request.auth.uid + "_.*");
+      allow update: if signedIn() &&
+        request.auth.uid == resource.data.studentId &&
+        request.auth.uid == request.resource.data.studentId;
+      allow delete: if isSuperAdmin();
+
+      match /notes/{noteId} {
+        allow read: if canReadStudentProgress(resource.data);
+        allow create: if signedIn() &&
+          request.auth.uid == request.resource.data.studentId;
+        allow update, delete: if isSuperAdmin() ||
+          (signedIn() && request.auth.uid == resource.data.studentId);
+      }
+
+      match /questions/{questionId} {
+        allow read: if canReadStudentProgress(resource.data);
+        allow create: if signedIn() &&
+          request.auth.uid == request.resource.data.studentId;
+        allow update, delete: if isSuperAdmin() ||
+          (signedIn() && request.auth.uid == resource.data.studentId);
+      }
+
+      match /quizAttempts/{attemptId} {
+        allow read: if canReadStudentProgress(resource.data);
+        allow create: if signedIn() &&
+          request.auth.uid == request.resource.data.studentId;
+        allow update, delete: if isSuperAdmin();
+      }
+    }
+
+    match /studentDailyCheckIns/{checkInId} {
+      allow read: if canReadStudentProgress(resource.data);
+      allow create: if signedIn() &&
+        request.auth.uid == request.resource.data.studentId &&
+        checkInId.matches(request.auth.uid + "_.*");
+      allow update: if signedIn() &&
+        request.auth.uid == resource.data.studentId &&
+        request.auth.uid == request.resource.data.studentId;
+      allow delete: if isSuperAdmin() ||
+        (signedIn() && request.auth.uid == resource.data.studentId);
+    }
+
+    match /studentDailyExcellenceItems/{itemId} {
+      allow read: if canReadStudentProgress(resource.data);
+      allow create: if signedIn() &&
+        request.auth.uid == request.resource.data.studentId &&
+        itemId.matches(request.auth.uid + "_.*");
+      allow update: if signedIn() &&
+        request.auth.uid == resource.data.studentId &&
+        request.auth.uid == request.resource.data.studentId;
+      allow delete: if isSuperAdmin() ||
+        (signedIn() && request.auth.uid == resource.data.studentId);
+    }
+
+    match /chessRooms/{roomId} {
+      allow read: if signedIn();
+      allow create: if signedIn() &&
+        request.resource.data.whiteUserId == request.auth.uid &&
+        request.resource.data.blackUserId == "";
+      allow update: if isSuperAdmin() ||
+        isJoiningChessRoom() ||
+        (isChessPlayer(resource.data) &&
+          request.resource.data.whiteUserId == resource.data.whiteUserId &&
+          request.resource.data.blackUserId == resource.data.blackUserId);
+      allow delete: if isSuperAdmin() || isChessPlayer(resource.data);
+    }
+
+    match /communityPosts/{postId} {
+      allow read: if signedIn();
+      allow create: if isParentOrTeacher() &&
+        request.resource.data.authorId == request.auth.uid &&
+        request.resource.data.authorRole == profile().role &&
+        request.resource.data.scopeId == (
+          profile().schoolId == null || profile().schoolId == ""
+            ? "platform"
+            : profile().schoolId
+        );
+      allow update: if isSuperAdmin() ||
+        (signedIn() &&
+          onlyUpdates(["likeUserIds", "updatedAt"])) ||
+        (isParentOrTeacher() &&
+          onlyUpdates(["updatedAt"]));
+      allow delete: if isSuperAdmin() ||
+        (isParentOrTeacher() && resource.data.authorId == request.auth.uid);
+
+      match /comments/{commentId} {
+        allow read: if signedIn();
+        allow create: if isParentOrTeacher() &&
+          request.resource.data.authorId == request.auth.uid &&
+          request.resource.data.authorRole == profile().role;
+        allow update, delete: if isSuperAdmin() ||
+          (isParentOrTeacher() && resource.data.authorId == request.auth.uid);
+      }
     }
   }
 }

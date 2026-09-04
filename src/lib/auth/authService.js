@@ -1,6 +1,12 @@
 import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
-import { auth, db, signInWithCredentials, signOutCurrentUser } from "./firebaseClient";
+import {
+  auth,
+  authPersistenceReady,
+  db,
+  signInWithCredentials,
+  signOutCurrentUser,
+} from "./firebaseClient";
 import { ROLE_HOME_PATHS } from "./constants.mjs";
 
 function notifyAuthProfileChanged() {
@@ -10,7 +16,18 @@ function notifyAuthProfileChanged() {
 }
 
 export function subscribeToAuth(callback) {
-  return onAuthStateChanged(auth, callback);
+  let unsubscribe = () => {};
+  let cancelled = false;
+
+  authPersistenceReady.finally(() => {
+    if (cancelled) return;
+    unsubscribe = onAuthStateChanged(auth, callback);
+  });
+
+  return () => {
+    cancelled = true;
+    unsubscribe();
+  };
 }
 
 export async function getUserProfile(uid) {

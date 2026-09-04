@@ -2,15 +2,12 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import NotificationDropdown from "@/components/Notifications";
 import Profilebutton from "@/components/Profilebutton";
-
-const quizItems = [
-  { module: "Module 1", topic: "Self awareness", score: "90%" },
-  { module: "Module 1", topic: "Self awareness", score: "90%" },
-  { module: "Module 1", topic: "Self awareness", score: "90%" },
-];
+import { LearningStatus } from "@/components/LearningDataControls";
+import { useLearningData } from "@/lib/useLearningData";
 
 const skills = [
   { value: "80%", label: "Vocabulary" },
@@ -19,13 +16,6 @@ const skills = [
   { value: "80%", label: "Vocabulary" },
   { value: "90%", label: "Concept\nApplication" },
   { value: "60%", label: "Critical\nThinking" },
-];
-
-const videoStats = [
-  { value: "4/12", label: "Video Watched", active: true },
-  { value: "70%", label: "Average Completion" },
-  { value: "6", label: "Video Completed" },
-  { value: "4.5 hr", label: "Time Spent This Week", active: true },
 ];
 
 const achievements = [
@@ -134,8 +124,24 @@ const StatCard = ({ icon, value, label }) => {
 const ProgressPage = () => {
   const [activityRange, setActivityRange] = useState("week");
   const [isActivityOpen, setIsActivityOpen] = useState(false);
+  const learning = useLearningData();
 
   const currentActivity = activityData[activityRange];
+  const activeModule = learning.activeModule;
+  const activeProgress = learning.moduleProgress(activeModule);
+  const quizItems = learning.modules.slice(0, 3).map((module, index) => ({
+    module: `Module ${learning.moduleNumber(module, index)}`,
+    topic: module.title,
+    score: `${Number(module.scorePercent ?? module.averageScore ?? module.score ?? learning.moduleProgress(module)) || 0}%`,
+  }));
+  const completedModules = learning.modules.filter((module) => learning.moduleProgress(module) >= 100).length;
+  const totalLessons = learning.modules.reduce((sum, module) => sum + Number(module.lessonCount || module.lessons?.length || 0), 0);
+  const videoStats = [
+    { value: `${completedModules}/${learning.modules.length}`, label: "Modules Completed", active: true },
+    { value: `${activeProgress}%`, label: "Current Completion" },
+    { value: `${totalLessons}`, label: "Assigned Lessons" },
+    { value: `${learning.modules.length}`, label: "Assigned Modules", active: true },
+  ];
 
   return (
     <main
@@ -148,11 +154,11 @@ const ProgressPage = () => {
         <header className="mb-[18px] flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-              Good Morning Sarah ☀️
+              Good Morning {learning.greetingName}
             </p>
 
             <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-              Grade 2 Student
+              {learning.gradeLabel || "Student"}
             </h1>
           </div>
 
@@ -168,49 +174,60 @@ const ProgressPage = () => {
           </h2>
         </div>
 
+        <LearningStatus status={learning.status} />
+
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <section className="rounded-2xl border border-[#A76B3C] bg-white p-4 sm:p-6">
             <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <span className="rounded-full bg-[#FBF6EE] px-4 py-2 text-xs font-[400] text-[#A76B3C] sm:text-sm">
-                    Module 4 of 12 - In Progress
+                    {activeModule
+                      ? `Module ${learning.moduleNumber(activeModule, 0)} of ${learning.modules.length} - ${
+                          activeProgress >= 100 ? "Completed" : "In Progress"
+                        }`
+                      : "No module assigned"}
                   </span>
 
                   <h2 className="mt-5 text-xl font-[600] text-[#19162F] sm:text-2xl">
-                    Building Confidence
+                    {activeModule?.title || "Assigned modules will appear here"}
                   </h2>
 
                   <p className="mt-1 text-sm font-[400] text-[#A5A0AA]">
-                    Life Skills · Intermediate Level
+                    {activeModule
+                      ? `${activeModule.lessonCount || 0} lessons · ${activeModule.estimatedTime || "Self paced"}`
+                      : "Ask your admin to assign a module."}
                   </p>
                 </div>
 
-                <button className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#A76B3C] sm:h-14 sm:w-14">
+                <Link
+                  href={activeModule ? `/module-details?moduleId=${activeModule.id}` : "/modules"}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#A76B3C] sm:h-14 sm:w-14"
+                >
                   <img
                     src="/icons/arrow-up-right.png"
                     alt="Open module"
                     className="h-6 w-6 object-contain"
                   />
-                </button>
+                </Link>
               </div>
 
               <div className="mt-6">
                 <div className="mb-2 flex justify-between text-sm font-[400] text-[#A76B3C]">
                   <span>Progress</span>
-                  <span>60%</span>
+                  <span>{activeProgress}%</span>
                 </div>
 
                 <div className="h-2 rounded-full bg-[#FFF0D9]">
-                  <div className="h-full w-[60%] rounded-full bg-[#A76B3C]" />
+                  <div className="h-full rounded-full bg-[#A76B3C]" style={{ width: `${activeProgress}%` }} />
                 </div>
               </div>
             </div>
 
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <StatCard icon="/icons/book.png" value="4/12" label="Completed" />
-              <StatCard icon="/icons/star.png" value="84%" label="Avg Score" />
-              <StatCard icon="/icons/fire.png" value="7 Days" label="Streak" />
+              {learning.stats.map((item) => (
+                <StatCard key={item.label} icon={item.icon} value={item.value} label={item.label} />
+              ))}
             </div>
           </section>
 
@@ -347,6 +364,11 @@ const ProgressPage = () => {
                 </span>
               </div>
             ))}
+            {!quizItems.length && learning.status.type !== "loading" ? (
+              <div className="rounded-[12px] bg-white px-[18px] py-5 text-sm font-semibold text-[#7C6A9A] shadow-sm md:col-span-3">
+                No quiz or module performance has been recorded yet.
+              </div>
+            ) : null}
           </div>
         </section>
 

@@ -6,62 +6,41 @@ import Image from "next/image";
 import Sidebar from "@/components/Sidebar";
 import NotificationDropdown from "@/components/Notifications";
 import Profilebutton from "@/components/Profilebutton";
+import { ChildSelector } from "@/components/LearningDataControls";
+import { useLearningData } from "@/lib/useLearningData";
 
-const summaryCards = [
-  {
-    id: 1,
-    value: "20",
-    label: "Lessons",
-    icon: "/icons/hand.png",
-  },
-  {
-    id: 2,
-    value: "01",
-    label: "Quiz",
-    icon: "/icons/quiz.png",
-  },
-  {
-    id: 3,
-    value: "5.0",
-    label: "Hours",
-    icon: "/icons/clock.png",
-  },
-];
+export default function ParentModuleDetails({ module, learning, onBack }) {
+  const liveLearning = useLearningData();
+  const data = learning || liveLearning;
+  const selectedModule = module || data.activeModule;
+  const lessons = Array.isArray(selectedModule?.lessons) ? selectedModule.lessons : [];
+  const lessonCount = selectedModule?.lessonCount || lessons.length || 0;
+  const quizCount = selectedModule?.quizCount || selectedModule?.quizzes?.length || (selectedModule?.quizQuestions?.length ? 1 : 0);
+  const summaryCards = [
+    {
+      id: 1,
+      value: String(lessonCount).padStart(2, "0"),
+      label: "Lessons",
+      icon: "/icons/hand.png",
+    },
+    {
+      id: 2,
+      value: String(quizCount).padStart(2, "0"),
+      label: "Quiz",
+      icon: "/icons/quiz.png",
+    },
+    {
+      id: 3,
+      value: selectedModule?.estimatedTime || "Self paced",
+      label: "Time",
+      icon: "/icons/clock.png",
+    },
+  ];
+  const description =
+    selectedModule?.description ||
+    selectedModule?.summary ||
+    "No module description has been added yet.";
 
-const lessons = [
-  {
-    id: 1,
-    title: "Greeting & Introduction",
-    duration: "5mins 20sec",
-    completed: true,
-  },
-  {
-    id: 2,
-    title: "Greeting & Introduction",
-    duration: "5mins 20sec",
-    completed: false,
-  },
-  {
-    id: 3,
-    title: "Greeting & Introduction",
-    duration: "5mins 20sec",
-    completed: false,
-  },
-  {
-    id: 4,
-    title: "Greeting & Introduction",
-    duration: "5mins 20sec",
-    completed: false,
-  },
-  {
-    id: 5,
-    title: "Greeting & Introduction",
-    duration: "5mins 20sec",
-    completed: false,
-  },
-];
-
-export default function ParentModuleDetails() {
   return (
     <main
       className="relative min-h-screen overflow-x-hidden bg-[#F8EFE8] px-4 py-20 sm:px-6 lg:px-[28px] lg:py-[45px]"
@@ -73,14 +52,25 @@ export default function ParentModuleDetails() {
         <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-              Good Morning Sarah ☀️
+              Good Morning {data.greetingName}
             </p>
             <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-              Grade 2 Student
+              {data.displayName}
             </h1>
+            <p className="mt-1 text-sm font-medium text-[#7C6A9A]">
+              {data.gradeLabel || "Student"}
+            </p>
           </div>
 
           <div className="flex items-center gap-3 self-end sm:self-auto">
+            <ChildSelector
+              childrenProfiles={data.children}
+              selectedChildId={data.selectedChildId}
+              onChange={(childId) => {
+                data.setSelectedChild(childId);
+                if (onBack) onBack();
+              }}
+            />
             <NotificationDropdown />
             <Profilebutton />
           </div>
@@ -92,9 +82,19 @@ export default function ParentModuleDetails() {
           </h2>
 
           <p className="text-left text-[12px] font-[500] text-[#7C6A9A] sm:text-right sm:text-[15px]">
-            Complete One module to unlock next
+            Complete one module to unlock the next
           </p>
         </div>
+
+        {onBack ? (
+          <button
+            type="button"
+            onClick={onBack}
+            className="mb-4 inline-flex h-[42px] items-center rounded-full border border-[#D8C8BB] bg-white px-5 text-[14px] font-[600] text-[#A76B3C]"
+          >
+            Back to Progress
+          </button>
+        ) : null}
 
         <section className="rounded-[24px] bg-white/70 px-4 py-8 shadow-[0_2px_10px_rgba(0,0,0,0.02)] sm:px-8 sm:py-10 lg:px-10 lg:py-12">
           <div className="mx-auto flex max-w-[620px] flex-col items-center text-center">
@@ -110,8 +110,10 @@ export default function ParentModuleDetails() {
             </div>
 
             <h3 className="mt-6 text-[24px] font-[500] leading-[32px] text-[#19162F] sm:text-[32px] sm:leading-[40px]">
-              <span className="font-semibold text-[#A76B3C]">03.</span>{" "}
-              Introduction to Self-Awareness
+              <span className="font-semibold text-[#A76B3C]">
+                {selectedModule ? `${data.moduleNumber(selectedModule, 0)}.` : ""}
+              </span>{" "}
+              {selectedModule?.title || "No module selected"}
             </h3>
           </div>
         </section>
@@ -146,28 +148,7 @@ export default function ParentModuleDetails() {
             </div>
 
             <div className="mt-8 space-y-6 text-[15px] leading-[26px] text-[#9B98A5] sm:text-[16px]">
-              <p>
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry&apos;s standard dummy
-                text ever since 1966. Lorem Ipsum is simply dummy text of the
-                printing and typesetting industry.
-              </p>
-
-              <p>
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry&apos;s standard dummy
-                text ever since 1966. Lorem Ipsum is simply dummy text of the
-                printing and typesetting industry. Lorem Ipsum has been the
-                industry&apos;s standard dummy text ever since 1966. Lorem Ipsum is
-                simply dummy text of the printing and typesetting industry.
-              </p>
-
-              <p>
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry&apos;s standard dummy
-                text ever since 1966. Lorem Ipsum is simply dummy text of the
-                printing and typesetting industry.
-              </p>
+              <p>{description}</p>
             </div>
           </div>
 
@@ -177,9 +158,9 @@ export default function ParentModuleDetails() {
             </h3>
 
             <div className="space-y-4">
-              {lessons.map((lesson) => (
+              {lessons.map((lesson, index) => (
                 <article
-                  key={lesson.id}
+                  key={lesson.id || `${lesson.title || "lesson"}-${index}`}
                   className="flex items-center gap-4 rounded-[22px] bg-white/80 px-4 py-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] sm:px-5"
                 >
                   <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[#FBF3EC]">
@@ -195,14 +176,14 @@ export default function ParentModuleDetails() {
 
                   <div className="min-w-0 flex-1">
                     <h4 className="truncate text-[18px] font-[500] leading-[24px] text-[#19162F] sm:text-[20px]">
-                      {lesson.title}
+                      {lesson.title || lesson.name || `Lesson ${index + 1}`}
                     </h4>
                     <p className="mt-1 text-[14px] text-[#A6A0AC] sm:text-[16px]">
-                      {lesson.duration}
+                      {lesson.duration || lesson.estimatedTime || "Self paced"}
                     </p>
                   </div>
 
-                  {lesson.completed ? (
+                  {lesson.completed || lesson.status === "completed" ? (
                     <div className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full bg-[#39D18C] sm:h-[48px] sm:w-[48px]">
                       <div className="relative h-5 w-5 sm:h-6 sm:w-6">
                         <Image
@@ -230,9 +211,15 @@ export default function ParentModuleDetails() {
                   )}
                 </article>
               ))}
+              {!lessons.length ? (
+                <div className="rounded-[22px] bg-white/80 px-5 py-5 text-sm font-semibold text-[#7C6A9A] shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                  No lessons have been added to this module yet.
+                </div>
+              ) : null}
 
               <button
                 type="button"
+                disabled={!quizCount}
                 className="flex w-full items-center gap-4 rounded-[22px] border border-[#A76B3C] bg-transparent px-4 py-5 text-[#A76B3C] sm:px-5"
               >
                 <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white">
@@ -247,7 +234,7 @@ export default function ParentModuleDetails() {
                 </div>
 
                 <div className="flex-1 text-center text-[20px] font-[500] sm:text-[22px]">
-                  Take Quiz
+                  {quizCount ? "Take Quiz" : "No Quiz Added"}
                 </div>
 
                 <div className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[#A76B3C] sm:h-[48px] sm:w-[48px]">

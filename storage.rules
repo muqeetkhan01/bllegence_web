@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function profile() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isContentAdmin() {
+      return signedIn() &&
+        (profile().role == "super-admin" || profile().role == "school-admin");
+    }
+
+    match /admin-media/{allPaths=**} {
+      allow read: if signedIn();
+      allow write: if isContentAdmin() &&
+        request.resource.size < 500 * 1024 * 1024;
+    }
+
+    match /admin-media/modules/videos/{allPaths=**} {
+      allow read: if signedIn();
+      allow write: if isContentAdmin() &&
+        request.resource.size < 500 * 1024 * 1024 &&
+        request.resource.contentType.matches('video/.*');
+    }
+  }
+}

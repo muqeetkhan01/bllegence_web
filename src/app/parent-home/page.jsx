@@ -3,15 +3,12 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import Profilebutton from "@/components/Profilebutton";
 import NotificationDropdown from "@/components/Notifications";
-
-const stats = [
-  { value: "4/12", label: "Completed", icon: "/icons/book.png" },
-  { value: "84%", label: "Avg Score", icon: "/icons/star.png" },
-  { value: "7 Days", label: "Streak", icon: "/icons/fire.png" },
-];
+import { ChildSelector, LearningStatus } from "@/components/LearningDataControls";
+import { useLearningData } from "@/lib/useLearningData";
 
 const events = [
   {
@@ -85,8 +82,11 @@ const activityRanges = [
 export default function HomePage() {
   const [activityRange, setActivityRange] = useState("week");
   const [isActivityOpen, setIsActivityOpen] = useState(false);
+  const learning = useLearningData();
 
   const currentActivity = activityData[activityRange];
+  const activeModule = learning.activeModule;
+  const activeProgress = learning.moduleProgress(activeModule);
 
   return (
     <main
@@ -99,18 +99,28 @@ export default function HomePage() {
         <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <p className="text-base font-medium leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-              Good Morning Sarah ☀️
+              Good Morning {learning.greetingName}
             </p>
             <h1 className="text-[22px] font-semibold leading-[30px] text-[#A46532] sm:text-[24px]">
-              Grade 2 Student
+              {learning.displayName}
             </h1>
+            <p className="mt-1 text-sm font-medium text-[#7C6A9A]">
+              {learning.gradeLabel || "Student"}
+            </p>
           </div>
 
           <div className="flex items-center gap-3 self-end sm:self-auto">
+            <ChildSelector
+              childrenProfiles={learning.children}
+              selectedChildId={learning.selectedChildId}
+              onChange={learning.setSelectedChild}
+            />
             <NotificationDropdown />
             <Profilebutton />
           </div>
         </header>
+
+        <LearningStatus status={learning.status} />
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           <section className="rounded-[24px] border border-[#B1723D] p-4 sm:p-5 lg:p-6">
@@ -143,20 +153,26 @@ export default function HomePage() {
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <span className="inline-flex rounded-full bg-[#F7F0E7] px-4 py-2 text-[13px] font-medium text-[#B1723D] sm:text-[14px]">
-                    Module 4 of 12 - In Progress
+                    {activeModule
+                      ? `Module ${learning.moduleNumber(activeModule, 0)} of ${learning.modules.length} - ${
+                          activeProgress >= 100 ? "Completed" : "In Progress"
+                        }`
+                      : "No module assigned"}
                   </span>
 
                   <h2 className="mt-5 text-[20px] font-semibold text-[#221C34] sm:text-[21px]">
-                    Building Confidence
+                    {activeModule?.title || "Assigned modules will appear here"}
                   </h2>
 
                   <p className="mt-1 text-[15px] text-[#A7A0AB] sm:text-[16px]">
-                    Life Skills · Intermediate Level
+                    {activeModule
+                      ? `${activeModule.lessonCount || 0} lessons · ${activeModule.estimatedTime || "Self paced"}`
+                      : "Select a linked child or wait for admin assignment."}
                   </p>
                 </div>
 
-                <button
-                  type="button"
+                <Link
+                  href={activeModule ? `/module-details?moduleId=${activeModule.id}` : "/modules"}
                   className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-[#B1723D] sm:h-[56px] sm:w-[56px]"
                 >
                   <div className="relative h-5 w-6 sm:h-5 sm:w-7">
@@ -167,17 +183,17 @@ export default function HomePage() {
                       className="object-contain  "
                     />
                   </div>
-                </button>
+                </Link>
               </div>
 
               <div className="mt-7">
                 <div className="mb-2 flex items-center justify-between text-[14px] text-[#B1723D] sm:text-[15px]">
                   <span>Progress</span>
-                  <span className="font-medium">60%</span>
+                  <span className="font-medium">{activeProgress}%</span>
                 </div>
 
                 <div className="h-[8px] rounded-full bg-[#F4E8D5]">
-                  <div className="h-[8px] w-[60%] rounded-full bg-[#B1723D]" />
+                  <div className="h-[8px] rounded-full bg-[#B1723D]" style={{ width: `${activeProgress}%` }} />
                 </div>
               </div>
             </div>
@@ -275,7 +291,7 @@ export default function HomePage() {
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {stats.map((item) => (
+              {learning.stats.map((item) => (
                 <div
                   key={item.label}
                   className="min-h-[108px] rounded-[20px] border border-[#E6D3C1] px-5 py-4"

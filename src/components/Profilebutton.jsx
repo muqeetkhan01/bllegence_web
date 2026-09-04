@@ -3,19 +3,19 @@
 
 import Link from "next/link";
 import React from "react";
+import { useAuth } from "@/components/auth/AuthProvider";
+import UserAvatar from "@/components/UserAvatar";
 
 const Profilebutton = () => {
+  const { profile } = useAuth();
+
   return (
     <Link
       href="/profile"
       className="block h-10 w-10 overflow-hidden rounded-[13px] border-2 border-white bg-white shadow-sm"
       aria-label="Open profile"
     >
-      <img
-        src="/avatar.png"
-        alt="Profile"
-        className="h-full w-full scale-110 object-cover object-center"
-      />
+      <UserAvatar profile={profile} className="h-full w-full rounded-[11px]" />
     </Link>
   );
 };

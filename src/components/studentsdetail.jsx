@@ -2,6 +2,8 @@
 import React from "react";
 import NotificationDropdown from "@/components/Notifications";
 import Profilebutton from "@/components/Profilebutton";
+import UserAvatar from "@/components/UserAvatar";
+import { useLearningData } from "@/lib/useLearningData";
 
 const masteredSkills = [
   { value: "80%", label: "Vocabulary" },
@@ -50,17 +52,19 @@ export default function StudentsDetail({
   student,
   headerTitle = "Student Detail",
 }) {
+  const learning = useLearningData();
+
   return (
     <div>
       {/* Header (UPDATED SAME AS SUPPORT PAGE) */}
       <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
-            Good Morning Sarah ☀️
+            Good Morning {learning.greetingName}
           </p>
 
           <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
-            Grade 2 Student
+            {learning.gradeLabel || "Teacher"}
           </h1>
         </div>
 
@@ -82,10 +86,12 @@ export default function StudentsDetail({
       {/* Profile */}
       <div className="mx-auto mt-[68px] flex max-w-[980px] flex-col items-center">
         <div className="h-[140px] w-[140px] overflow-hidden rounded-full border-[2px] border-[#A76B3C]">
-          <img
-            src={student?.image || "/avatar.png"}
-            alt={student?.name || "Student Name"}
-            className="h-full w-full rounded-full object-cover"
+          <UserAvatar
+            profile={student}
+            src={student?.image}
+            className="h-full w-full"
+            textClassName="text-[38px]"
+            alt={student?.name || "Student"}
           />
         </div>
 

@@ -2,6 +2,8 @@
 "use client";
 
 import React from "react";
+import { useAuth } from "@/components/auth/AuthProvider";
+import UserAvatar from "@/components/UserAvatar";
 
 const coachMessage =
   "There are many programming languages in the market that are used in designing and building websites, various applications and other tasks. All these languages are popular in their place and in the way they are used, and many programmers learn and use them .";
@@ -22,14 +24,17 @@ const BookIcon = () => {
 };
 
 const UserBubble = ({ className = "" }) => {
+  const { profile } = useAuth();
+
   return (
     <div
       className={`flex w-full items-center justify-end gap-[8px] sm:gap-[12px] xl:gap-[14px] ${className}`}
     >
-      <img
-        src="/avatar.png"
-        alt=""
-        className="h-[34px] w-[34px] shrink-0 rounded-full object-cover sm:h-[42px] sm:w-[42px] xl:h-[46px] xl:w-[46px]"
+      <UserAvatar
+        profile={profile}
+        className="h-[34px] w-[34px] sm:h-[42px] sm:w-[42px] xl:h-[46px] xl:w-[46px]"
+        textClassName="text-[12px] sm:text-[13px]"
+        alt="Profile"
       />
 
       <span className="shrink-0 text-[10px] font-[400] leading-none text-[#969AA8] sm:text-[11px] xl:text-[12px]">
