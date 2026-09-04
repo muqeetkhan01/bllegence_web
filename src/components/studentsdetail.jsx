@@ -41,7 +41,7 @@ function SkillCard({ value, label, color }) {
         {value}
       </div>
 
-      <div className="mt-4 text-[15px] leading-[1.05] text-[#2A2438]">
+      <div className="mt-4 text-[15px] leading-[1.05] text-[#0B203F]">
         {label}
       </div>
     </div>
@@ -59,11 +59,11 @@ export default function StudentsDetail({
       {/* Header (UPDATED SAME AS SUPPORT PAGE) */}
       <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+          <p className="text-base font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
             Good Morning {learning.greetingName}
           </p>
 
-          <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+          <h1 className="text-xl font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
             {learning.gradeLabel || "Teacher"}
           </h1>
         </div>
@@ -77,7 +77,7 @@ export default function StudentsDetail({
       {/* Title (UPDATED) */}
       <div className="mb-8">
         <div className="flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-4 sm:px-[28px]">
-          <h1 className="text-[22px] font-[500] leading-none text-[#19162F]">
+          <h1 className="text-[22px] font-[500] leading-none text-[#0B203F]">
             {headerTitle}
           </h1>
         </div>
@@ -85,7 +85,7 @@ export default function StudentsDetail({
 
       {/* Profile */}
       <div className="mx-auto mt-[68px] flex max-w-[980px] flex-col items-center">
-        <div className="h-[140px] w-[140px] overflow-hidden rounded-full border-[2px] border-[#A76B3C]">
+        <div className="h-[140px] w-[140px] overflow-hidden rounded-full border-[2px] border-[#0B203F]">
           <UserAvatar
             profile={student}
             src={student?.image}
@@ -95,7 +95,7 @@ export default function StudentsDetail({
           />
         </div>
 
-        <h2 className="mt-5 text-center text-[28px] font-medium leading-none text-[#A76B3C]">
+        <h2 className="mt-5 text-center text-[28px] font-medium leading-none text-[#0B203F]">
           {student?.name || "Student Name"}
         </h2>
 
@@ -105,7 +105,7 @@ export default function StudentsDetail({
       </div>
 
       {/* Summary */}
-      <div className="mt-[46px] rounded-[24px] border border-[#BB8752] bg-[#A76B3C]/10 px-5 py-5 sm:px-7 sm:py-7">
+      <div className="mt-[46px] rounded-[24px] border border-[#B58C56] bg-[#0B203F]/10 px-5 py-5 sm:px-7 sm:py-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h3 className="text-[22px] font-semibold text-[#222222]">
@@ -113,7 +113,7 @@ export default function StudentsDetail({
             </h3>
           </div>
 
-          <div className="inline-flex h-[42px] items-center rounded-full bg-white px-5 text-[15px] font-medium text-[#A76B3C]">
+          <div className="inline-flex h-[42px] items-center rounded-full bg-white px-5 text-[15px] font-medium text-[#0B203F]">
             Summary
           </div>
         </div>
@@ -127,7 +127,7 @@ export default function StudentsDetail({
       {/* Skills */}
       <div className="mt-10 grid grid-cols-1 gap-10 xl:grid-cols-[1.6fr_1.1fr_0.95fr]">
         <div>
-          <h3 className="text-[22px] font-semibold text-[#25213A]">
+          <h3 className="text-[22px] font-semibold text-[#0B203F]">
             Skills Mastered
           </h3>
 
@@ -144,7 +144,7 @@ export default function StudentsDetail({
         </div>
 
         <div>
-          <h3 className="text-[22px] font-semibold text-[#25213A]">
+          <h3 className="text-[22px] font-semibold text-[#0B203F]">
             Skills Developing
           </h3>
 
@@ -161,7 +161,7 @@ export default function StudentsDetail({
         </div>
 
         <div>
-          <h3 className="text-[22px] font-semibold text-[#25213A]">
+          <h3 className="text-[22px] font-semibold text-[#0B203F]">
             Skills Struggling
           </h3>
 

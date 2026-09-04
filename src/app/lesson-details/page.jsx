@@ -30,7 +30,7 @@ const splitLines = (value) =>
 
 const SectionTitle = ({ children }) => {
   return (
-    <h2 className="border-l-[3px] border-[#A76B3C] pl-[9px] text-[28px] font-[500] leading-none text-[#19162F]">
+    <h2 className="border-l-[3px] border-[#0B203F] pl-[9px] text-[28px] font-[500] leading-none text-[#0B203F]">
       {children}
     </h2>
   );
@@ -118,13 +118,13 @@ const SummaryContent = ({ module, lesson, watchedPercentage }) => {
           </div>
 
           <div className="mt-[28px]">
-            <div className="mb-[12px] flex items-center justify-between text-[12px] font-[400] leading-none text-[#A76B3C]">
+            <div className="mb-[12px] flex items-center justify-between text-[12px] font-[400] leading-none text-[#0B203F]">
               <span>Lesson Complete</span>
               <span>{watchedPercentage}%</span>
             </div>
 
             <div className="h-[10px] overflow-hidden rounded-full bg-[#FFF4D8]">
-              <div className="h-full rounded-full bg-[#A76B3C]" style={{ width: `${watchedPercentage}%` }} />
+              <div className="h-full rounded-full bg-[#0B203F]" style={{ width: `${watchedPercentage}%` }} />
             </div>
           </div>
         </div>
@@ -151,8 +151,8 @@ const SummaryContent = ({ module, lesson, watchedPercentage }) => {
 
 const LoadingPanel = ({ message }) => (
   <div className="rounded-[20px] bg-white px-6 py-10 text-center shadow-sm">
-    <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#F3E6DA] border-t-[#A76B3C]" />
-    <p className="text-[14px] font-semibold text-[#7C6A9A]">{message}</p>
+    <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#F3E6DA] border-t-[#0B203F]" />
+    <p className="text-[14px] font-semibold text-[#0B203F]">{message}</p>
   </div>
 );
 
@@ -164,7 +164,7 @@ const DocumentResourceCard = ({ lesson }) => {
   return (
     <div className="min-h-[220px] rounded-[16px] bg-white px-[26px] py-[22px] shadow-sm">
       <div className="mb-[18px] flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="border-l-[3px] border-[#A76B3C] pl-[9px] text-[24px] font-[500] leading-none text-[#19162F]">
+        <h2 className="border-l-[3px] border-[#0B203F] pl-[9px] text-[24px] font-[500] leading-none text-[#0B203F]">
           Resources
         </h2>
 
@@ -176,14 +176,14 @@ const DocumentResourceCard = ({ lesson }) => {
                   href={documentUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-[34px] items-center rounded-full bg-[#A76B3C] px-[26px] text-[12px] font-[600] text-white transition hover:bg-[#91582e]"
+                  className="flex h-[34px] items-center rounded-full bg-[#0B203F] px-[26px] text-[12px] font-[600] text-white transition hover:bg-[#07162C]"
                 >
                   Open PDF
                 </a>
                 <a
                   href={documentUrl}
                   download
-                  className="flex h-[34px] items-center rounded-full border border-[#D8CFC7] bg-white px-[26px] text-[12px] font-[500] text-[#19162F] transition hover:border-[#A76B3C]"
+                  className="flex h-[34px] items-center rounded-full border border-[#D8CFC7] bg-white px-[26px] text-[12px] font-[500] text-[#0B203F] transition hover:border-[#0B203F]"
                 >
                   Download
                 </a>
@@ -195,7 +195,7 @@ const DocumentResourceCard = ({ lesson }) => {
                 href={externalResource}
                 target="_blank"
                 rel="noreferrer"
-                className="flex h-[34px] items-center rounded-full border border-[#D8CFC7] bg-white px-[26px] text-[12px] font-[500] text-[#A76B3C] transition hover:border-[#A76B3C]"
+                className="flex h-[34px] items-center rounded-full border border-[#D8CFC7] bg-white px-[26px] text-[12px] font-[500] text-[#0B203F] transition hover:border-[#0B203F]"
               >
                 Open Link
               </a>
@@ -214,11 +214,11 @@ const DocumentResourceCard = ({ lesson }) => {
         </div>
       ) : (
         <div className="rounded-[14px] bg-[#FFF6EF] px-[34px] py-[32px] text-center">
-          <p className="text-[14px] font-semibold text-[#A76B3C]">
+          <p className="text-[14px] font-semibold text-[#0B203F]">
             No PDF uploaded for this lesson yet.
           </p>
           {externalResource ? (
-            <p className="mt-2 text-[13px] font-[500] text-[#7C6A9A]">
+            <p className="mt-2 text-[13px] font-[500] text-[#0B203F]">
               An external resource link is available above.
             </p>
           ) : null}
@@ -273,7 +273,7 @@ const DetailsContent = ({
         </div>
 
         <div className="overflow-hidden rounded-[16px] bg-white shadow-sm">
-          <div ref={videoWrapperRef} className="relative h-[255px] overflow-hidden rounded-t-[16px] bg-[#19162F]">
+          <div ref={videoWrapperRef} className="relative h-[255px] overflow-hidden rounded-t-[16px] bg-[#0B203F]">
             {lesson?.videoUrl ? (
               <>
                 <video
@@ -294,12 +294,12 @@ const DetailsContent = ({
                 <div className="pointer-events-none absolute inset-0 bg-black/35" />
 
                 {videoError ? (
-                  <div className="absolute inset-0 flex items-center justify-center bg-[#19162F] px-6 text-center text-[15px] font-semibold text-white/85">
+                  <div className="absolute inset-0 flex items-center justify-center bg-[#0B203F] px-6 text-center text-[15px] font-semibold text-white/85">
                     Video could not be loaded. Check the uploaded Firebase Storage file access.
                   </div>
                 ) : null}
 
-                <span className="absolute left-[24px] top-[14px] rounded-full bg-[#FFFAEF] px-[28px] py-[8px] text-[16px] font-[500] leading-none text-[#A76B3C]">
+                <span className="absolute left-[24px] top-[14px] rounded-full bg-[#FFFAEF] px-[28px] py-[8px] text-[16px] font-[500] leading-none text-[#0B203F]">
                   {watchedPercentage}% Watched
                 </span>
 
@@ -307,7 +307,7 @@ const DetailsContent = ({
                   <button
                     type="button"
                     onClick={handlePlayPause}
-                    className="absolute left-1/2 top-1/2 flex h-[60px] w-[60px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[25px] text-[#A76B3C] shadow-md"
+                    className="absolute left-1/2 top-1/2 flex h-[60px] w-[60px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[25px] text-[#0B203F] shadow-md"
                     aria-label="Play video"
                   >
                     {"\u25b6"}
@@ -359,7 +359,7 @@ const DetailsContent = ({
 
           <div className="flex min-h-[105px] flex-col gap-3 px-[26px] py-[24px] sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <h3 className="text-[20px] font-[500] leading-none text-[#19162F]">
+              <h3 className="text-[20px] font-[500] leading-none text-[#0B203F]">
                 {lesson?.title || "Untitled lesson"}
               </h3>
 
@@ -369,7 +369,7 @@ const DetailsContent = ({
             </div>
 
             {lesson?.videoUrl ? (
-              <p className="text-[13px] font-[400] leading-none text-[#A76B3C]">
+              <p className="text-[13px] font-[400] leading-none text-[#0B203F]">
                 Need {requiredPercent}% video completed
               </p>
             ) : null}
@@ -395,7 +395,7 @@ const DetailsContent = ({
         <div className="min-h-[108px] rounded-[16px] bg-white px-[26px] py-[22px] shadow-sm">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="border-l-[3px] border-[#A76B3C] pl-[9px] text-[24px] font-[500] leading-none text-[#19162F]">
+              <h2 className="border-l-[3px] border-[#0B203F] pl-[9px] text-[24px] font-[500] leading-none text-[#0B203F]">
                 Worksheet
               </h2>
 
@@ -405,14 +405,14 @@ const DetailsContent = ({
             </div>
 
             {lesson?.documentUrl ? (
-              <a href={lesson.documentUrl} target="_blank" rel="noreferrer" className="flex h-[34px] items-center rounded-full border border-[#D8CFC7] bg-white px-[34px] text-[13px] font-[500] text-[#A76B3C]">
+              <a href={lesson.documentUrl} target="_blank" rel="noreferrer" className="flex h-[34px] items-center rounded-full border border-[#D8CFC7] bg-white px-[34px] text-[13px] font-[500] text-[#0B203F]">
                 Open Resource
               </a>
             ) : null}
           </div>
         </div>
 
-        <div className="flex min-h-[96px] flex-col gap-4 rounded-[16px] bg-[#A76B3C] px-[28px] py-[24px] shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex min-h-[96px] flex-col gap-4 rounded-[16px] bg-[#0B203F] px-[28px] py-[24px] shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-[16px] font-semibold leading-none text-white">
               Need help with this lesson?
@@ -423,7 +423,7 @@ const DetailsContent = ({
             </p>
           </div>
 
-          <button type="button" className="flex h-[34px] w-[108px] items-center justify-between rounded-full bg-white px-[18px] text-[18px] font-[600] text-[#A76B3C]">
+          <button type="button" className="flex h-[34px] w-[108px] items-center justify-between rounded-full bg-white px-[18px] text-[18px] font-[600] text-[#0B203F]">
             Ask
             <span className="flex h-[20px] w-[20px] items-center justify-center rounded-full border border-[#D8CFC7]">
               <img src="/icons/arrow-up-right.png" alt="" className="h-[10px] w-[10px] object-contain" />
@@ -569,11 +569,11 @@ const LessonDetailsPage = () => {
         <main className="px-4 py-6 sm:px-6 lg:px-9 lg:py-8">
           <header className="mb-[18px] flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="mt-3.5 text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+              <p className="mt-3.5 text-base font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
                 Good Morning {learning.greetingName}
               </p>
 
-              <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+              <h1 className="text-xl font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
                 {learning.gradeLabel || "Student"}
               </h1>
             </div>
@@ -585,7 +585,7 @@ const LessonDetailsPage = () => {
           </header>
 
           <div className="mb-[24px] flex min-h-[56px] flex-col gap-4 rounded-[24px] border border-[#D8CFC7] bg-transparent px-[24px] py-3 sm:flex-row sm:items-center sm:justify-between sm:px-[30px] sm:py-0">
-            <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+            <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
               {lesson?.title || "Lesson Detail"}
             </h2>
 
@@ -596,7 +596,7 @@ const LessonDetailsPage = () => {
                   type="button"
                   onClick={() => setActiveTab(tab)}
                   className={`h-[32px] rounded-full px-[26px] text-[12px] font-[500] shadow-sm transition ${
-                    activeTab === tab ? "bg-[#A76B3C] text-white" : "border border-[#E2D8CF] bg-white text-[#19162F]"
+                    activeTab === tab ? "bg-[#0B203F] text-white" : "border border-[#E2D8CF] bg-white text-[#0B203F]"
                   }`}
                 >
                   {tab}

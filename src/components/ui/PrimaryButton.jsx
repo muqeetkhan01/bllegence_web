@@ -4,7 +4,7 @@ const PrimaryButton = ({ children, className = "", type = "button", ...props }) 
   return (
     <button
       type={type}
-      className={`w-full h-16 bg-[#AF7240] hover:bg-[#9D6437] transition rounded-full text-white text-2xl font-semibold ${className}`}
+      className={`w-full h-16 bg-[#0B203F] hover:bg-[#07162C] transition rounded-full text-white text-2xl font-semibold ${className}`}
       {...props}
     >
       {children}

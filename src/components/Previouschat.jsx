@@ -34,7 +34,7 @@ const Previouschat = () => {
             type="button"
             className="min-h-[224px] rounded-[30px] border border-[#D8CFC7] bg-transparent px-[24px] py-[31px] text-left transition hover:bg-white/20"
           >
-            <h3 className="max-w-[270px] text-[16px] font-semibold leading-[21px] text-[#19162F]">
+            <h3 className="max-w-[270px] text-[16px] font-semibold leading-[21px] text-[#0B203F]">
               {chat.title}
             </h3>
 

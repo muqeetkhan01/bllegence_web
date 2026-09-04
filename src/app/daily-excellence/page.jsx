@@ -44,10 +44,10 @@ export default function DailyExcellencePage() {
 
   return (
     <WellbeingShell title="Daily Excellence" subtitle="The question is not what you did, but who you’re becoming">
-      <section className="wellbeing-enter rounded-[28px] bg-gradient-to-br from-[#99633A] to-[#D1A372] p-6 text-white shadow-[0_18px_42px_rgba(167,107,60,0.2)] sm:p-8">
+      <section className="wellbeing-enter rounded-[28px] border border-[#B58C56]/35 bg-gradient-to-br from-[#07162C] to-[#0B203F] p-6 text-white shadow-[0_18px_42px_rgba(11,32,63,0.2)] sm:p-8">
         <div className="flex items-center gap-6">
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-extrabold tracking-[0.18em] text-[#FFF3E7]">WHO AM I BECOMING?</p>
+            <p className="text-[11px] font-extrabold tracking-[0.18em] text-[#B58C56]">WHO AM I BECOMING?</p>
             <h2 className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight sm:text-4xl">Build excellence one action at a time.</h2>
             <p className="mt-3 text-sm text-white/90 sm:text-base">
               {completed.length ? `${completed.length} thoughtful actions completed today.` : "Choose a few actions that matter today."}
@@ -64,8 +64,8 @@ export default function DailyExcellencePage() {
       </section>
 
       <div className="mt-7 flex items-center justify-between gap-4">
-        <h2 className="text-xl font-extrabold text-[#19162F] sm:text-2xl">Choose your actions</h2>
-        <span className="rounded-full bg-[#F3E2D3] px-4 py-2 text-xs font-extrabold text-[#A76B3C]">{completed.length} completed</span>
+        <h2 className="text-xl font-extrabold text-[#0B203F] sm:text-2xl">Choose your actions</h2>
+        <span className="rounded-full bg-[#F3E2D3] px-4 py-2 text-xs font-extrabold text-[#0B203F]">{completed.length} completed</span>
       </div>
 
       <div className="mt-5 grid items-start gap-4 xl:grid-cols-2">
@@ -75,12 +75,12 @@ export default function DailyExcellencePage() {
           return (
             <section key={category.id} className="overflow-hidden rounded-[24px] bg-white shadow-sm">
               <button type="button" onClick={() => toggleCategory(category.id)} aria-expanded={open} className="flex w-full items-center gap-4 p-5 text-left transition hover:bg-[#FFFCF9] sm:p-6">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F6EBE1] text-xl font-extrabold text-[#A76B3C]">{category.emoji}</span>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F6EBE1] text-xl font-extrabold text-[#0B203F]">{category.emoji}</span>
                 <span className="min-w-0 flex-1">
-                  <strong className="block text-base font-extrabold text-[#19162F]">{category.title}</strong>
+                  <strong className="block text-base font-extrabold text-[#0B203F]">{category.title}</strong>
                   <span className="mt-1 block truncate text-xs text-[#969AA8]">{count}/{category.items.length} · {category.subtitle}</span>
                 </span>
-                <ChevronDown className={`shrink-0 text-[#A76B3C] transition-transform duration-300 ${open ? "rotate-180" : ""}`} size={21} />
+                <ChevronDown className={`shrink-0 text-[#0B203F] transition-transform duration-300 ${open ? "rotate-180" : ""}`} size={21} />
               </button>
 
               <div className={`grid transition-[grid-template-rows] duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
@@ -90,8 +90,8 @@ export default function DailyExcellencePage() {
                       const id = `${category.id}-${index}`;
                       const selected = completed.includes(id);
                       return (
-                        <button key={id} type="button" aria-pressed={selected} onClick={() => toggleItem(id)} className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left text-sm leading-5 transition ${selected ? "bg-[#F6EBE1] font-bold text-[#A76B3C]" : "bg-[#FFF9F3] text-[#515151] hover:bg-[#F9EFE6]"}`}>
-                          <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition ${selected ? "border-[#A76B3C] bg-[#A76B3C] text-white" : "border-[#E3C7AE] bg-white"}`}>{selected && <Check size={15} strokeWidth={3} />}</span>
+                        <button key={id} type="button" aria-pressed={selected} onClick={() => toggleItem(id)} className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left text-sm leading-5 transition ${selected ? "bg-[#F6EBE1] font-bold text-[#0B203F]" : "bg-[#FFF9F3] text-[#515151] hover:bg-[#F9EFE6]"}`}>
+                          <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition ${selected ? "border-[#0B203F] bg-[#0B203F] text-white" : "border-[#E3C7AE] bg-white"}`}>{selected && <Check size={15} strokeWidth={3} />}</span>
                           {item}
                         </button>
                       );

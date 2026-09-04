@@ -66,7 +66,7 @@ const Page = () => {
       className="flex min-h-screen items-center justify-center px-4 py-6 md:px-6"
       style={{
         fontFamily: '"Plus Jakarta Sans", sans-serif',
-        backgroundColor: "#D39A67",
+        backgroundColor: "#F8EFE8",
       }}
     >
       <div className="flex w-full max-w-[1040px] flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.10)] lg:min-h-[660px] lg:flex-row">
@@ -85,7 +85,7 @@ const Page = () => {
           <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
             <img src="/logo.png" className="w-14 md:w-16" alt="App logo" />
             <h2 className="mt-3 text-[18px] font-semibold tracking-[-0.02em] text-white md:text-[20px]">
-              Bllegence
+              CharacterED
             </h2>
      
           </div>
@@ -138,7 +138,7 @@ const Page = () => {
                 <select
                   value={selectedRole}
                   onChange={(event) => setSelectedRole(event.target.value)}
-                  className="h-[46px] w-full appearance-none rounded-full border border-[#E7D6C6] bg-[#FFF8F2] px-5 pr-12 text-[14px] font-medium text-[#6B5B4D] outline-none transition focus:border-[#B07340] focus:bg-white"
+                  className="h-[46px] w-full appearance-none rounded-full border border-[#E7D6C6] bg-[#FFF8F2] px-5 pr-12 text-[14px] font-medium text-[#6B5B4D] outline-none transition focus:border-[#0B203F] focus:bg-white"
                 >
                   {roleOptions.map((role) => (
                     <option key={role.key} value={role.key}>
@@ -160,14 +160,14 @@ const Page = () => {
                 <input
                   type="checkbox"
                   defaultChecked
-                  className="h-4 w-4 accent-[#B07340]"
+                  className="h-4 w-4 accent-[#0B203F]"
                 />
                 <span>Remember me</span>
               </label>
 
               <button
                 type="button"
-                className="text-[13px] font-semibold text-[#B07340] transition hover:opacity-80"
+                className="text-[13px] font-semibold text-[#0B203F] transition hover:opacity-80"
               >
                 Forgot Password?
               </button>
@@ -187,7 +187,7 @@ const Page = () => {
               Don&apos;t have an account?{" "}
               <Link
                 href="/signup"
-                className="font-semibold text-[#B07340] transition hover:opacity-80"
+                className="font-semibold text-[#0B203F] transition hover:opacity-80"
               >
                 Sign Up
               </Link>

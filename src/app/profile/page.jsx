@@ -21,7 +21,7 @@ const InputField = ({
 }) => {
   return (
     <div>
-      <label className="mb-[12px] block text-[15px] font-[600] leading-none text-[#19162F]">
+      <label className="mb-[12px] block text-[15px] font-[600] leading-none text-[#0B203F]">
         {label}
       </label>
 
@@ -31,7 +31,7 @@ const InputField = ({
         value={value}
         onChange={onChange}
         readOnly={readOnly}
-        className="h-[52px] w-full rounded-full bg-white px-[30px] text-[14px] font-[400] text-[#19162F] shadow-sm outline-none placeholder:text-[#A7A2AB] read-only:text-[#7C6A9A]"
+        className="h-[52px] w-full rounded-full bg-white px-[30px] text-[14px] font-[400] text-[#0B203F] shadow-sm outline-none placeholder:text-[#A7A2AB] read-only:text-[#0B203F]"
       />
     </div>
   );
@@ -115,7 +115,7 @@ const EditProfile = ({ onChangePassword, profile, setProfile }) => {
   return (
     <>
       <div className="mb-[38px] flex h-[56px] items-center rounded-[24px] border border-[#D8CFC7] bg-transparent px-[30px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           Edit Profile
         </h2>
       </div>
@@ -130,7 +130,7 @@ const EditProfile = ({ onChangePassword, profile, setProfile }) => {
         </button>
 
         <div className="relative mb-[34px] h-[154px] w-[154px]">
-          <div className="h-[154px] w-[154px] overflow-hidden rounded-full border-2 border-[#A76B3C] bg-white">
+          <div className="h-[154px] w-[154px] overflow-hidden rounded-full border-2 border-[#0B203F] bg-white">
             <UserAvatar
               profile={profile}
               src={form.photoURL}
@@ -143,7 +143,7 @@ const EditProfile = ({ onChangePassword, profile, setProfile }) => {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="absolute bottom-[18px] right-[2px] flex h-[32px] w-[32px] items-center justify-center rounded-full bg-[#A76B3C]"
+            className="absolute bottom-[18px] right-[2px] flex h-[32px] w-[32px] items-center justify-center rounded-full bg-[#0B203F]"
             aria-label="Change profile photo"
           >
             <img
@@ -196,7 +196,7 @@ const EditProfile = ({ onChangePassword, profile, setProfile }) => {
                   ? "bg-[#FDECE8] text-[#A7442F]"
                   : status.type === "success"
                     ? "bg-[#EAF8F0] text-[#2E8C5D]"
-                    : "bg-white text-[#7C6A9A]"
+                    : "bg-white text-[#0B203F]"
               }`}
             >
               {status.message}
@@ -206,7 +206,7 @@ const EditProfile = ({ onChangePassword, profile, setProfile }) => {
           <button
             type="submit"
             disabled={status.type === "loading"}
-            className="mt-[42px] flex h-[42px] w-[172px] items-center justify-center rounded-full bg-[#A76B3C] text-[17px] font-[600] leading-none text-white disabled:cursor-not-allowed disabled:opacity-70"
+            className="mt-[42px] flex h-[42px] w-[172px] items-center justify-center rounded-full bg-[#0B203F] text-[17px] font-[600] leading-none text-white disabled:cursor-not-allowed disabled:opacity-70"
           >
             {status.type === "loading" ? "Saving..." : "Save"}
           </button>
@@ -220,7 +220,7 @@ const ChangePassword = () => {
   return (
     <>
       <div className="mb-[38px] flex h-[56px] items-center rounded-[24px] border border-[#D8CFC7] bg-transparent px-[30px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           Change Password
         </h2>
       </div>
@@ -250,7 +250,7 @@ const ChangePassword = () => {
 
         <button
           type="submit"
-          className="mt-[38px] flex h-[42px] w-[172px] items-center justify-center rounded-full bg-[#A76B3C] text-[17px] font-[600] leading-none text-white"
+          className="mt-[38px] flex h-[42px] w-[172px] items-center justify-center rounded-full bg-[#0B203F] text-[17px] font-[600] leading-none text-white"
         >
           Save
         </button>
@@ -274,11 +274,11 @@ const ProfilePage = () => {
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-[18px] flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
               Good Morning {learning.greetingName}
             </p>
 
-            <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+            <h1 className="text-[22px] font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
               {learning.gradeLabel || profile?.role || "Profile"}
             </h1>
           </div>

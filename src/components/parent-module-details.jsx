@@ -51,13 +51,13 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
               Good Morning {data.greetingName}
             </p>
-            <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+            <h1 className="text-[22px] font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
               {data.displayName}
             </h1>
-            <p className="mt-1 text-sm font-medium text-[#7C6A9A]">
+            <p className="mt-1 text-sm font-medium text-[#0B203F]">
               {data.gradeLabel || "Student"}
             </p>
           </div>
@@ -77,11 +77,11 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
         </header>
 
         <div className="mb-6 flex min-h-[56px] flex-col gap-2 rounded-[24px] border border-[#DCCFC3] px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-[28px] sm:py-0">
-          <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+          <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
             Module Details
           </h2>
 
-          <p className="text-left text-[12px] font-[500] text-[#7C6A9A] sm:text-right sm:text-[15px]">
+          <p className="text-left text-[12px] font-[500] text-[#0B203F] sm:text-right sm:text-[15px]">
             Complete one module to unlock the next
           </p>
         </div>
@@ -90,7 +90,7 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
           <button
             type="button"
             onClick={onBack}
-            className="mb-4 inline-flex h-[42px] items-center rounded-full border border-[#D8C8BB] bg-white px-5 text-[14px] font-[600] text-[#A76B3C]"
+            className="mb-4 inline-flex h-[42px] items-center rounded-full border border-[#D8C8BB] bg-white px-5 text-[14px] font-[600] text-[#0B203F]"
           >
             Back to Progress
           </button>
@@ -109,8 +109,8 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
               </div>
             </div>
 
-            <h3 className="mt-6 text-[24px] font-[500] leading-[32px] text-[#19162F] sm:text-[32px] sm:leading-[40px]">
-              <span className="font-semibold text-[#A76B3C]">
+            <h3 className="mt-6 text-[24px] font-[500] leading-[32px] text-[#0B203F] sm:text-[32px] sm:leading-[40px]">
+              <span className="font-semibold text-[#0B203F]">
                 {selectedModule ? `${data.moduleNumber(selectedModule, 0)}.` : ""}
               </span>{" "}
               {selectedModule?.title || "No module selected"}
@@ -137,10 +137,10 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
                     </div>
                   </div>
 
-                  <h4 className="text-[24px] font-[600] leading-none text-[#A76B3C] sm:text-[26px]">
+                  <h4 className="text-[24px] font-[600] leading-none text-[#0B203F] sm:text-[26px]">
                     {item.value}
                   </h4>
-                  <p className="mt-2 text-[14px] leading-[18px] text-[#3E3548] sm:text-[16px]">
+                  <p className="mt-2 text-[14px] leading-[18px] text-[#0B203F] sm:text-[16px]">
                     {item.label}
                   </p>
                 </article>
@@ -153,7 +153,7 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
           </div>
 
           <div>
-            <h3 className="mb-5 text-[24px] font-semibold leading-[30px] text-[#19162F]">
+            <h3 className="mb-5 text-[24px] font-semibold leading-[30px] text-[#0B203F]">
               All Lessons
             </h3>
 
@@ -175,7 +175,7 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h4 className="truncate text-[18px] font-[500] leading-[24px] text-[#19162F] sm:text-[20px]">
+                    <h4 className="truncate text-[18px] font-[500] leading-[24px] text-[#0B203F] sm:text-[20px]">
                       {lesson.title || lesson.name || `Lesson ${index + 1}`}
                     </h4>
                     <p className="mt-1 text-[14px] text-[#A6A0AC] sm:text-[16px]">
@@ -197,7 +197,7 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
                   ) : (
                     <button
                       type="button"
-                      className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[#A76B3C] sm:h-[48px] sm:w-[48px]"
+                      className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[#0B203F] sm:h-[48px] sm:w-[48px]"
                     >
                       <div className="relative h-5 w-5 sm:h-5 sm:w-6">
                         <Image
@@ -212,7 +212,7 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
                 </article>
               ))}
               {!lessons.length ? (
-                <div className="rounded-[22px] bg-white/80 px-5 py-5 text-sm font-semibold text-[#7C6A9A] shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                <div className="rounded-[22px] bg-white/80 px-5 py-5 text-sm font-semibold text-[#0B203F] shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
                   No lessons have been added to this module yet.
                 </div>
               ) : null}
@@ -220,7 +220,7 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
               <button
                 type="button"
                 disabled={!quizCount}
-                className="flex w-full items-center gap-4 rounded-[22px] border border-[#A76B3C] bg-transparent px-4 py-5 text-[#A76B3C] sm:px-5"
+                className="flex w-full items-center gap-4 rounded-[22px] border border-[#0B203F] bg-transparent px-4 py-5 text-[#0B203F] sm:px-5"
               >
                 <div className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white">
                   <div className="relative h-6 w-6">
@@ -237,7 +237,7 @@ export default function ParentModuleDetails({ module, learning, onBack }) {
                   {quizCount ? "Take Quiz" : "No Quiz Added"}
                 </div>
 
-                <div className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[#A76B3C] sm:h-[48px] sm:w-[48px]">
+                <div className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full border border-[#0B203F] sm:h-[48px] sm:w-[48px]">
                   <div className="relative h-5 w-5 sm:h-6 sm:w-6">
                     <Image
                       src="/icons/arrow-up-right.png"

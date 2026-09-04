@@ -114,9 +114,9 @@ const StatCard = ({ icon, value, label }) => {
         <img src={icon} alt="" className="h-5 w-5 object-contain" />
       </div>
 
-      <h3 className="text-xl font-semibold text-[#A76B3C]">{value}</h3>
+      <h3 className="text-xl font-semibold text-[#0B203F]">{value}</h3>
 
-      <p className="text-[11px] text-[#19162F]">{label}</p>
+      <p className="text-[11px] text-[#0B203F]">{label}</p>
     </div>
   );
 };
@@ -153,11 +153,11 @@ const ProgressPage = () => {
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-[18px] flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+            <p className="text-base font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
               Good Morning {learning.greetingName}
             </p>
 
-            <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+            <h1 className="text-xl font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
               {learning.gradeLabel || "Student"}
             </h1>
           </div>
@@ -169,7 +169,7 @@ const ProgressPage = () => {
         </header>
 
         <div className="mb-[28px] flex min-h-[56px] items-center rounded-[24px] border border-[#D8CFC7] bg-transparent px-[30px]">
-          <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+          <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
             Progress
           </h2>
         </div>
@@ -177,11 +177,11 @@ const ProgressPage = () => {
         <LearningStatus status={learning.status} />
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <section className="rounded-2xl border border-[#A76B3C] bg-white p-4 sm:p-6">
+          <section className="rounded-2xl border border-[#0B203F] bg-white p-4 sm:p-6">
             <div className="rounded-2xl bg-white p-4 shadow-sm sm:p-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <span className="rounded-full bg-[#FBF6EE] px-4 py-2 text-xs font-[400] text-[#A76B3C] sm:text-sm">
+                  <span className="rounded-full bg-[#FBF6EE] px-4 py-2 text-xs font-[400] text-[#0B203F] sm:text-sm">
                     {activeModule
                       ? `Module ${learning.moduleNumber(activeModule, 0)} of ${learning.modules.length} - ${
                           activeProgress >= 100 ? "Completed" : "In Progress"
@@ -189,7 +189,7 @@ const ProgressPage = () => {
                       : "No module assigned"}
                   </span>
 
-                  <h2 className="mt-5 text-xl font-[600] text-[#19162F] sm:text-2xl">
+                  <h2 className="mt-5 text-xl font-[600] text-[#0B203F] sm:text-2xl">
                     {activeModule?.title || "Assigned modules will appear here"}
                   </h2>
 
@@ -202,7 +202,7 @@ const ProgressPage = () => {
 
                 <Link
                   href={activeModule ? `/module-details?moduleId=${activeModule.id}` : "/modules"}
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#A76B3C] sm:h-14 sm:w-14"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#0B203F] sm:h-14 sm:w-14"
                 >
                   <img
                     src="/icons/arrow-up-right.png"
@@ -213,13 +213,13 @@ const ProgressPage = () => {
               </div>
 
               <div className="mt-6">
-                <div className="mb-2 flex justify-between text-sm font-[400] text-[#A76B3C]">
+                <div className="mb-2 flex justify-between text-sm font-[400] text-[#0B203F]">
                   <span>Progress</span>
                   <span>{activeProgress}%</span>
                 </div>
 
                 <div className="h-2 rounded-full bg-[#FFF0D9]">
-                  <div className="h-full rounded-full bg-[#A76B3C]" style={{ width: `${activeProgress}%` }} />
+                  <div className="h-full rounded-full bg-[#0B203F]" style={{ width: `${activeProgress}%` }} />
                 </div>
               </div>
             </div>
@@ -233,7 +233,7 @@ const ProgressPage = () => {
 
           <section className="rounded-2xl bg-white p-4 shadow-sm sm:p-7">
             <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-xl font-[600] text-[#19162F] sm:text-2xl">
+              <h2 className="text-xl font-[600] text-[#0B203F] sm:text-2xl">
                 Weekly Activity
               </h2>
 
@@ -241,7 +241,7 @@ const ProgressPage = () => {
                 <button
                   type="button"
                   onClick={() => setIsActivityOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-2 whitespace-nowrap bg-transparent text-sm font-medium leading-none text-[#A76B3C]"
+                  className="inline-flex items-center gap-2 whitespace-nowrap bg-transparent text-sm font-medium leading-none text-[#0B203F]"
                 >
                   <span>{currentActivity.label}</span>
 
@@ -250,8 +250,8 @@ const ProgressPage = () => {
                       isActivityOpen ? "rotate-180" : ""
                     }`}
                   >
-                    <span className="absolute left-0 top-[2px] h-[2px] w-[9px] rotate-45 rounded-full bg-[#A76B3C]" />
-                    <span className="absolute right-0 top-[2px] h-[2px] w-[9px] -rotate-45 rounded-full bg-[#A76B3C]" />
+                    <span className="absolute left-0 top-[2px] h-[2px] w-[9px] rotate-45 rounded-full bg-[#0B203F]" />
+                    <span className="absolute right-0 top-[2px] h-[2px] w-[9px] -rotate-45 rounded-full bg-[#0B203F]" />
                   </span>
                 </button>
 
@@ -267,7 +267,7 @@ const ProgressPage = () => {
                         }}
                         className={`block w-full rounded-lg px-3 py-2 text-left text-sm font-medium transition ${
                           activityRange === range.key
-                            ? "bg-[#FBF6EE] text-[#A76B3C]"
+                            ? "bg-[#FBF6EE] text-[#0B203F]"
                             : "text-[#555555] hover:bg-[#FBF6EE]"
                         }`}
                       >
@@ -294,12 +294,12 @@ const ProgressPage = () => {
                     className="group flex h-full min-w-0 flex-col justify-end"
                   >
                     <div className="flex h-full min-w-0 flex-col items-center justify-end">
-                      <span className="mb-2 translate-y-2 whitespace-nowrap text-[9px] font-semibold text-[#A76B3C] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 sm:text-[11px]">
+                      <span className="mb-2 translate-y-2 whitespace-nowrap text-[9px] font-semibold text-[#0B203F] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 sm:text-[11px]">
                         {bar.value}
                       </span>
 
                       <div
-                        className="w-[10px] cursor-pointer rounded-t-md bg-[#A76B3C] transition-all duration-300 group-hover:bg-[#9F6335] sm:w-5 md:w-6 lg:w-7"
+                        className="w-[10px] cursor-pointer rounded-t-md bg-[#0B203F] transition-all duration-300 group-hover:bg-[#07162C] sm:w-5 md:w-6 lg:w-7"
                         style={{ height: bar.height }}
                       />
                     </div>
@@ -316,11 +316,11 @@ const ProgressPage = () => {
 
         <section className="mt-[28px]">
           <div className="mb-[18px] flex items-center justify-between">
-            <h2 className="text-[24px] font-semibold leading-none text-[#19162F]">
+            <h2 className="text-[24px] font-semibold leading-none text-[#0B203F]">
               Quiz Performance
             </h2>
 
-<button className="flex items-center gap-[5px] text-[13px] font-[500] text-[#A76B3C]">
+<button className="flex items-center gap-[5px] text-[13px] font-[500] text-[#0B203F]">
   See All
   <img
     src="/icons/arrow-right.png"
@@ -350,7 +350,7 @@ const ProgressPage = () => {
                   </div>
 
                   <div>
-                    <h3 className="text-[14px] font-semibold leading-none text-[#19162F]">
+                    <h3 className="text-[14px] font-semibold leading-none text-[#0B203F]">
                       {item.module}
                     </h3>
                     <p className="mt-[4px] text-[14px] font-[400] leading-none text-[#A7A2AB]">
@@ -359,13 +359,13 @@ const ProgressPage = () => {
                   </div>
                 </div>
 
-                <span className="text-[20px] font-semibold leading-none text-[#A76B3C]">
+                <span className="text-[20px] font-semibold leading-none text-[#0B203F]">
                   {item.score}
                 </span>
               </div>
             ))}
             {!quizItems.length && learning.status.type !== "loading" ? (
-              <div className="rounded-[12px] bg-white px-[18px] py-5 text-sm font-semibold text-[#7C6A9A] shadow-sm md:col-span-3">
+              <div className="rounded-[12px] bg-white px-[18px] py-5 text-sm font-semibold text-[#0B203F] shadow-sm md:col-span-3">
                 No quiz or module performance has been recorded yet.
               </div>
             ) : null}
@@ -373,7 +373,7 @@ const ProgressPage = () => {
         </section>
 
         <section className="mt-[26px]">
-          <h2 className="mb-[18px] text-[24px] font-semibold leading-none text-[#19162F]">
+          <h2 className="mb-[18px] text-[24px] font-semibold leading-none text-[#0B203F]">
             Skills Mastery
           </h2>
 
@@ -383,11 +383,11 @@ const ProgressPage = () => {
                 key={index}
                 className="flex min-h-[120px] flex-col items-center justify-center rounded-[14px] border border-[#E2C8B3] bg-transparent"
               >
-                <h3 className="text-[28px] font-semibold leading-none text-[#A76B3C]">
+                <h3 className="text-[28px] font-semibold leading-none text-[#0B203F]">
                   {skill.value}
                 </h3>
 
-                <p className="mt-[10px] whitespace-pre-line text-center text-[14px] font-[500] leading-[12px] text-[#19162F]">
+                <p className="mt-[10px] whitespace-pre-line text-center text-[14px] font-[500] leading-[12px] text-[#0B203F]">
                   {skill.label}
                 </p>
               </div>
@@ -396,8 +396,8 @@ const ProgressPage = () => {
         </section>
 
         <section className="mt-[26px] rounded-[14px] bg-white px-[24px] py-[22px] shadow-sm">
-          <h2 className="mb-[18px] flex items-center text-[24px] font-[500] leading-none text-[#19162F]">
-            <span className="mr-[8px] h-[26px] w-[3px] rounded-full bg-[#A76B3C]" />
+          <h2 className="mb-[18px] flex items-center text-[24px] font-[500] leading-none text-[#0B203F]">
+            <span className="mr-[8px] h-[26px] w-[3px] rounded-full bg-[#0B203F]" />
             Video Analytics
           </h2>
 
@@ -409,11 +409,11 @@ const ProgressPage = () => {
                   item.active ? "bg-[#FFF6EF]" : "bg-white"
                 }`}
               >
-                <h3 className="text-[24px] font-semibold leading-none text-[#A76B3C]">
+                <h3 className="text-[24px] font-semibold leading-none text-[#0B203F]">
                   {item.value}
                 </h3>
 
-                <p className="mt-[6px] text-[14px] font-[500] leading-none text-[#19162F]">
+                <p className="mt-[6px] text-[14px] font-[500] leading-none text-[#0B203F]">
                   {item.label}
                 </p>
               </div>
@@ -422,7 +422,7 @@ const ProgressPage = () => {
         </section>
 
         <section className="mt-[30px]">
-          <h2 className="mb-[18px] text-[24px] font-semibold leading-none text-[#19162F]">
+          <h2 className="mb-[18px] text-[24px] font-semibold leading-none text-[#0B203F]">
             Achievements
           </h2>
 
@@ -448,7 +448,7 @@ const ProgressPage = () => {
         </section>
 
         <section className="mt-[30px]">
-          <h2 className="mb-[18px] text-[24px] font-semibold leading-none text-[#19162F]">
+          <h2 className="mb-[18px] text-[24px] font-semibold leading-none text-[#0B203F]">
             Learning Timeline
           </h2>
 
@@ -465,7 +465,7 @@ const ProgressPage = () => {
                   </div>
 
                   <div>
-                    <h3 className="text-[14px] font-medium leading-none text-[#19162F]">
+                    <h3 className="text-[14px] font-medium leading-none text-[#0B203F]">
                       {item.title}
                     </h3>
 

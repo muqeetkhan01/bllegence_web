@@ -13,8 +13,8 @@ const InputField = ({
 }) => {
   const wrapperClass =
     variant === "filled"
-      ? "group h-16 bg-[#F7F7F8] border border-transparent rounded-full flex items-center px-6 transition-all duration-200 focus-within:border-[#B07340] focus-within:ring-2 focus-within:ring-[#B07340]/20"
-      : "group h-16 border border-[#D9D9D9] rounded-full flex items-center px-6 transition-all duration-200 focus-within:border-[#B07340] focus-within:ring-2 focus-within:ring-[#B07340]/20";
+      ? "group h-16 bg-[#F7F7F8] border border-transparent rounded-full flex items-center px-6 transition-all duration-200 focus-within:border-[#0B203F] focus-within:ring-2 focus-within:ring-[#0B203F]/20"
+      : "group h-16 border border-[#D9D9D9] rounded-full flex items-center px-6 transition-all duration-200 focus-within:border-[#0B203F] focus-within:ring-2 focus-within:ring-[#0B203F]/20";
 
   const iconClass =
     "w-5 h-5 brightness-0 opacity-40 transition-all duration-200 group-focus-within:opacity-100";

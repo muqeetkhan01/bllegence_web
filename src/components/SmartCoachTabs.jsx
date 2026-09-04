@@ -9,7 +9,7 @@ const SmartCoachTabs = ({ activeTab, onTabChange }) => {
 
   return (
     <div className="mb-[24px] flex min-h-[61px]  flex-col gap-3 rounded-[24px] border border-[#D8CFC7] bg-transparent px-[24px] py-3 sm:flex-row sm:items-center sm:justify-between sm:px-[30px] sm:py-0">
-      <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+      <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
         Smart Coach
       </h2>
 
@@ -19,8 +19,8 @@ const SmartCoachTabs = ({ activeTab, onTabChange }) => {
   onClick={() => onTabChange("chat")}
   className={`h-[30px] w-[136px] rounded-full text-[12px] leading-none shadow-sm transition ${
     isNewChatActive
-      ? "border border-[#A76B3C] bg-transparent font-[600] text-[#A76B3C]"
-      : "border border-[#E2D8CF] bg-white font-[500] text-[#19162F]"
+      ? "border border-[#0B203F] bg-transparent font-[600] text-[#0B203F]"
+      : "border border-[#E2D8CF] bg-white font-[500] text-[#0B203F]"
   }`}
 >
   Start New Chat
@@ -31,8 +31,8 @@ const SmartCoachTabs = ({ activeTab, onTabChange }) => {
     onClick={() => onTabChange("previous")}
     className={`h-[30px] w-[116px] rounded-full text-[12px] leading-none shadow-sm transition ${
       isPreviousChatsActive
-        ? "bg-[#A76B3C] font-[600] text-white"
-        : "border border-[#E2D8CF] bg-white font-[500] text-[#19162F]"
+        ? "bg-[#0B203F] font-[600] text-white"
+        : "border border-[#E2D8CF] bg-white font-[500] text-[#0B203F]"
     }`}
   >
     Previous Chats

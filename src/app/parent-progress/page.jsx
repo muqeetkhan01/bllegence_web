@@ -45,13 +45,13 @@ export default function ProgressPage() {
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
               Good Morning {learning.greetingName}
             </p>
-            <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+            <h1 className="text-[22px] font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
               {learning.displayName}
             </h1>
-            <p className="mt-1 text-sm font-medium text-[#7C6A9A]">
+            <p className="mt-1 text-sm font-medium text-[#0B203F]">
               {learning.gradeLabel || "Student"}
             </p>
           </div>
@@ -68,7 +68,7 @@ export default function ProgressPage() {
         </header>
 
         <div className="mb-6 flex min-h-[56px] items-center rounded-[24px] border border-[#DCCFC3] px-5 sm:px-[28px]">
-          <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+          <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
             Progress
           </h2>
         </div>
@@ -77,7 +77,7 @@ export default function ProgressPage() {
 
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,0.96fr)_minmax(520px,1.04fr)]">
           <section className="rounded-[24px] bg-white/70 p-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)] sm:p-6">
-            <h3 className="text-[28px] font-[600] leading-[34px] text-[#19162F]">
+            <h3 className="text-[28px] font-[600] leading-[34px] text-[#0B203F]">
               {activeModule?.title || "Assigned modules will appear here"}
             </h3>
 
@@ -89,21 +89,21 @@ export default function ProgressPage() {
 
             <div className="mt-6">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-[15px] font-[400] text-[#A76B3C]">
+                <span className="text-[15px] font-[400] text-[#0B203F]">
                   Progress
                 </span>
-                <span className="text-[15px] font-[500] text-[#A76B3C]">
+                <span className="text-[15px] font-[500] text-[#0B203F]">
                   {activeProgress}%
                 </span>
               </div>
 
               <div className="h-[10px] rounded-full bg-[#F2E7CF]">
-                <div className="h-[10px] rounded-full bg-[#A76B3C]" style={{ width: `${activeProgress}%` }} />
+                <div className="h-[10px] rounded-full bg-[#0B203F]" style={{ width: `${activeProgress}%` }} />
               </div>
             </div>
 
             <div className="mt-10">
-              <h4 className="text-[22px] font-[600] leading-[28px] text-[#19162F]">
+              <h4 className="text-[22px] font-[600] leading-[28px] text-[#0B203F]">
                 Quiz Performance
               </h4>
 
@@ -121,7 +121,7 @@ export default function ProgressPage() {
                   </div>
 
                   <div>
-                    <p className="text-[20px] font-[500] leading-none text-[#19162F]">
+                    <p className="text-[20px] font-[500] leading-none text-[#0B203F]">
                       {activeModule ? `Module ${learning.moduleNumber(activeModule, 0)}` : "No module"}
                     </p>
                     <p className="mt-2 text-[14px] font-[400] leading-none text-[#A6A0AC]">
@@ -130,14 +130,14 @@ export default function ProgressPage() {
                   </div>
                 </div>
 
-                <div className="text-[24px] font-[600] text-[#A76B3C] sm:text-[28px]">
+                <div className="text-[24px] font-[600] text-[#0B203F] sm:text-[28px]">
                   {Number(activeModule?.scorePercent ?? activeModule?.averageScore ?? activeProgress) || 0}%
                 </div>
               </div>
             </div>
 
             <div className="mt-10">
-              <h4 className="text-[22px] font-[600] leading-[28px] text-[#19162F]">
+              <h4 className="text-[22px] font-[600] leading-[28px] text-[#0B203F]">
                 Skills Mastery
               </h4>
 
@@ -147,10 +147,10 @@ export default function ProgressPage() {
                     key={item.label}
                     className="rounded-[18px] border border-[#D8C8BB] bg-transparent px-4 py-5"
                   >
-                    <p className="text-[28px] font-[600] leading-none text-[#A76B3C]">
+                    <p className="text-[28px] font-[600] leading-none text-[#0B203F]">
                       {item.value}
                     </p>
-                    <p className="mt-4 whitespace-pre-line text-[14px] font-[400] leading-[18px] text-[#3E3548]">
+                    <p className="mt-4 whitespace-pre-line text-[14px] font-[400] leading-[18px] text-[#0B203F]">
                       {item.label}
                     </p>
                   </div>
@@ -160,7 +160,7 @@ export default function ProgressPage() {
           </section>
 
           <section>
-            <h3 className="mb-5 text-[24px] font-[600] leading-[30px] text-[#A76B3C]">
+            <h3 className="mb-5 text-[24px] font-[600] leading-[30px] text-[#0B203F]">
               Assigned Modules
             </h3>
 
@@ -173,7 +173,7 @@ export default function ProgressPage() {
                   className="min-h-[215px] rounded-[24px] bg-white/70 p-6 text-left shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.05)]"
                 >
                   <div className="mb-8 flex items-start justify-between">
-                    <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#E5D7CC] bg-[#F7F0E9] text-[20px] font-[500] text-[#A76B3C]">
+                    <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full border border-[#E5D7CC] bg-[#F7F0E9] text-[20px] font-[500] text-[#0B203F]">
                       {learning.moduleNumber(module, index)}
                     </div>
 
@@ -187,7 +187,7 @@ export default function ProgressPage() {
                     </div>
                   </div>
 
-                  <h4 className="whitespace-pre-line text-[22px] font-[600] leading-[28px] text-[#19162F]">
+                  <h4 className="whitespace-pre-line text-[22px] font-[600] leading-[28px] text-[#0B203F]">
                     {module.title}
                   </h4>
 
@@ -207,7 +207,7 @@ export default function ProgressPage() {
                 </button>
               ))}
               {!moduleCards.length && learning.status.type !== "loading" ? (
-                <div className="rounded-[24px] bg-white/70 p-6 text-sm font-semibold text-[#7C6A9A] shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
+                <div className="rounded-[24px] bg-white/70 p-6 text-sm font-semibold text-[#0B203F] shadow-[0_2px_10px_rgba(0,0,0,0.02)]">
                   No assigned modules found for this child.
                 </div>
               ) : null}

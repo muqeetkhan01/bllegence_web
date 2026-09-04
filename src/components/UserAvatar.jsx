@@ -41,7 +41,7 @@ const UserAvatar = ({
 
   return (
     <span
-      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F5E4D6] font-semibold text-[#A76B3C] ${className}`}
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F5E4D6] font-semibold text-[#0B203F] ${className}`}
       aria-label={alt}
     >
       {photo ? (

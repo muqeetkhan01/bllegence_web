@@ -24,14 +24,14 @@ const QuizResult = ({ result, onBackToModule }) => {
   return (
     <div className="w-full" style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}>
       <div className="mb-[64px] flex min-h-[56px] items-center rounded-[24px] border border-[#D8CFC7] bg-transparent px-[30px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           Quiz Details
         </h2>
       </div>
 
       <section className="flex flex-col items-center">
-        <div className="flex h-[180px] w-[180px] flex-col items-center justify-center rounded-full border border-[#A76B3C]">
-          <h1 className="text-[34px] font-[500] leading-none text-[#A46532]">
+        <div className="flex h-[180px] w-[180px] flex-col items-center justify-center rounded-full border border-[#0B203F]">
+          <h1 className="text-[34px] font-[500] leading-none text-[#0B203F]">
             {scorePercent}%
           </h1>
 
@@ -50,7 +50,7 @@ const QuizResult = ({ result, onBackToModule }) => {
               key={item.label}
               className="flex min-h-[120px] flex-col items-center justify-center rounded-[16px] border border-[#F1D8C5] bg-white shadow-sm"
             >
-              <h2 className="text-[32px] font-[500] leading-none text-[#A46532]">
+              <h2 className="text-[32px] font-[500] leading-none text-[#0B203F]">
                 {item.value}
               </h2>
 
@@ -67,11 +67,11 @@ const QuizResult = ({ result, onBackToModule }) => {
               key={item.label}
               className="flex min-h-[104px] flex-col items-center justify-center rounded-[14px] border border-[#E2C8B3] bg-transparent px-4"
             >
-              <h3 className="text-[28px] font-[600] leading-none text-[#A46532]">
+              <h3 className="text-[28px] font-[600] leading-none text-[#0B203F]">
                 {item.correct}/{item.total}
               </h3>
 
-              <p className="mt-[12px] text-center text-[12px] font-[400] leading-none text-[#19162F]">
+              <p className="mt-[12px] text-center text-[12px] font-[400] leading-none text-[#0B203F]">
                 {item.label}
               </p>
             </div>
@@ -81,7 +81,7 @@ const QuizResult = ({ result, onBackToModule }) => {
         <button
           type="button"
           onClick={onBackToModule}
-          className="mt-[72px] h-[46px] rounded-full bg-[#A76B3C] px-[30px] text-[16px] font-[600] leading-none text-white"
+          className="mt-[72px] h-[46px] rounded-full bg-[#0B203F] px-[30px] text-[16px] font-[600] leading-none text-white"
         >
           Back to module screen
         </button>

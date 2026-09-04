@@ -27,8 +27,8 @@ const certificates = [
 
 const CertificateCard = ({ certificate, onView }) => {
   return (
-    <div className="min-h-[318px] rounded-[8px] border border-[#A76B3C] bg-[#A76B3C]/19 px-[20px] pb-[22px] pt-[18px]">
-      <h3 className="mb-[15px] text-center text-[16px] font-semibold leading-none text-[#19162F]">
+    <div className="min-h-[318px] rounded-[8px] border border-[#0B203F] bg-[#0B203F]/19 px-[20px] pb-[22px] pt-[18px]">
+      <h3 className="mb-[15px] text-center text-[16px] font-semibold leading-none text-[#0B203F]">
         {certificate.title}
       </h3>
 
@@ -43,7 +43,7 @@ const CertificateCard = ({ certificate, onView }) => {
       <div className="mt-[20px] flex items-center justify-center gap-[8px]">
         <button
           type="button"
-          className="flex h-[28px] w-[112px] items-center justify-center rounded-full bg-[#A76B3C] text-[12px] font-semibold leading-none text-white"
+          className="flex h-[28px] w-[112px] items-center justify-center rounded-full bg-[#0B203F] text-[12px] font-semibold leading-none text-white"
         >
           Download
         </button>
@@ -51,7 +51,7 @@ const CertificateCard = ({ certificate, onView }) => {
         <button
           type="button"
           onClick={() => onView(certificate)}
-          className="flex h-[28px] w-[112px] items-center justify-center rounded-full border border-[#D9C7B9] bg-transparent text-[12px] font-[500] leading-none text-[#19162F]"
+          className="flex h-[28px] w-[112px] items-center justify-center rounded-full border border-[#D9C7B9] bg-transparent text-[12px] font-[500] leading-none text-[#0B203F]"
         >
           View
         </button>
@@ -66,7 +66,7 @@ const CertificateModal = ({ certificate, onClose }) => {
   }
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-[#A76B3C]/85 px-4 py-10">
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-[#0B203F]/85 px-4 py-10">
       <div className="relative w-full max-w-[930px]">
         <button
           type="button"
@@ -101,11 +101,11 @@ const CertificatesPage = () => {
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-[18px] flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+            <p className="text-base font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
               Good Morning {learning.greetingName}
             </p>
 
-            <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+            <h1 className="text-xl font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
               {learning.gradeLabel || "Student"}
             </h1>
           </div>
@@ -118,7 +118,7 @@ const CertificatesPage = () => {
         </header>
 
         <div className="mb-[22px] flex h-[56px] items-center rounded-[24px] border border-[#D8CFC7] bg-transparent px-[30px]">
-          <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+          <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
             Certificates
           </h2>
         </div>

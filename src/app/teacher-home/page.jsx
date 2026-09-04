@@ -60,11 +60,11 @@ export default function Page() {
               {/* Header */}
               <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+                  <p className="text-base font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
                     Good Morning {learning.greetingName}
                   </p>
 
-                  <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+                  <h1 className="text-xl font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
                     {learning.gradeLabel || "Teacher"}
                   </h1>
                 </div>
@@ -78,7 +78,7 @@ export default function Page() {
               {/* Title */}
               <div className="mb-8">
                 <div className="flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-4 sm:px-[28px]">
-                  <h1 className="text-[22px] font-[500] leading-none text-[#19162F]">
+                  <h1 className="text-[22px] font-[500] leading-none text-[#0B203F]">
                     Students
                   </h1>
                 </div>
@@ -99,7 +99,7 @@ export default function Page() {
                       />
                     </div>
 
-                    <h3 className="mt-6 text-[22px] font-semibold text-[#A76B3C]">
+                    <h3 className="mt-6 text-[22px] font-semibold text-[#0B203F]">
                       {item.value}
                     </h3>
 
@@ -112,11 +112,11 @@ export default function Page() {
 
               {/* Search */}
               <div className="mt-12 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                <h2 className="text-[22px] font-semibold text-[#20203A]">
+                <h2 className="text-[22px] font-semibold text-[#0B203F]">
                   All Students
                 </h2>
 
-                <div className="flex h-[56px] w-full items-center rounded-full border border-[#A76B3C] bg-transparent px-6 lg:w-[430px]">
+                <div className="flex h-[56px] w-full items-center rounded-full border border-[#0B203F] bg-transparent px-6 lg:w-[430px]">
                   <input
                     placeholder="Search here..."
                     className="flex-1 bg-transparent text-[15px] text-[#222222] outline-none placeholder:text-[#7A7A7A]"
@@ -156,7 +156,7 @@ export default function Page() {
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <h3 className="text-[22px] font-semibold text-[#A76B3C]">
+                      <h3 className="text-[22px] font-semibold text-[#0B203F]">
                         {student.progress}
                       </h3>
                       <p className="text-[14px] text-[#B4B4B4]">

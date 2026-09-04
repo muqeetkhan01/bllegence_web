@@ -29,7 +29,7 @@ export default function ParentUpcoming() {
           key={item.id}
           className="rounded-[24px] bg-white/75 px-6 py-5 shadow-[0_2px_10px_rgba(0,0,0,0.02)]"
         >
-          <h3 className="text-[20px] font-[500] leading-[28px] text-[#2A252C]">
+          <h3 className="text-[20px] font-[500] leading-[28px] text-[#0B203F]">
             {item.title}
           </h3>
 
@@ -42,7 +42,7 @@ export default function ParentUpcoming() {
               {item.type === "confirm" ? (
                 <button
                   type="button"
-                  className="inline-flex h-[40px] min-w-[122px] items-center justify-center rounded-full bg-[#A76B3C] px-5 text-[14px] font-[600] text-white"
+                  className="inline-flex h-[40px] min-w-[122px] items-center justify-center rounded-full bg-[#0B203F] px-5 text-[14px] font-[600] text-white"
                 >
                   Confirm Booking
                 </button>
@@ -50,14 +50,14 @@ export default function ParentUpcoming() {
                 <>
                   <button
                     type="button"
-                    className="inline-flex h-[40px] min-w-[128px] items-center justify-center rounded-full bg-[#F6EADF] px-5 text-[14px] font-[600] text-[#A76B3C]"
+                    className="inline-flex h-[40px] min-w-[128px] items-center justify-center rounded-full bg-[#F6EADF] px-5 text-[14px] font-[600] text-[#0B203F]"
                   >
                     Booking Confirmed
                   </button>
 
                   <button
                     type="button"
-                    className="inline-flex h-[40px] min-w-[105px] items-center justify-center rounded-full bg-[#A76B3C] px-5 text-[14px] font-[600] text-white"
+                    className="inline-flex h-[40px] min-w-[105px] items-center justify-center rounded-full bg-[#0B203F] px-5 text-[14px] font-[600] text-white"
                   >
                     Change Time
                   </button>

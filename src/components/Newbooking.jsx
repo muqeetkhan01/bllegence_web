@@ -87,7 +87,7 @@ export default function Newbooking({ onSuccess }) {
   return (
     <>
       <div className="mb-[18px] flex min-h-[58px] items-center rounded-[24px] border border-[#D9D0C7] px-[18px] py-3 sm:px-[30px] sm:py-[10px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           NewBooking
         </h2>
       </div>
@@ -97,7 +97,7 @@ export default function Newbooking({ onSuccess }) {
         className="grid w-full grid-cols-1 gap-y-8 xl:grid-cols-[507px_420px] xl:gap-x-[48px]"
       >
         <section className="rounded-[27px] bg-white px-[42px] pb-[34px] pt-[34px]">
-          <h3 className="text-[18px] font-[500] leading-[28px] text-[#19162F]">
+          <h3 className="text-[18px] font-[500] leading-[28px] text-[#0B203F]">
             Select date
           </h3>
 
@@ -157,7 +157,7 @@ export default function Newbooking({ onSuccess }) {
               {weekDays.map((day, index) => (
                 <div
                   key={`${day}-${index}`}
-                  className="text-[18px] font-[400] leading-[28px] text-[#2F2B31]"
+                  className="text-[18px] font-[400] leading-[28px] text-[#0B203F]"
                 >
                   {day}
                 </div>
@@ -171,10 +171,10 @@ export default function Newbooking({ onSuccess }) {
                     onClick={() => setSelectedDate(item.value)}
                     className={`mx-auto flex h-[48px] w-[48px] items-center justify-center rounded-full text-[18px] font-[400] leading-none ${
                       item.value === selectedDate
-                        ? "bg-[#A76B3C] text-white"
+                        ? "bg-[#0B203F] text-white"
                         : item.value === 5
-                        ? "border border-[#A76B3C] text-[#A76B3C]"
-                        : "text-[#2F2B31]"
+                        ? "border border-[#0B203F] text-[#0B203F]"
+                        : "text-[#0B203F]"
                     }`}
                   >
                     {item.value}
@@ -189,7 +189,7 @@ export default function Newbooking({ onSuccess }) {
 
         <section className="pt-[2px]">
           <div>
-            <label className="mb-[24px] block text-[16px] font-[500] leading-[24px] text-[#19162F]">
+            <label className="mb-[24px] block text-[16px] font-[500] leading-[24px] text-[#0B203F]">
               Select Time
             </label>
 
@@ -201,7 +201,7 @@ export default function Newbooking({ onSuccess }) {
                   value={formData.timeFrom}
                   onChange={handleChange}
                   placeholder="Time From"
-                  className="h-[48px] w-full rounded-full bg-white px-[30px] pr-[52px] text-[16px] font-[400] text-[#19162F] outline-none placeholder:text-[#B6B1AC]"
+                  className="h-[48px] w-full rounded-full bg-white px-[30px] pr-[52px] text-[16px] font-[400] text-[#0B203F] outline-none placeholder:text-[#B6B1AC]"
                 />
                 <div className="pointer-events-none absolute right-[18px] top-1/2 -translate-y-1/2">
                   <Image
@@ -221,7 +221,7 @@ export default function Newbooking({ onSuccess }) {
                   value={formData.timeTo}
                   onChange={handleChange}
                   placeholder="Time To"
-                  className="h-[48px] w-full rounded-full bg-white px-[30px] pr-[52px] text-[16px] font-[400] text-[#19162F] outline-none placeholder:text-[#B6B1AC]"
+                  className="h-[48px] w-full rounded-full bg-white px-[30px] pr-[52px] text-[16px] font-[400] text-[#0B203F] outline-none placeholder:text-[#B6B1AC]"
                 />
                 <div className="pointer-events-none absolute right-[18px] top-1/2 -translate-y-1/2">
                   <Image
@@ -237,7 +237,7 @@ export default function Newbooking({ onSuccess }) {
           </div>
 
           <div className="mt-[20px]">
-            <label className="mb-[10px] block text-[16px] font-[500] leading-[24px] text-[#19162F]">
+            <label className="mb-[10px] block text-[16px] font-[500] leading-[24px] text-[#0B203F]">
               Description
             </label>
 
@@ -247,13 +247,13 @@ export default function Newbooking({ onSuccess }) {
               onChange={handleChange}
               placeholder="Write here ..."
               rows={8}
-              className="min-h-[198px] w-full resize-none rounded-[26px] bg-white px-[26px] py-[22px] text-[16px] font-[400] text-[#19162F] outline-none placeholder:text-[#AAA4A0]"
+              className="min-h-[198px] w-full resize-none rounded-[26px] bg-white px-[26px] py-[22px] text-[16px] font-[400] text-[#0B203F] outline-none placeholder:text-[#AAA4A0]"
             />
           </div>
 
           <button
             type="submit"
-            className="mt-[36px] inline-flex h-[56px] min-w-[220px] items-center justify-center rounded-full bg-[#A76B3C] px-[26px] text-[16px] font-[600] text-white"
+            className="mt-[36px] inline-flex h-[56px] min-w-[220px] items-center justify-center rounded-full bg-[#0B203F] px-[26px] text-[16px] font-[600] text-white"
           >
             Send Booking Request
           </button>

@@ -5,7 +5,7 @@ import React, { useState } from "react";
 
 function FieldLabel({ children }) {
   return (
-    <label className="mb-[12px] block text-[14px] font-[500] leading-none text-[#231D41]">
+    <label className="mb-[12px] block text-[14px] font-[500] leading-none text-[#0B203F]">
       {children}
     </label>
   );
@@ -16,7 +16,7 @@ function RoundedInput({ placeholder, type = "text" }) {
     <input
       type={type}
       placeholder={placeholder}
-      className="h-[52px] w-full rounded-full bg-white px-[28px] text-[14px] font-[400] text-[#231D41] placeholder:text-[#A6A1A8] outline-none"
+      className="h-[52px] w-full rounded-full bg-white px-[28px] text-[14px] font-[400] text-[#0B203F] placeholder:text-[#A6A1A8] outline-none"
     />
   );
 }
@@ -46,7 +46,7 @@ function BasicForm({ onSave }) {
   return (
     <section className="w-full">
       <div className="w-full rounded-[25px] border border-[#D8D1CA] bg-transparent px-[30px] py-[15px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#231D41]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           Add New Event
         </h2>
       </div>
@@ -68,14 +68,14 @@ function BasicForm({ onSave }) {
           <FieldLabel>Description</FieldLabel>
           <textarea
             placeholder="Enter description here"
-            className="h-[192px] w-full resize-none rounded-[24px] bg-white px-[28px] py-[18px] text-[14px] font-[400] text-[#231D41] placeholder:text-[#A6A1A8] outline-none"
+            className="h-[192px] w-full resize-none rounded-[24px] bg-white px-[28px] py-[18px] text-[14px] font-[400] text-[#0B203F] placeholder:text-[#A6A1A8] outline-none"
           />
         </div>
 
         <button
           type="button"
           onClick={onSave}
-          className="mt-[32px] flex h-[50px] w-[200px] items-center justify-center rounded-full bg-[#A76B3C] text-[17px] font-[600] leading-none text-white"
+          className="mt-[32px] flex h-[50px] w-[200px] items-center justify-center rounded-full bg-[#0B203F] text-[17px] font-[600] leading-none text-white"
         >
           Save
         </button>
@@ -88,7 +88,7 @@ function DetailedForm() {
   return (
     <section className="w-full">
       <div className="w-full rounded-[25px] border border-[#D8D1CA] bg-transparent px-[30px] py-[15px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#231D41]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           Add New Event
         </h2>
       </div>
@@ -135,12 +135,12 @@ function DetailedForm() {
           <FieldLabel>Description</FieldLabel>
           <textarea
             placeholder="Enter description here"
-            className="h-[204px] w-full resize-none rounded-[24px] bg-white px-[28px] py-[18px] text-[14px] font-[400] text-[#231D41] placeholder:text-[#A6A1A8] outline-none"
+            className="h-[204px] w-full resize-none rounded-[24px] bg-white px-[28px] py-[18px] text-[14px] font-[400] text-[#0B203F] placeholder:text-[#A6A1A8] outline-none"
           />
         </div>
 
         <div className="mt-[26px]">
-          <label className="flex h-[160px] w-full max-w-[390px] cursor-pointer flex-col items-center justify-center rounded-[18px] border border-dashed border-[#A76B3C] bg-transparent">
+          <label className="flex h-[160px] w-full max-w-[390px] cursor-pointer flex-col items-center justify-center rounded-[18px] border border-dashed border-[#0B203F] bg-transparent">
             <input type="file" className="hidden" />
             <img
               src="/icons/upload.png"
@@ -156,7 +156,7 @@ function DetailedForm() {
      
         <button
           type="button"
-          className="mt-[32px] flex h-[50px] w-[200px] items-center justify-center rounded-full bg-[#A76B3C] text-[17px] font-[600] leading-none text-white"
+          className="mt-[32px] flex h-[50px] w-[200px] items-center justify-center rounded-full bg-[#0B203F] text-[17px] font-[600] leading-none text-white"
         >
           Save
         </button>

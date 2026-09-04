@@ -17,7 +17,7 @@ export default function ParentConfirmedBooking({
   return (
     <section className="w-full">
       <div className="mb-9 flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-4 py-3 sm:px-[28px] sm:py-[10px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           Booking Details
         </h2>
       </div>
@@ -25,37 +25,37 @@ export default function ParentConfirmedBooking({
       <div className="rounded-[26px] bg-white px-6 py-7 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4 md:gap-x-8">
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#A76B3C]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
               Date
             </p>
-            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#19162F]">
+            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#0B203F]">
               {booking.date}
             </p>
           </div>
 
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#A76B3C]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
               Amount
             </p>
-            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#19162F]">
+            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#0B203F]">
               {booking.amount}
             </p>
           </div>
 
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#A76B3C]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
               Start time
             </p>
-            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#19162F]">
+            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#0B203F]">
               {booking.startTime}
             </p>
           </div>
 
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#A76B3C]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
               End time
             </p>
-            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#19162F]">
+            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#0B203F]">
               {booking.endTime}
             </p>
           </div>
@@ -63,11 +63,11 @@ export default function ParentConfirmedBooking({
       </div>
 
       <div className="mt-8">
-        <h3 className="mb-3 text-[16px] font-[500] leading-[22px] text-[#19162F]">
+        <h3 className="mb-3 text-[16px] font-[500] leading-[22px] text-[#0B203F]">
           Meeting link and description
         </h3>
 
-        <div className="min-h-[136px] rounded-[24px] border border-[#A76B3C] bg-transparent px-5 py-4">
+        <div className="min-h-[136px] rounded-[24px] border border-[#0B203F] bg-transparent px-5 py-4">
           <p className="text-[16px] font-[400] leading-[22px] text-[#9B948D]">
             {booking.meetingInfo}
           </p>
@@ -78,7 +78,7 @@ export default function ParentConfirmedBooking({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex h-[56px] min-w-[230px] items-center justify-center rounded-full bg-[#E8D9CC] px-8 text-[18px] font-[600] text-[#A76B3C]"
+          className="inline-flex h-[56px] min-w-[230px] items-center justify-center rounded-full bg-[#E8D9CC] px-8 text-[18px] font-[600] text-[#0B203F]"
         >
           Booking Confirmed
         </button>
@@ -86,7 +86,7 @@ export default function ParentConfirmedBooking({
         <button
           type="button"
           onClick={onChangeTime}
-          className="inline-flex h-[56px] min-w-[230px] items-center justify-center rounded-full bg-[#A76B3C] px-8 text-[18px] font-[600] text-white"
+          className="inline-flex h-[56px] min-w-[230px] items-center justify-center rounded-full bg-[#0B203F] px-8 text-[18px] font-[600] text-white"
         >
           Change Time
         </button>

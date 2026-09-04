@@ -47,7 +47,7 @@ export async function loginWithEmail({ email, password, expectedRole }) {
 
   if (!profile) {
     await signOutCurrentUser();
-    throw new Error("This account is not registered in Bllegence yet.");
+    throw new Error("This account is not registered in CharacterED yet.");
   }
 
   if (expectedRole && profile.role !== expectedRole) {

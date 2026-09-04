@@ -59,14 +59,14 @@ function FaqItem({ faq, isOpen, onToggle }) {
         className="flex min-h-[68px] w-full items-center justify-between gap-5 px-4 py-4 text-left sm:px-8"
       >
         <span
-          className={`text-[20px] leading-[28px] text-[#19162F] sm:text-[22px] ${
+          className={`text-[20px] leading-[28px] text-[#0B203F] sm:text-[22px] ${
             isOpen ? "font-[600]" : "font-[400]"
           }`}
         >
           {faq.question}
         </span>
 
-        <span className="shrink-0 text-[34px] font-[300] leading-none text-[#A76B3C] sm:text-[40px]">
+        <span className="shrink-0 text-[34px] font-[300] leading-none text-[#0B203F] sm:text-[40px]">
           {isOpen ? "+" : "+"}
         </span>
       </button>
@@ -109,10 +109,10 @@ export default function Page() {
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
               Good Morning {learning.greetingName}
             </p>
-            <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+            <h1 className="text-[22px] font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
               {learning.gradeLabel || "Student"}
             </h1>
           </div>
@@ -124,23 +124,23 @@ export default function Page() {
         </header>
 
         <div className="mb-6 flex min-h-[56px] items-center rounded-[24px] border border-[#DCCFC3] px-5 sm:px-[28px]">
-          <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+          <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
             FAQs
           </h2>
         </div>
 
         <section className="mb-8 flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
-       <h3 className="max-w-[578px] text-[24px] font-semibold leading-[30px] text-[#A76B3C]">
+       <h3 className="max-w-[578px] text-[24px] font-semibold leading-[30px] text-[#0B203F]">
   Find answers about modules, quizzes, progress tracking, and Smart Coach.
 </h3>
 
-          <div className="flex h-[54px] w-full max-w-[345px] items-center rounded-full border border-[#A76B3C] px-5 sm:h-[56px] sm:px-6">
+          <div className="flex h-[54px] w-full max-w-[345px] items-center rounded-full border border-[#0B203F] px-5 sm:h-[56px] sm:px-6">
             <input
               type="text"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search here..."
-              className="h-full min-w-0 flex-1 bg-transparent text-[15px] font-[400] text-[#19162F] outline-none placeholder:text-[#514C53]"
+              className="h-full min-w-0 flex-1 bg-transparent text-[15px] font-[400] text-[#0B203F] outline-none placeholder:text-[#514C53]"
             />
 
             <img

@@ -38,11 +38,11 @@ const Page = () => {
           {/* Header */}
           <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+              <p className="text-base font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
                 Good Morning {learning.greetingName}
               </p>
 
-              <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+              <h1 className="text-xl font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
                 {learning.gradeLabel || "Student"}
               </h1>
             </div>
@@ -56,7 +56,7 @@ const Page = () => {
           {/* Title */}
           <div className="mb-8">
             <div className="flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-4 sm:px-[28px]">
-              <h1 className="text-[22px] font-[500] leading-none text-[#19162F]">
+              <h1 className="text-[22px] font-[500] leading-none text-[#0B203F]">
                 FAQs
               </h1>
             </div>
@@ -64,12 +64,12 @@ const Page = () => {
 
           {/* Heading + Search */}
           <div className="mt-7 flex flex-col gap-6 xl:flex-row xl:items-start xl:justify-between">
-            <h2 className="max-w-[700px] text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#A76B3C] sm:text-[32px]">
+            <h2 className="max-w-[700px] text-[24px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#0B203F] sm:text-[32px]">
               Find answers about modules, quizzes, progress tracking, and Smart
               Coach.
             </h2>
 
-            <div className="flex h-[56px] w-full max-w-[345px] items-center rounded-full border border-[#A76B3C] bg-transparent px-6">
+            <div className="flex h-[56px] w-full max-w-[345px] items-center rounded-full border border-[#0B203F] bg-transparent px-6">
               <input
                 type="text"
                 placeholder="Search here..."
@@ -116,7 +116,7 @@ const Page = () => {
                       )}
                     </div>
 
-                    <span className="mt-1 shrink-0 text-[34px] font-light leading-none text-[#A76B3C]">
+                    <span className="mt-1 shrink-0 text-[34px] font-light leading-none text-[#0B203F]">
                       +
                     </span>
                   </button>

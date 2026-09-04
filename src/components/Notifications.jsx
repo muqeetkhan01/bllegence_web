@@ -43,16 +43,16 @@ const NotificationCard = ({ notification, type }) => {
     <div className="relative min-h-[82px] rounded-[10px] bg-[#FFF6EF] px-4 py-4 shadow-[0_6px_18px_rgba(180,116,61,0.04)] sm:min-h-[88px] sm:px-[22px] sm:py-[20px]">
       <span
         className={`absolute left-0 top-[22px] h-[50px] w-[5px] sm:top-[24px] sm:h-[56px] sm:w-[6px] ${
-          type === "unread" ? "bg-[#A76B3C]" : "bg-[#CFCFCF]"
+          type === "unread" ? "bg-[#0B203F]" : "bg-[#CFCFCF]"
         }`}
       />
 
       <div className="flex items-start justify-between gap-3">
-        <h4 className="text-[12px] font-semibold leading-none text-[#19162F] sm:text-[14px]">
+        <h4 className="text-[12px] font-semibold leading-none text-[#0B203F] sm:text-[14px]">
           {notification.title}
         </h4>
 
-        <span className="shrink-0 text-[10px] font-[500] leading-none text-[#19162F] sm:text-[12px]">
+        <span className="shrink-0 text-[10px] font-[500] leading-none text-[#0B203F] sm:text-[12px]">
           {notification.time}
         </span>
       </div>
@@ -68,7 +68,7 @@ const NotificationSection = ({ title, type, notifications }) => {
   return (
     <div className={type === "read" ? "mt-[22px]" : "mt-[28px]"}>
       <div className="mb-[14px] flex items-center gap-4 sm:mb-[16px] sm:gap-[24px]">
-        <h3 className="shrink-0 text-[12px] font-semibold leading-none text-[#A76B3C] sm:text-[14px]">
+        <h3 className="shrink-0 text-[12px] font-semibold leading-none text-[#0B203F] sm:text-[14px]">
           {title}
         </h3>
 
@@ -123,8 +123,8 @@ const NotificationDropdown = () => {
       </button>
 
       {isOpen && (
-        <div className="fixed left-4 right-4 top-[84px] z-[100] max-h-[calc(100vh-104px)] overflow-y-auto rounded-[18px] bg-white px-5 py-7 shadow-[0_18px_50px_rgba(25,22,47,0.12)] sm:left-auto sm:right-[72px] sm:top-[96px] sm:w-[496px] sm:px-[34px] sm:py-[40px]">
-          <h2 className="text-[24px] font-semibold leading-none text-[#19162F] sm:text-[28px]">
+        <div className="fixed left-4 right-4 top-[84px] z-[100] max-h-[calc(100vh-104px)] overflow-y-auto rounded-[18px] bg-white px-5 py-7 shadow-[0_18px_50px_rgba(11,32,63,0.12)] sm:left-auto sm:right-[72px] sm:top-[96px] sm:w-[496px] sm:px-[34px] sm:py-[40px]">
+          <h2 className="text-[24px] font-semibold leading-none text-[#0B203F] sm:text-[28px]">
             Notifications
           </h2>
 

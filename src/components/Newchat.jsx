@@ -13,7 +13,7 @@ const iconFilter =
 
 const BookIcon = () => {
   return (
-    <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] border border-[#A76B3C] bg-transparent sm:h-[38px] sm:w-[38px]">
+    <span className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[8px] border border-[#0B203F] bg-transparent sm:h-[38px] sm:w-[38px]">
       <img
         src="/icons/book.png"
         alt=""
@@ -41,7 +41,7 @@ const UserBubble = ({ className = "" }) => {
         03:00 pm
       </span>
 
-      <div className="flex min-h-[40px] max-w-[230px] items-center justify-center rounded-l-[22px] rounded-br-[22px] bg-[#A76B3C] px-[16px] py-[10px] sm:max-w-[330px] sm:px-[24px] xl:h-[44px] xl:w-[366px] xl:max-w-none xl:rounded-br-[25px] xl:px-[26px] xl:py-0">
+      <div className="flex min-h-[40px] max-w-[230px] items-center justify-center rounded-l-[22px] rounded-br-[22px] bg-[#0B203F] px-[16px] py-[10px] sm:max-w-[330px] sm:px-[24px] xl:h-[44px] xl:w-[366px] xl:max-w-none xl:rounded-br-[25px] xl:px-[26px] xl:py-0">
         <p className="text-[12px] font-semibold leading-[16px] text-white sm:text-[14px] sm:leading-[18px] xl:whitespace-nowrap xl:text-[16px] xl:leading-none">
           What is the best programming language?
         </p>
@@ -53,7 +53,7 @@ const UserBubble = ({ className = "" }) => {
 const CoachBubble = ({ className = "" }) => {
   return (
     <div
-      className={`min-h-[104px] w-full rounded-[16px] bg-white px-[20px] py-[20px] shadow-[0_10px_28px_rgba(25,22,47,0.04)] sm:min-h-[112px] sm:px-[26px] sm:py-[22px] xl:min-h-[120px] xl:w-[640px] xl:px-[32px] xl:py-[26px] ${className}`}
+      className={`min-h-[104px] w-full rounded-[16px] bg-white px-[20px] py-[20px] shadow-[0_10px_28px_rgba(11,32,63,0.04)] sm:min-h-[112px] sm:px-[26px] sm:py-[22px] xl:min-h-[120px] xl:w-[640px] xl:px-[32px] xl:py-[26px] ${className}`}
     >
       <p className="text-[13px] font-[400] leading-[19px] text-[#514C53] sm:text-[15px] sm:leading-[21px] xl:max-w-[575px] xl:text-[16px] xl:leading-[22px]">
         {coachMessage}
@@ -82,7 +82,7 @@ const ChatInput = () => {
           <input
             type="text"
             placeholder="Ask me anything..."
-            className="h-full min-w-0 flex-1 bg-transparent text-[13px] font-[400] text-[#19162F] outline-none placeholder:text-[#A7A2AB] sm:text-[14px] xl:text-[15px]"
+            className="h-full min-w-0 flex-1 bg-transparent text-[13px] font-[400] text-[#0B203F] outline-none placeholder:text-[#A7A2AB] sm:text-[14px] xl:text-[15px]"
           />
 
           <div className="flex shrink-0 items-center gap-[10px] sm:gap-[12px]">
@@ -106,7 +106,7 @@ const ChatInput = () => {
 
         <button
           type="button"
-          className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-[#A76B3C] sm:h-[56px] sm:w-[56px] xl:h-[60px] xl:w-[60px]"
+          className="flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full bg-[#0B203F] sm:h-[56px] sm:w-[56px] xl:h-[60px] xl:w-[60px]"
           aria-label="Send message"
         >
           <img

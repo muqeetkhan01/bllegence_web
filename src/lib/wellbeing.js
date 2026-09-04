@@ -1,10 +1,10 @@
 export const palette = {
-  brown: "#A76B3C",
-  brownDark: "#99633A",
-  tan: "#D1A372",
+  brown: "#0B203F",
+  brownDark: "#07162C",
+  tan: "#B58C56",
   cream: "#F8EFE8",
   soft: "#FFF9F3",
-  ink: "#19162F",
+  ink: "#0B203F",
   muted: "#969AA8",
 };
 
@@ -17,7 +17,7 @@ export const moods = [
   { emoji: "😠", label: "Frustrated", color: "#E77770", score: 2 },
   { emoji: "😴", label: "Tired", color: "#B49B83", score: 2 },
   { emoji: "😰", label: "Anxious", color: "#72BFC0", score: 2 },
-  { emoji: "😎", label: "Confident", color: "#C98A4A", score: 5 },
+  { emoji: "😎", label: "Confident", color: "#B58C56", score: 5 },
 ];
 
 export const reasons = [

@@ -105,7 +105,7 @@ const Page = () => {
     }
 
     setIsSubmitting(true);
-    setStatus({ type: "loading", message: "Creating your Bllegence account..." });
+    setStatus({ type: "loading", message: "Creating your CharacterED account..." });
 
     try {
       const payload = {
@@ -136,7 +136,7 @@ const Page = () => {
       className="flex min-h-screen items-center justify-center px-4 py-6 md:px-6"
       style={{
         fontFamily: '"Plus Jakarta Sans", sans-serif',
-        backgroundColor: "#D39A67",
+        backgroundColor: "#F8EFE8",
       }}
     >
       <div className="flex w-full max-w-[1040px] flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_20px_60px_rgba(0,0,0,0.10)] lg:min-h-[680px] lg:flex-row">
@@ -154,9 +154,9 @@ const Page = () => {
           <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-white/15 lg:bg-gradient-to-r lg:from-black/10 lg:via-transparent lg:to-transparent" />
 
           <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-            <img src="/logo .png" className="w-14 md:w-16" alt="App logo" />
+            <img src="/logo.png" className="w-14 md:w-16" alt="App logo" />
             <h2 className="mt-3 text-[18px] font-semibold tracking-[-0.02em] text-white md:text-[20px]">
-              Bllegence
+              CharacterED
             </h2>
           </div>
         </div>
@@ -254,7 +254,7 @@ const Page = () => {
                     multiple
                     value={form.gradeIds}
                     onChange={setMultiValue("gradeIds")}
-                    className="min-h-[96px] w-full rounded-[20px] border border-[#E7D6C6] bg-[#FFF8F2] px-5 py-3 text-[14px] font-medium text-[#6B5B4D] outline-none transition focus:border-[#B07340] focus:bg-white"
+                    className="min-h-[96px] w-full rounded-[20px] border border-[#E7D6C6] bg-[#FFF8F2] px-5 py-3 text-[14px] font-medium text-[#6B5B4D] outline-none transition focus:border-[#0B203F] focus:bg-white"
                   >
                     {activeGrades.map((grade) => (
                       <option key={grade.id} value={grade.id}>
@@ -285,7 +285,7 @@ const Page = () => {
                       value={form.studentRollNumbers}
                       onChange={setValue("studentRollNumbers")}
                       placeholder="001-07-DPS, 002-05-DPS"
-                      className="min-h-[78px] w-full rounded-[20px] border border-[#E7D6C6] bg-[#FFF8F2] px-5 py-3 text-[14px] font-medium text-[#6B5B4D] outline-none transition placeholder:text-[#B6B6C2] focus:border-[#B07340] focus:bg-white"
+                      className="min-h-[78px] w-full rounded-[20px] border border-[#E7D6C6] bg-[#FFF8F2] px-5 py-3 text-[14px] font-medium text-[#6B5B4D] outline-none transition placeholder:text-[#B6B6C2] focus:border-[#0B203F] focus:bg-white"
                     />
                   </div>
                 </>
@@ -334,7 +334,7 @@ const Page = () => {
               Already have an account?{" "}
               <Link
                 href="/"
-                className="font-semibold text-[#B07340] transition hover:opacity-80"
+                className="font-semibold text-[#0B203F] transition hover:opacity-80"
               >
                 Login
               </Link>
@@ -359,7 +359,7 @@ function Select({ value, onChange, children }) {
       <select
         value={value}
         onChange={onChange}
-        className="h-[46px] w-full appearance-none rounded-full border border-[#E7D6C6] bg-[#FFF8F2] px-5 pr-12 text-[14px] font-medium text-[#6B5B4D] outline-none transition focus:border-[#B07340] focus:bg-white"
+        className="h-[46px] w-full appearance-none rounded-full border border-[#E7D6C6] bg-[#FFF8F2] px-5 pr-12 text-[14px] font-medium text-[#6B5B4D] outline-none transition focus:border-[#0B203F] focus:bg-white"
       >
         {children}
       </select>

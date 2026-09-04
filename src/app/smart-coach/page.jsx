@@ -35,7 +35,7 @@ const ChatInput = () => {
           <input
             type="text"
             placeholder="Ask me anything..."
-            className="h-full min-w-0 flex-1 bg-transparent text-[15px] font-[400] text-[#19162F] outline-none placeholder:text-[#A7A2AB]"
+            className="h-full min-w-0 flex-1 bg-transparent text-[15px] font-[400] text-[#0B203F] outline-none placeholder:text-[#A7A2AB]"
           />
 
           <div className="flex shrink-0 items-center gap-[12px]">
@@ -59,7 +59,7 @@ const ChatInput = () => {
 
         <button
           type="button"
-          className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#A76B3C]"
+          className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#0B203F]"
           aria-label="Send message"
         >
           <img
@@ -77,7 +77,7 @@ const SmartCoachSuggestions = ({ onOpenChat }) => {
   return (
     <div className="flex min-h-[calc(100vh-194px)] w-full flex-col pb-[132px]">
       <section className="mx-auto w-full max-w-[1070px] flex-1 pt-[72px]">
-        <h1 className="mb-[58px] text-center text-[30px] font-semibold leading-none text-[#A46532] sm:text-[32px]">
+        <h1 className="mb-[58px] text-center text-[30px] font-semibold leading-none text-[#0B203F] sm:text-[32px]">
           How can I help you my friend? 😊
         </h1>
 
@@ -89,7 +89,7 @@ const SmartCoachSuggestions = ({ onOpenChat }) => {
               onClick={onOpenChat}
               className="relative min-h-[94px] w-full rounded-[28px] border border-[#CFC7C0] bg-transparent px-[24px] py-[21px] pr-[58px] text-left transition hover:bg-white/30"
             >
-              <h3 className="text-[16px] font-semibold leading-none text-[#19162F]">
+              <h3 className="text-[16px] font-semibold leading-none text-[#0B203F]">
                 {item.title}
               </h3>
 
@@ -130,11 +130,11 @@ const SmartCoachPage = () => {
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-[18px] flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+            <p className="text-base font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
               Good Morning {learning.greetingName}
             </p>
 
-            <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+            <h1 className="text-xl font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
               {learning.gradeLabel || "Student"}
             </h1>
           </div>

@@ -98,13 +98,13 @@ export default function HomePage() {
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-base font-medium leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+            <p className="text-base font-medium leading-[22px] text-[#0B203F] sm:text-[18px]">
               Good Morning {learning.greetingName}
             </p>
-            <h1 className="text-[22px] font-semibold leading-[30px] text-[#A46532] sm:text-[24px]">
+            <h1 className="text-[22px] font-semibold leading-[30px] text-[#0B203F] sm:text-[24px]">
               {learning.displayName}
             </h1>
-            <p className="mt-1 text-sm font-medium text-[#7C6A9A]">
+            <p className="mt-1 text-sm font-medium text-[#0B203F]">
               {learning.gradeLabel || "Student"}
             </p>
           </div>
@@ -123,8 +123,8 @@ export default function HomePage() {
         <LearningStatus status={learning.status} />
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-          <section className="rounded-[24px] border border-[#B1723D] p-4 sm:p-5 lg:p-6">
-            <div className="rounded-[22px] bg-[#B1723D] px-4 py-5 text-white sm:px-5 sm:py-6">
+          <section className="rounded-[24px] border border-[#0B203F] p-4 sm:p-5 lg:p-6">
+            <div className="rounded-[22px] bg-[#0B203F] px-4 py-5 text-white sm:px-5 sm:py-6">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-4">
                   <div className="flex h-[50px] w-[50px] items-center justify-center rounded-full bg-[#F8F0E7] sm:h-[54px] sm:w-[54px]">
@@ -152,7 +152,7 @@ export default function HomePage() {
             <div className="mt-4 rounded-[24px] bg-white/92 px-4 py-5 shadow-sm sm:px-5 sm:py-6 lg:px-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <span className="inline-flex rounded-full bg-[#F7F0E7] px-4 py-2 text-[13px] font-medium text-[#B1723D] sm:text-[14px]">
+                  <span className="inline-flex rounded-full bg-[#F7F0E7] px-4 py-2 text-[13px] font-medium text-[#0B203F] sm:text-[14px]">
                     {activeModule
                       ? `Module ${learning.moduleNumber(activeModule, 0)} of ${learning.modules.length} - ${
                           activeProgress >= 100 ? "Completed" : "In Progress"
@@ -160,7 +160,7 @@ export default function HomePage() {
                       : "No module assigned"}
                   </span>
 
-                  <h2 className="mt-5 text-[20px] font-semibold text-[#221C34] sm:text-[21px]">
+                  <h2 className="mt-5 text-[20px] font-semibold text-[#0B203F] sm:text-[21px]">
                     {activeModule?.title || "Assigned modules will appear here"}
                   </h2>
 
@@ -173,7 +173,7 @@ export default function HomePage() {
 
                 <Link
                   href={activeModule ? `/module-details?moduleId=${activeModule.id}` : "/modules"}
-                  className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-[#B1723D] sm:h-[56px] sm:w-[56px]"
+                  className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border border-[#0B203F] sm:h-[56px] sm:w-[56px]"
                 >
                   <div className="relative h-5 w-6 sm:h-5 sm:w-7">
                     <Image
@@ -187,13 +187,13 @@ export default function HomePage() {
               </div>
 
               <div className="mt-7">
-                <div className="mb-2 flex items-center justify-between text-[14px] text-[#B1723D] sm:text-[15px]">
+                <div className="mb-2 flex items-center justify-between text-[14px] text-[#0B203F] sm:text-[15px]">
                   <span>Progress</span>
                   <span className="font-medium">{activeProgress}%</span>
                 </div>
 
                 <div className="h-[8px] rounded-full bg-[#F4E8D5]">
-                  <div className="h-[8px] rounded-full bg-[#B1723D]" style={{ width: `${activeProgress}%` }} />
+                  <div className="h-[8px] rounded-full bg-[#0B203F]" style={{ width: `${activeProgress}%` }} />
                 </div>
               </div>
             </div>
@@ -201,7 +201,7 @@ export default function HomePage() {
 
           <section className="rounded-[24px] bg-white p-4 shadow-sm sm:p-6 lg:p-7">
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <h2 className="text-[20px] font-semibold text-[#19162F] sm:text-2xl">
+              <h2 className="text-[20px] font-semibold text-[#0B203F] sm:text-2xl">
                 Weekly Activity
               </h2>
 
@@ -209,7 +209,7 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => setIsActivityOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-2 whitespace-nowrap bg-transparent text-sm font-medium leading-none text-[#A76B3C]"
+                  className="inline-flex items-center gap-2 whitespace-nowrap bg-transparent text-sm font-medium leading-none text-[#0B203F]"
                 >
                   <span>{currentActivity.label}</span>
 
@@ -218,8 +218,8 @@ export default function HomePage() {
                       isActivityOpen ? "rotate-180" : ""
                     }`}
                   >
-                    <span className="absolute left-0 top-[2px] h-[2px] w-[9px] rotate-45 rounded-full bg-[#A76B3C]" />
-                    <span className="absolute right-0 top-[2px] h-[2px] w-[9px] -rotate-45 rounded-full bg-[#A76B3C]" />
+                    <span className="absolute left-0 top-[2px] h-[2px] w-[9px] rotate-45 rounded-full bg-[#0B203F]" />
+                    <span className="absolute right-0 top-[2px] h-[2px] w-[9px] -rotate-45 rounded-full bg-[#0B203F]" />
                   </span>
                 </button>
 
@@ -235,7 +235,7 @@ export default function HomePage() {
                         }}
                         className={`block w-full rounded-lg px-3 py-2 text-left text-sm font-medium transition ${
                           activityRange === range.key
-                            ? "bg-[#FBF6EE] text-[#A76B3C]"
+                            ? "bg-[#FBF6EE] text-[#0B203F]"
                             : "text-[#555555] hover:bg-[#FBF6EE]"
                         }`}
                       >
@@ -263,12 +263,12 @@ export default function HomePage() {
                       className="group flex h-full min-w-0 flex-col justify-end"
                     >
                       <div className="flex h-full min-w-0 flex-col items-center justify-end">
-                        <span className="mb-2 translate-y-2 whitespace-nowrap text-[9px] font-semibold text-[#A76B3C] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 sm:text-[11px]">
+                        <span className="mb-2 translate-y-2 whitespace-nowrap text-[9px] font-semibold text-[#0B203F] opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 sm:text-[11px]">
                           {bar.value}
                         </span>
 
                         <div
-                          className="w-[12px] cursor-pointer rounded-t-md bg-[#A76B3C] transition-all duration-300 group-hover:bg-[#9F6335] sm:w-5 md:w-6 lg:w-7"
+                          className="w-[12px] cursor-pointer rounded-t-md bg-[#0B203F] transition-all duration-300 group-hover:bg-[#07162C] sm:w-5 md:w-6 lg:w-7"
                           style={{ height: bar.height }}
                         />
                       </div>
@@ -286,7 +286,7 @@ export default function HomePage() {
 
         <div className="mt-7 grid grid-cols-1 gap-6 xl:grid-cols-2">
           <section>
-            <h2 className="mb-5 text-[22px] font-semibold text-[#221C34]">
+            <h2 className="mb-5 text-[22px] font-semibold text-[#0B203F]">
               Learning Journey
             </h2>
 
@@ -307,17 +307,17 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <h3 className="text-[18px] font-semibold text-[#B1723D]">
+                  <h3 className="text-[18px] font-semibold text-[#0B203F]">
                     {item.value}
                   </h3>
-                  <p className="text-[13px] text-[#3A324C]">{item.label}</p>
+                  <p className="text-[13px] text-[#0B203F]">{item.label}</p>
                 </div>
               ))}
             </div>
           </section>
 
         <section>
-  <h2 className="mb-5 text-[22px] font-semibold text-[#221C34]">
+  <h2 className="mb-5 text-[22px] font-semibold text-[#0B203F]">
     Events/News
   </h2>
 
@@ -337,7 +337,7 @@ export default function HomePage() {
         </div>
 
         <div className="bg-white/92 px-4 py-3">
-          <h3 className="text-[15px] font-medium text-[#221C34]">
+          <h3 className="text-[15px] font-medium text-[#0B203F]">
             {event.title}
           </h3>
 
@@ -353,7 +353,7 @@ export default function HomePage() {
             <span>{event.date}</span>
           </div>
 
-          <span className="mt-4 inline-flex rounded-full bg-[#F8F0E7] px-3 py-1.5 text-[11px] text-[#B1723D]">
+          <span className="mt-4 inline-flex rounded-full bg-[#F8F0E7] px-3 py-1.5 text-[11px] text-[#0B203F]">
             Next Event
           </span>
         </div>

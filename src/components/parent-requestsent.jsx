@@ -16,7 +16,7 @@ export default function ParentRequestSent({
   return (
     <section className="w-full">
       <div className="mb-9 flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-4 py-3 sm:px-[28px] sm:py-[10px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           Booking Details
         </h2>
       </div>
@@ -24,37 +24,37 @@ export default function ParentRequestSent({
       <div className="rounded-[26px] bg-white px-6 py-7 sm:px-8 lg:px-12">
         <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4 md:gap-x-8">
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#A76B3C]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
               Date
             </p>
-            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#19162F]">
+            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#0B203F]">
               {booking.date}
             </p>
           </div>
 
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#A76B3C]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
               Amount
             </p>
-            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#19162F]">
+            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#0B203F]">
               {booking.amount}
             </p>
           </div>
 
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#A76B3C]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
               Start time
             </p>
-            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#19162F]">
+            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#0B203F]">
               {booking.startTime}
             </p>
           </div>
 
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#A76B3C]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
               End time
             </p>
-            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#19162F]">
+            <p className="mt-1 text-[22px] font-[500] leading-[30px] text-[#0B203F]">
               {booking.endTime}
             </p>
           </div>
@@ -83,7 +83,7 @@ export default function ParentRequestSent({
           <div className="mt-14 flex flex-col items-center justify-center gap-5 sm:flex-row">
             <button
               type="button"
-              className="inline-flex h-[56px] min-w-[230px] items-center justify-center rounded-full bg-[#E8D9CC] px-8 text-[18px] font-[600] text-[#A76B3C]"
+              className="inline-flex h-[56px] min-w-[230px] items-center justify-center rounded-full bg-[#E8D9CC] px-8 text-[18px] font-[600] text-[#0B203F]"
             >
               Request Sent
             </button>
@@ -91,7 +91,7 @@ export default function ParentRequestSent({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex h-[56px] min-w-[230px] items-center justify-center rounded-full border border-[#A76B3C] bg-transparent px-8 text-[18px] font-[600] text-[#A76B3C]"
+              className="inline-flex h-[56px] min-w-[230px] items-center justify-center rounded-full border border-[#0B203F] bg-transparent px-8 text-[18px] font-[600] text-[#0B203F]"
             >
               Cancel request
             </button>

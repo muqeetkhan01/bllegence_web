@@ -65,13 +65,13 @@ const LessonQuestions = () => {
         value={question}
         onChange={(event) => setQuestion(event.target.value)}
         placeholder="Only your teacher can view this message."
-        className="h-[190px] w-full resize-none rounded-[16px] border border-[#A76B3C] bg-[#FFF1E4] px-[20px] py-[20px] text-[14px] font-[400] leading-[22px] text-[#19162F] outline-none placeholder:text-[#A7A2AB] sm:h-[228px] sm:px-[28px] sm:py-[24px]"
+        className="h-[190px] w-full resize-none rounded-[16px] border border-[#0B203F] bg-[#FFF1E4] px-[20px] py-[20px] text-[14px] font-[400] leading-[22px] text-[#0B203F] outline-none placeholder:text-[#A7A2AB] sm:h-[228px] sm:px-[28px] sm:py-[24px]"
       />
 
       <button
         type="button"
         onClick={handleSend}
-        className="mt-[24px] h-[32px] min-w-[116px] rounded-full bg-[#A76B3C] px-[34px] text-[13px] font-[600] leading-none text-white"
+        className="mt-[24px] h-[32px] min-w-[116px] rounded-full bg-[#0B203F] px-[34px] text-[13px] font-[600] leading-none text-white"
       >
         Send
       </button>
@@ -82,7 +82,7 @@ const LessonQuestions = () => {
             <div
               className={`rounded-[16px] px-[22px] py-[20px] shadow-sm ${
                 message.type === "teacher"
-                  ? "ml-auto w-full border border-[#A76B3C] bg-transparent sm:w-[calc(100%-54px)]"
+                  ? "ml-auto w-full border border-[#0B203F] bg-transparent sm:w-[calc(100%-54px)]"
                   : "w-full bg-white"
               }`}
             >
@@ -95,11 +95,11 @@ const LessonQuestions = () => {
 
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-col">
-                    <h3 className="text-[16px] font-semibold leading-none text-[#19162F]">
+                    <h3 className="text-[16px] font-semibold leading-none text-[#0B203F]">
                       {message.sender}
                     </h3>
 
-                    <p className="mt-[7px] text-[12px] font-[400] leading-none text-[#A76B3C]">
+                    <p className="mt-[7px] text-[12px] font-[400] leading-none text-[#0B203F]">
                       {message.time}
                     </p>
                   </div>

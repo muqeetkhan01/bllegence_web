@@ -51,7 +51,7 @@ function SidebarContent({ onClose, role, onLogout }) {
     <>
       <div className="mb-10 flex flex-col items-center">
         <img src="/logo.png" alt="App logo" className="w-16" />
-        <p className="mt-2 text-[10px] font-semibold">Bllegence</p>
+        <p className="mt-2 text-[10px] font-semibold">CharacterED</p>
       </div>
 
       <nav className="flex flex-1 flex-col gap-4">
@@ -65,7 +65,7 @@ function SidebarContent({ onClose, role, onLogout }) {
               onClick={onClose}
               className={`flex h-9 items-center gap-4 rounded-full px-6 text-sm font-semibold transition ${
                 isActive
-                  ? "bg-white text-[#A76B3C]"
+                  ? "bg-white text-[#0B203F]"
                   : "text-white/90 hover:bg-white/10"
               }`}
             >
@@ -73,7 +73,7 @@ function SidebarContent({ onClose, role, onLogout }) {
                 className="block h-5 w-5 shrink-0"
                 style={{
                   backgroundColor: isActive
-                    ? "#A76B3C"
+                    ? "#0B203F"
                     : "rgba(255,255,255,0.55)",
                   WebkitMask: `url(${item.icon}) center / contain no-repeat`,
                   mask: `url(${item.icon}) center / contain no-repeat`,
@@ -143,13 +143,13 @@ export default function Sidebar({ role: roleProp }) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="fixed left-4 top-4 z-[70] flex h-11 w-11 items-center justify-center rounded-xl bg-[#A76B3C] text-2xl text-white shadow-lg lg:hidden"
+        className="fixed left-4 top-4 z-[70] flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B203F] text-2xl text-white shadow-lg lg:hidden"
         aria-label="Open sidebar"
       >
         ☰
       </button>
 
-      <aside className="fixed left-[28px] top-[45px] z-50 hidden h-[calc(100vh-90px)] w-[225px] shrink-0 flex-col rounded-[24.53px] bg-[#A76B3C] px-4 py-10 text-white lg:flex">
+      <aside className="fixed left-[28px] top-[45px] z-50 hidden h-[calc(100vh-90px)] w-[225px] shrink-0 flex-col rounded-[24.53px] bg-[#0B203F] px-4 py-10 text-white lg:flex">
         <SidebarContent role={role} onLogout={handleLogout} />
       </aside>
 
@@ -161,7 +161,7 @@ export default function Sidebar({ role: roleProp }) {
       />
 
       <aside
-        className={`fixed left-0 top-0 z-[90] flex h-screen w-[260px] flex-col bg-[#A76B3C] px-4 py-8 text-white transition-transform duration-300 lg:hidden ${
+        className={`fixed left-0 top-0 z-[90] flex h-screen w-[260px] flex-col bg-[#0B203F] px-4 py-8 text-white transition-transform duration-300 lg:hidden ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

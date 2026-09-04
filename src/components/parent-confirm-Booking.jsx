@@ -40,7 +40,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
   return (
     <section className="relative w-full">
       <div className="mb-[18px] flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-[18px] py-3 sm:px-[30px] sm:py-[10px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           Select Payment Method
         </h2>
       </div>
@@ -53,7 +53,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
               onClick={() => setSelectedMethod("apple")}
               className={`flex h-[61px] w-[130px] items-center justify-center rounded-[24px] bg-white transition ${
                 selectedMethod === "apple"
-                  ? "border border-[#A76B3C]"
+                  ? "border border-[#0B203F]"
                   : "border border-transparent"
               }`}
             >
@@ -69,7 +69,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
               onClick={() => setSelectedMethod("mastercard")}
               className={`flex h-[61px] w-[130px] items-center justify-center rounded-[24px] bg-white transition ${
                 selectedMethod === "mastercard"
-                  ? "border border-[#A76B3C]"
+                  ? "border border-[#0B203F]"
                   : "border border-transparent"
               }`}
             >
@@ -85,7 +85,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
               onClick={() => setSelectedMethod("paypal")}
               className={`flex h-[61px] w-[130px] items-center justify-center rounded-[24px] bg-white transition ${
                 selectedMethod === "paypal"
-                  ? "border border-[#A76B3C]"
+                  ? "border border-[#0B203F]"
                   : "border border-transparent"
               }`}
             >
@@ -98,7 +98,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
           </div>
 
           <div className="mt-[42px]">
-            <h3 className="text-[18px] font-[600] leading-[28px] text-[#19162F]">
+            <h3 className="text-[18px] font-[600] leading-[28px] text-[#0B203F]">
               Save Card
             </h3>
 
@@ -112,7 +112,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
                 onClick={() => setSelectedCard("card-1")}
                 className="w-full max-w-[320px] rounded-[22px] text-left"
               >
-                <div className="h-[184px] rounded-[22px] bg-[#A76B3C] px-[22px] pb-[18px] pt-[18px] text-white">
+                <div className="h-[184px] rounded-[22px] bg-[#0B203F] px-[22px] pb-[18px] pt-[18px] text-white">
                   <div className="flex items-start justify-between">
                     <p className="text-[16px] font-[500] leading-[24px]">
                       Card Holder’s Name
@@ -156,7 +156,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
                 onClick={() => setSelectedCard("card-2")}
                 className="w-full max-w-[320px] rounded-[22px] text-left"
               >
-                <div className="h-[174px] rounded-[22px] bg-white px-[22px] pb-[18px] pt-[18px] text-[#19162F]">
+                <div className="h-[174px] rounded-[22px] bg-white px-[22px] pb-[18px] pt-[18px] text-[#0B203F]">
                   <div className="flex items-start justify-between">
                     <p className="text-[16px] font-[500] leading-[24px]">
                       Card Holder’s Name
@@ -192,7 +192,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
 
             <button
               type="button"
-              className="mt-[14px] inline-flex items-center gap-[8px] whitespace-nowrap text-[16px] font-[500] leading-[24px] text-[#A76B3C]"
+              className="mt-[14px] inline-flex items-center gap-[8px] whitespace-nowrap text-[16px] font-[500] leading-[24px] text-[#0B203F]"
             >
               <span className="text-[24px] leading-none">+</span>
               <span className="underline underline-offset-2">Add New Card</span>
@@ -201,15 +201,15 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
 
           <div className="mt-[26px] flex items-end justify-between">
             <div>
-              <h3 className="text-[18px] font-[600] leading-[28px] text-[#19162F]">
+              <h3 className="text-[18px] font-[600] leading-[28px] text-[#0B203F]">
                 Pay Now
               </h3>
-              <p className="mt-[6px] text-[16px] font-[400] leading-[24px] text-[#19162F]">
+              <p className="mt-[6px] text-[16px] font-[400] leading-[24px] text-[#0B203F]">
                 Total
               </p>
             </div>
 
-            <p className="text-[28px] font-[600] leading-[38px] text-[#19162F]">
+            <p className="text-[28px] font-[600] leading-[38px] text-[#0B203F]">
               $05.00
             </p>
           </div>
@@ -218,7 +218,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex h-[56px] min-w-[218px] items-center justify-center rounded-full border border-[#A76B3C] bg-transparent px-8 text-[18px] font-[600] text-[#A76B3C]"
+              className="inline-flex h-[56px] min-w-[218px] items-center justify-center rounded-full border border-[#0B203F] bg-transparent px-8 text-[18px] font-[600] text-[#0B203F]"
             >
               Cancel booking
             </button>
@@ -226,7 +226,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
             <button
               type="button"
               onClick={handleConfirmClick}
-              className="inline-flex h-[56px] min-w-[218px] items-center justify-center rounded-full bg-[#A76B3C] px-8 text-[18px] font-[600] text-white"
+              className="inline-flex h-[56px] min-w-[218px] items-center justify-center rounded-full bg-[#0B203F] px-8 text-[18px] font-[600] text-white"
             >
               Confirm booking
             </button>
@@ -234,7 +234,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
         </div>
 
         <div className="rounded-[28px] bg-white px-[34px] pb-[40px] pt-[28px]">
-          <div className="rounded-[24px] bg-[#A76B3C] px-[26px] pb-[24px] pt-[22px] text-white">
+          <div className="rounded-[24px] bg-[#0B203F] px-[26px] pb-[24px] pt-[22px] text-white">
             <div className="flex items-start justify-between">
               <p className="text-[16px] font-[500] leading-[24px]">
                 Card Holder’s Name
@@ -273,7 +273,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
           </div>
 
           <div className="mt-[28px]">
-            <label className="block text-[14px] font-[600] leading-[20px] text-[#19162F]">
+            <label className="block text-[14px] font-[600] leading-[20px] text-[#0B203F]">
               Card Name
             </label>
             <input
@@ -281,12 +281,12 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
               value={formData.cardName}
               onChange={(e) => handleChange("cardName", e.target.value)}
               placeholder="Write Here"
-              className="mt-[10px] h-[46px] w-full rounded-full bg-[#F5EDE5] px-[22px] text-[15px] font-[400] text-[#19162F] outline-none placeholder:text-[#B8AEA5]"
+              className="mt-[10px] h-[46px] w-full rounded-full bg-[#F5EDE5] px-[22px] text-[15px] font-[400] text-[#0B203F] outline-none placeholder:text-[#B8AEA5]"
             />
           </div>
 
           <div className="mt-[14px]">
-            <label className="block text-[14px] font-[600] leading-[20px] text-[#19162F]">
+            <label className="block text-[14px] font-[600] leading-[20px] text-[#0B203F]">
               Card Number
             </label>
             <input
@@ -294,13 +294,13 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
               value={formData.cardNumber}
               onChange={(e) => handleChange("cardNumber", e.target.value)}
               placeholder="Write Here"
-              className="mt-[10px] h-[46px] w-full rounded-full bg-[#F5EDE5] px-[22px] text-[15px] font-[400] text-[#19162F] outline-none placeholder:text-[#B8AEA5]"
+              className="mt-[10px] h-[46px] w-full rounded-full bg-[#F5EDE5] px-[22px] text-[15px] font-[400] text-[#0B203F] outline-none placeholder:text-[#B8AEA5]"
             />
           </div>
 
           <div className="mt-[14px] grid grid-cols-2 gap-[26px]">
             <div>
-              <label className="block text-[14px] font-[600] leading-[20px] text-[#19162F]">
+              <label className="block text-[14px] font-[600] leading-[20px] text-[#0B203F]">
                 Expiry Date
               </label>
               <input
@@ -308,12 +308,12 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
                 value={formData.expiryDate}
                 onChange={(e) => handleChange("expiryDate", e.target.value)}
                 placeholder="Write Here"
-                className="mt-[10px] h-[46px] w-full rounded-full bg-[#F5EDE5] px-[22px] text-[15px] font-[400] text-[#19162F] outline-none placeholder:text-[#B8AEA5]"
+                className="mt-[10px] h-[46px] w-full rounded-full bg-[#F5EDE5] px-[22px] text-[15px] font-[400] text-[#0B203F] outline-none placeholder:text-[#B8AEA5]"
               />
             </div>
 
             <div>
-              <label className="block text-[14px] font-[600] leading-[20px] text-[#19162F]">
+              <label className="block text-[14px] font-[600] leading-[20px] text-[#0B203F]">
                 CVV
               </label>
               <input
@@ -321,14 +321,14 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
                 value={formData.cvv}
                 onChange={(e) => handleChange("cvv", e.target.value)}
                 placeholder="Write Here"
-                className="mt-[10px] h-[46px] w-full rounded-full bg-[#F5EDE5] px-[22px] text-[15px] font-[400] text-[#19162F] outline-none placeholder:text-[#B8AEA5]"
+                className="mt-[10px] h-[46px] w-full rounded-full bg-[#F5EDE5] px-[22px] text-[15px] font-[400] text-[#0B203F] outline-none placeholder:text-[#B8AEA5]"
               />
             </div>
           </div>
 
           <button
             type="button"
-            className="mt-[46px] inline-flex h-[56px] w-full items-center justify-center rounded-full bg-[#A76B3C] px-8 text-[18px] font-[600] text-white"
+            className="mt-[46px] inline-flex h-[56px] w-full items-center justify-center rounded-full bg-[#0B203F] px-8 text-[18px] font-[600] text-white"
           >
             Add New Card
           </button>
@@ -344,8 +344,8 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
 
  <div className="relative z-[101] w-full max-w-[414px] rounded-[34px] bg-white px-[30px] pb-[34px] pt-[104px] shadow-none">
   <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-[34%]">
-    <div className="flex h-[116px] w-[116px] items-center justify-center rounded-full bg-[#A76B3C]/10">
-      <div className="flex h-[96px] w-[96px] items-center justify-center rounded-full bg-[#A76B3C]">
+    <div className="flex h-[116px] w-[116px] items-center justify-center rounded-full bg-[#0B203F]/10">
+      <div className="flex h-[96px] w-[96px] items-center justify-center rounded-full bg-[#0B203F]">
         <img
           src="/icons/tick.png"
           alt="Success"
@@ -356,10 +356,10 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
   </div>
 
   <div className="text-center">
-    <p className="text-[18px] font-[600] leading-[22px] text-[#A76B3C]">
+    <p className="text-[18px] font-[600] leading-[22px] text-[#0B203F]">
       Great
     </p>
-    <h3 className="mt-[8px] text-[24px] font-semibold leading-[30px] text-[#19162F]">
+    <h3 className="mt-[8px] text-[24px] font-semibold leading-[30px] text-[#0B203F]">
       Booking Confirm
     </h3>
   </div>
@@ -369,7 +369,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
       <span className="text-[16px] font-[400] leading-[22px] text-[#7E7B84]">
         Payment Mode
       </span>
-      <span className="text-[16px] font-[500] leading-[22px] text-[#19162F]">
+      <span className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
         {paymentModeLabel}
       </span>
     </div>
@@ -378,7 +378,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
       <span className="text-[16px] font-[400] leading-[22px] text-[#7E7B84]">
         Total Amount
       </span>
-      <span className="text-[16px] font-[500] leading-[22px] text-[#19162F]">
+      <span className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
         $23.00
       </span>
     </div>
@@ -387,7 +387,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
       <span className="text-[16px] font-[400] leading-[22px] text-[#7E7B84]">
         Booking Date
       </span>
-      <span className="text-[16px] font-[500] leading-[22px] text-[#19162F]">
+      <span className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
         Apr 10, 2023
       </span>
     </div>
@@ -396,7 +396,7 @@ export default function ParentConfirmBooking({ onBack, onConfirm }) {
       <span className="text-[16px] font-[400] leading-[22px] text-[#7E7B84]">
         Booking Time
       </span>
-      <span className="text-[16px] font-[500] leading-[22px] text-[#19162F]">
+      <span className="text-[16px] font-[500] leading-[22px] text-[#0B203F]">
         10:45 am
       </span>
     </div>

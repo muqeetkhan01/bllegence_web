@@ -37,13 +37,13 @@ const LessonNotes = () => {
           value={note}
           onChange={(event) => setNote(event.target.value)}
           placeholder="Write your personal note here... only you can see this notes"
-          className="h-[190px] w-full resize-none rounded-[16px] border border-[#A76B3C] bg-[#FFF1E4] px-[20px] py-[20px] text-[15px] font-[400] leading-[22px] text-[#19162F] outline-none placeholder:text-[#A7A2AB] sm:h-[228px] sm:px-[28px] sm:py-[24px] sm:text-[17px] sm:leading-[24px]"
+          className="h-[190px] w-full resize-none rounded-[16px] border border-[#0B203F] bg-[#FFF1E4] px-[20px] py-[20px] text-[15px] font-[400] leading-[22px] text-[#0B203F] outline-none placeholder:text-[#A7A2AB] sm:h-[228px] sm:px-[28px] sm:py-[24px] sm:text-[17px] sm:leading-[24px]"
         />
 
         <button
           type="button"
           onClick={handleSaveNote}
-          className="mt-[18px] h-[32px] min-w-[116px] rounded-full bg-[#A76B3C] px-[28px] text-[13px] font-[600] leading-none text-white sm:mt-[24px]"
+          className="mt-[18px] h-[32px] min-w-[116px] rounded-full bg-[#0B203F] px-[28px] text-[13px] font-[600] leading-none text-white sm:mt-[24px]"
         >
           Save Note
         </button>

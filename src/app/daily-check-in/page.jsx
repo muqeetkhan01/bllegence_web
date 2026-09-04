@@ -65,14 +65,14 @@ export default function DailyCheckInPage() {
           >
             {saved.mood.emoji}
           </div>
-          <h2 className="mt-6 text-3xl font-extrabold text-[#19162F]">
+          <h2 className="mt-6 text-3xl font-extrabold text-[#0B203F]">
             Check-in complete
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-[#969AA8]">
             You took a moment to notice how you feel. That matters.
           </p>
 
-          <div className="mt-8 rounded-[24px] bg-gradient-to-br from-[#99633A] to-[#D1A372] p-6 text-left text-white shadow-[0_18px_40px_rgba(167,107,60,0.2)] sm:p-8">
+          <div className="mt-8 rounded-[24px] border border-[#B58C56]/35 bg-gradient-to-br from-[#07162C] to-[#0B203F] p-6 text-left text-white shadow-[0_18px_40px_rgba(11,32,63,0.2)] sm:p-8">
             <div className="flex items-center gap-2 font-extrabold">
               <Sparkles size={20} />
               Your supportive insight
@@ -81,7 +81,7 @@ export default function DailyCheckInPage() {
           </div>
 
           <div className="mt-5 flex items-start gap-3 rounded-2xl bg-[#FFF9F3] p-4 text-left">
-            <ShieldCheck className="mt-0.5 shrink-0 text-[#A76B3C]" size={22} />
+            <ShieldCheck className="mt-0.5 shrink-0 text-[#0B203F]" size={22} />
             <p className="text-xs leading-5 text-[#6F6A73]">
               Your detailed check-in and journal answers stay in this browser. Supportive
               suggestions are not medical advice or a diagnosis.
@@ -90,7 +90,7 @@ export default function DailyCheckInPage() {
 
           <Link
             href="/student-home"
-            className="mt-7 inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#A76B3C] px-7 text-sm font-bold text-white transition hover:bg-[#99633A]"
+            className="mt-7 inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#0B203F] px-7 text-sm font-bold text-white transition hover:bg-[#07162C]"
           >
             Back to Home
           </Link>
@@ -103,7 +103,7 @@ export default function DailyCheckInPage() {
     <WellbeingShell title="Daily Check-In" subtitle="A private moment for you">
       <div className="grid gap-6 xl:grid-cols-[230px_minmax(0,1fr)]">
         <aside className="h-fit rounded-[24px] bg-white p-5 shadow-sm xl:sticky xl:top-10">
-          <p className="text-[11px] font-extrabold tracking-[0.16em] text-[#A76B3C]">
+          <p className="text-[11px] font-extrabold tracking-[0.16em] text-[#0B203F]">
             30 SECOND RESET
           </p>
           <div className="mt-5 grid grid-cols-4 gap-2 xl:grid-cols-1">
@@ -112,7 +112,7 @@ export default function DailyCheckInPage() {
                 key={label}
                 className={`flex items-center gap-3 rounded-2xl p-2.5 text-xs font-bold transition sm:p-3 ${
                   index === step
-                    ? "bg-[#F6EBE1] text-[#A76B3C]"
+                    ? "bg-[#F6EBE1] text-[#0B203F]"
                     : index < step
                       ? "text-[#55A37B]"
                       : "text-[#A5A0AA]"
@@ -131,7 +131,7 @@ export default function DailyCheckInPage() {
           </div>
           <div className="mt-5 h-2 overflow-hidden rounded-full bg-[#E8DDD2]">
             <div
-              className="h-full rounded-full bg-[#A76B3C] transition-all duration-500"
+              className="h-full rounded-full bg-[#0B203F] transition-all duration-500"
               style={{ width: `${((step + 1) / 4) * 100}%` }}
             />
           </div>
@@ -173,7 +173,7 @@ export default function DailyCheckInPage() {
                 <button
                   type="button"
                   onClick={() => setStep((value) => value - 1)}
-                  className="min-h-12 rounded-2xl border border-[#E3C7AE] px-6 text-sm font-bold text-[#A76B3C] transition hover:bg-[#FFF9F3]"
+                  className="min-h-12 rounded-2xl border border-[#E3C7AE] px-6 text-sm font-bold text-[#0B203F] transition hover:bg-[#FFF9F3]"
                 >
                   Back
                 </button>
@@ -181,7 +181,7 @@ export default function DailyCheckInPage() {
               <button
                 type="button"
                 onClick={next}
-                className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[#A76B3C] px-6 text-sm font-bold text-white transition hover:bg-[#99633A]"
+                className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-[#0B203F] px-6 text-sm font-bold text-white transition hover:bg-[#07162C]"
               >
                 {step === 3 ? "Complete Check-In" : "Continue"}
                 {step === 3 ? <Sparkles size={17} /> : <ArrowRight size={17} />}
@@ -197,8 +197,8 @@ export default function DailyCheckInPage() {
 function Intro({ eyebrow, title, subtitle }) {
   return (
     <div>
-      <p className="text-[11px] font-extrabold tracking-[0.16em] text-[#A76B3C]">{eyebrow}</p>
-      <h2 className="mt-2 text-2xl font-extrabold text-[#19162F] sm:text-3xl">{title}</h2>
+      <p className="text-[11px] font-extrabold tracking-[0.16em] text-[#0B203F]">{eyebrow}</p>
+      <h2 className="mt-2 text-2xl font-extrabold text-[#0B203F] sm:text-3xl">{title}</h2>
       <p className="mt-2 text-sm leading-6 text-[#969AA8]">{subtitle}</p>
     </div>
   );
@@ -228,13 +228,13 @@ function MoodStep({ mood, reason, setMood, setReason }) {
               }}
             >
               <span className="block text-3xl">{item.emoji}</span>
-              <span className="mt-1 block text-[11px] font-bold text-[#19162F]">{item.label}</span>
+              <span className="mt-1 block text-[11px] font-bold text-[#0B203F]">{item.label}</span>
             </button>
           );
         })}
       </div>
 
-      <h3 className="mt-8 text-lg font-extrabold text-[#19162F]">
+      <h3 className="mt-8 text-lg font-extrabold text-[#0B203F]">
         What best describes why you feel this way?
       </h3>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -246,8 +246,8 @@ function MoodStep({ mood, reason, setMood, setReason }) {
             onClick={() => setReason(item)}
             className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
               reason === item
-                ? "border-[#A76B3C] bg-[#F3E2D3] text-[#A76B3C]"
-                : "border-[#E8E1DA] bg-white text-[#515151] hover:border-[#D1A372]"
+                ? "border-[#0B203F] bg-[#F3E2D3] text-[#0B203F]"
+                : "border-[#E8E1DA] bg-white text-[#515151] hover:border-[#B58C56]"
             }`}
           >
             {item}
@@ -293,8 +293,8 @@ function LevelCard({ emoji, title, low, high, value, onChange }) {
     <div className="rounded-[24px] bg-[#FFF9F3] p-5 sm:p-6">
       <div className="flex items-start gap-3">
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-xl shadow-sm">{emoji}</span>
-        <h3 className="min-w-0 flex-1 text-base font-extrabold leading-6 text-[#19162F]">{title}</h3>
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#A76B3C] text-lg font-extrabold text-white">{value}</span>
+        <h3 className="min-w-0 flex-1 text-base font-extrabold leading-6 text-[#0B203F]">{title}</h3>
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#0B203F] text-lg font-extrabold text-white">{value}</span>
       </div>
       <input
         type="range"
@@ -326,8 +326,8 @@ function ReflectionStep({ prompt, reflection, setPrompt, setReflection }) {
             onClick={() => setPrompt(item)}
             className={`flex items-center justify-between rounded-2xl border p-4 text-left text-sm font-bold transition ${
               prompt === item
-                ? "border-[#A76B3C] bg-[#F6EBE1] text-[#A76B3C]"
-                : "border-[#EEE7DF] text-[#19162F] hover:border-[#D1A372]"
+                ? "border-[#0B203F] bg-[#F6EBE1] text-[#0B203F]"
+                : "border-[#EEE7DF] text-[#0B203F] hover:border-[#B58C56]"
             }`}
           >
             {item}
@@ -341,7 +341,7 @@ function ReflectionStep({ prompt, reflection, setPrompt, setReflection }) {
         maxLength={280}
         rows={6}
         placeholder="Write whatever comes to mind…"
-        className="mt-5 w-full resize-none rounded-[20px] border border-[#EEE7DF] bg-[#FFF9F3] p-5 text-sm leading-6 text-[#19162F] outline-none transition placeholder:text-[#B0ABB4] focus:border-[#A76B3C] focus:ring-4 focus:ring-[#A76B3C]/10"
+        className="mt-5 w-full resize-none rounded-[20px] border border-[#EEE7DF] bg-[#FFF9F3] p-5 text-sm leading-6 text-[#0B203F] outline-none transition placeholder:text-[#B0ABB4] focus:border-[#0B203F] focus:ring-4 focus:ring-[#0B203F]/10"
       />
       <p className="mt-1 text-right text-[11px] text-[#A5A0AA]">{reflection.length}/280</p>
     </>
@@ -361,13 +361,13 @@ function GratitudeStep({ gratitude, setGratitude }) {
       />
       <div className="mt-7 space-y-3">
         {gratitude.map((item, index) => (
-          <label key={index} className="flex items-center gap-3 rounded-2xl border border-[#EEE7DF] bg-[#FFF9F3] p-3 focus-within:border-[#A76B3C] focus-within:ring-4 focus-within:ring-[#A76B3C]/10">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3E2D3] text-sm font-extrabold text-[#A76B3C]">{index + 1}</span>
+          <label key={index} className="flex items-center gap-3 rounded-2xl border border-[#EEE7DF] bg-[#FFF9F3] p-3 focus-within:border-[#0B203F] focus-within:ring-4 focus-within:ring-[#0B203F]/10">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F3E2D3] text-sm font-extrabold text-[#0B203F]">{index + 1}</span>
             <input
               value={item}
               onChange={(event) => update(index, event.target.value)}
               placeholder={index === 0 ? "Someone, something, or a moment…" : "Add another (optional)"}
-              className="min-w-0 flex-1 bg-transparent px-1 text-sm text-[#19162F] outline-none placeholder:text-[#B0ABB4]"
+              className="min-w-0 flex-1 bg-transparent px-1 text-sm text-[#0B203F] outline-none placeholder:text-[#B0ABB4]"
             />
           </label>
         ))}

@@ -94,7 +94,7 @@ function UpcomingCards({
               isConfirmed || isRequestSent ? "cursor-pointer" : ""
             }`}
           >
-            <h3 className="text-[18px] font-[500] leading-[28px] text-[#2A2738]">
+            <h3 className="text-[18px] font-[500] leading-[28px] text-[#0B203F]">
               {item.date}
             </h3>
 
@@ -117,7 +117,7 @@ function UpcomingCards({
                       e.stopPropagation();
                       onOpenConfirmBooking(item);
                     }}
-                    className="inline-flex h-[40px] min-w-[142px] items-center justify-center rounded-full bg-[#A76B3C] px-5 text-[14px] font-[500] text-white"
+                    className="inline-flex h-[40px] min-w-[142px] items-center justify-center rounded-full bg-[#0B203F] px-5 text-[14px] font-[500] text-white"
                   >
                     Confirm Booking
                   </button>
@@ -125,18 +125,18 @@ function UpcomingCards({
 
                 {item.status === "confirmed" && (
                   <>
-                    <div className="inline-flex h-[40px] min-w-[122px] items-center justify-center rounded-full bg-[#F3E5D9] px-5 text-[14px] font-[500] text-[#A76B3C]">
+                    <div className="inline-flex h-[40px] min-w-[122px] items-center justify-center rounded-full bg-[#F3E5D9] px-5 text-[14px] font-[500] text-[#0B203F]">
                       Booking Confirmed
                     </div>
 
-                    <div className="inline-flex h-[40px] min-w-[137px] items-center justify-center rounded-full bg-[#A76B3C] px-5 text-[14px] font-[500] text-white">
+                    <div className="inline-flex h-[40px] min-w-[137px] items-center justify-center rounded-full bg-[#0B203F] px-5 text-[14px] font-[500] text-white">
                       Change Time
                     </div>
                   </>
                 )}
 
                 {item.status === "request-sent" && (
-                  <div className="inline-flex h-[40px] min-w-[118px] items-center justify-center rounded-full bg-[#E8D9CC] px-5 text-[14px] font-[500] text-[#A76B3C]">
+                  <div className="inline-flex h-[40px] min-w-[118px] items-center justify-center rounded-full bg-[#E8D9CC] px-5 text-[14px] font-[500] text-[#0B203F]">
                     Request Sent
                   </div>
                 )}
@@ -161,7 +161,7 @@ function PreviousCards({ items }) {
           key={item.id}
           className="flex min-h-[66px] items-center rounded-[26px] bg-white px-6"
         >
-          <p className="text-[18px] font-[500] leading-[28px] text-[#A76B3C]">
+          <p className="text-[18px] font-[500] leading-[28px] text-[#0B203F]">
             {item.date}
           </p>
         </div>
@@ -180,7 +180,7 @@ function EmptyState({ onCreateBooking }) {
       <button
         type="button"
         onClick={onCreateBooking}
-        className="mt-10 inline-flex h-[56px] min-w-[260px] items-center justify-center rounded-full bg-[#A76B3C] px-10 text-[18px] font-[600] text-white sm:min-w-[332px]"
+        className="mt-10 inline-flex h-[56px] min-w-[260px] items-center justify-center rounded-full bg-[#0B203F] px-10 text-[18px] font-[600] text-white sm:min-w-[332px]"
       >
         Create New Booking
       </button>
@@ -203,7 +203,7 @@ function MeetingHome({
     <>
    <div className="mb-9 flex flex-col gap-4 rounded-[24px] border border-[#DCCFC3] bg-transparent px-4 py-3 sm:px-[28px] sm:py-[10px]">
   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-    <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+    <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
       Teacher Meeting Bookings
     </h2>
 
@@ -214,8 +214,8 @@ function MeetingHome({
           onClick={() => setActiveTab("upcoming")}
           className={`inline-flex h-[34px] min-w-[98px] items-center justify-center rounded-full px-4 text-[14px] font-[500] transition ${
             activeTab === "upcoming"
-              ? "bg-[#A76B3C] text-white"
-              : "bg-transparent text-[#19162F]"
+              ? "bg-[#0B203F] text-white"
+              : "bg-transparent text-[#0B203F]"
           }`}
         >
           Upcoming
@@ -226,8 +226,8 @@ function MeetingHome({
           onClick={() => setActiveTab("previous")}
           className={`inline-flex h-[34px] min-w-[88px] items-center justify-center rounded-full px-4 text-[14px] font-[500] transition ${
             activeTab === "previous"
-              ? "bg-[#A76B3C] text-white"
-              : "bg-transparent text-[#19162F]"
+              ? "bg-[#0B203F] text-white"
+              : "bg-transparent text-[#0B203F]"
           }`}
         >
           Previous
@@ -244,7 +244,7 @@ function MeetingHome({
   <button
     type="button"
     onClick={onCreateBooking}
-    className="inline-flex h-[48px] items-center justify-center rounded-full bg-[#A76B3C] px-7 text-[15px] font-[600] text-white transition hover:bg-[#91592f]"
+    className="inline-flex h-[48px] items-center justify-center rounded-full bg-[#0B203F] px-7 text-[15px] font-[600] text-white transition hover:bg-[#07162C]"
   >
     Create Booking
   </button>
@@ -301,10 +301,10 @@ export default function Page() {
       <section className="w-full lg:ml-[252px] lg:w-[calc(100%-252px)] lg:pr-[28px]">
         <header className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-[16px] font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+            <p className="text-[16px] font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
               Good Morning {learning.greetingName}
             </p>
-            <h1 className="text-[22px] font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+            <h1 className="text-[22px] font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
               {learning.gradeLabel || "Student"}
             </h1>
           </div>

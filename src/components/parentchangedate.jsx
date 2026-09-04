@@ -88,7 +88,7 @@ function CustomDropdown({
   menuWidthClass = "w-full",
   heightClass = "h-[48px]",
   roundedClass = "rounded-full",
-  textClass = "text-[16px] text-[#19162F]",
+  textClass = "text-[16px] text-[#0B203F]",
   placeholderClass = "text-[#AAA4A0]",
   icon,
   isMonth = false,
@@ -140,8 +140,8 @@ function CustomDropdown({
                     isMonth ? "h-[38px] text-[15px]" : "h-[40px] text-[15px]"
                   } ${
                     isSelected
-                      ? "bg-[#F4E5D8] text-[#A76B3C]"
-                      : "text-[#3E3946] hover:bg-[#FAF5F0]"
+                      ? "bg-[#F4E5D8] text-[#0B203F]"
+                      : "text-[#0B203F] hover:bg-[#FAF5F0]"
                   }`}
                 >
                   {option.label}
@@ -224,14 +224,14 @@ export default function ParentChangeDate({
   return (
     <section className="w-full">
       <div className="mb-[18px] flex min-h-[58px] items-center rounded-[24px] border border-[#DCCFC3] px-4 py-3 sm:px-[28px] sm:py-[10px]">
-        <h2 className="text-[22px] font-[500] leading-none text-[#19162F]">
+        <h2 className="text-[22px] font-[500] leading-none text-[#0B203F]">
           Change Time
         </h2>
       </div>
 
       <div className="grid grid-cols-1 gap-y-8 xl:grid-cols-[510px_420px] xl:gap-x-12">
         <div className="rounded-[26px] bg-white px-[28px] pb-[28px] pt-[30px]">
-          <h3 className="text-[18px] font-[500] leading-[28px] text-[#19162F]">
+          <h3 className="text-[18px] font-[500] leading-[28px] text-[#0B203F]">
             Select date
           </h3>
 
@@ -278,13 +278,13 @@ export default function ParentChangeDate({
               </div>
             </div>
 
-            <div className="mt-[28px] grid grid-cols-7 text-center text-[18px] font-[400] leading-[28px] text-[#2E2A35]">
+            <div className="mt-[28px] grid grid-cols-7 text-center text-[18px] font-[400] leading-[28px] text-[#0B203F]">
               {weekDays.map((day, index) => (
                 <span key={`${day}-${index}`}>{day}</span>
               ))}
             </div>
 
-            <div className="mt-[18px] grid grid-cols-7 gap-y-[18px] text-center text-[18px] font-[400] leading-[48px] text-[#2E2A35]">
+            <div className="mt-[18px] grid grid-cols-7 gap-y-[18px] text-center text-[18px] font-[400] leading-[48px] text-[#0B203F]">
               {calendarDays.map((day, index) => {
                 if (!day) return <span key={`empty-${index}`} />;
 
@@ -305,10 +305,10 @@ export default function ParentChangeDate({
                     onClick={() => handleDateSelect(day)}
                     className={`mx-auto flex h-[48px] w-[48px] items-center justify-center rounded-full ${
                       isSelected
-                        ? "bg-[#A76B3C] text-white"
+                        ? "bg-[#0B203F] text-white"
                         : isOutlined
-                        ? "border border-[#A76B3C] text-[#A76B3C]"
-                        : "text-[#2E2A35]"
+                        ? "border border-[#0B203F] text-[#0B203F]"
+                        : "text-[#0B203F]"
                     }`}
                   >
                     {day}
@@ -320,7 +320,7 @@ export default function ParentChangeDate({
         </div>
 
         <div className="pt-[4px]">
-          <h3 className="text-[16px] font-[500] leading-[24px] text-[#19162F]">
+          <h3 className="text-[16px] font-[500] leading-[24px] text-[#0B203F]">
             Select Time
           </h3>
 
@@ -334,7 +334,7 @@ export default function ParentChangeDate({
               menuWidthClass="w-full"
               heightClass="h-[40px]"
               roundedClass="rounded-full"
-              textClass="text-[16px] text-[#19162F]"
+              textClass="text-[16px] text-[#0B203F]"
               icon={clockIcon}
             />
 
@@ -347,13 +347,13 @@ export default function ParentChangeDate({
               menuWidthClass="w-full"
               heightClass="h-[40px]"
               roundedClass="rounded-full"
-              textClass="text-[16px] text-[#19162F]"
+              textClass="text-[16px] text-[#0B203F]"
               icon={clockIcon}
             />
           </div>
 
           <div className="mt-[22px]">
-            <h3 className="text-[16px] font-[500] leading-[24px] text-[#19162F]">
+            <h3 className="text-[16px] font-[500] leading-[24px] text-[#0B203F]">
               Description
             </h3>
 
@@ -361,14 +361,14 @@ export default function ParentChangeDate({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Write here ..."
-              className="mt-[10px] min-h-[198px] w-full resize-none rounded-[26px] bg-white px-[24px] py-[22px] text-[16px] font-[400] leading-[24px] text-[#19162F] outline-none placeholder:text-[#AAA4A0]"
+              className="mt-[10px] min-h-[198px] w-full resize-none rounded-[26px] bg-white px-[24px] py-[22px] text-[16px] font-[400] leading-[24px] text-[#0B203F] outline-none placeholder:text-[#AAA4A0]"
             />
           </div>
 
           <button
             type="button"
             onClick={handleSubmit}
-            className="mt-[36px] inline-flex h-[56px] min-w-[244px] items-center justify-center rounded-full bg-[#A76B3C] px-[26px] text-[18px] font-[600] text-white"
+            className="mt-[36px] inline-flex h-[56px] min-w-[244px] items-center justify-center rounded-full bg-[#0B203F] px-[26px] text-[18px] font-[600] text-white"
           >
             Send Booking Request
           </button>

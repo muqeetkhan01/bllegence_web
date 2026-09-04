@@ -12,8 +12,8 @@ import { useLearningData } from "@/lib/useLearningData";
 
 const LoadingPanel = ({ message }) => (
   <div className="mt-5 rounded-[20px] bg-white px-6 py-10 text-center shadow-sm">
-    <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#F3E6DA] border-t-[#A76B3C]" />
-    <p className="text-[14px] font-semibold text-[#7C6A9A]">{message}</p>
+    <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#F3E6DA] border-t-[#0B203F]" />
+    <p className="text-[14px] font-semibold text-[#0B203F]">{message}</p>
   </div>
 );
 
@@ -23,10 +23,10 @@ const StatCard = ({ item }) => {
       <div className="flex h-[44px] w-[44px] items-center justify-center rounded-[12px] bg-white">
         <img src={item.icon} alt={item.label} className="h-[22px] w-[22px] object-contain" />
       </div>
-      <h3 className="mt-[28px] text-[27px] font-[500] leading-none text-[#A76B3C]">
+      <h3 className="mt-[28px] text-[27px] font-[500] leading-none text-[#0B203F]">
         {item.value}
       </h3>
-      <p className="mt-[8px] text-[14px] font-[400] leading-none text-[#2A2438]">
+      <p className="mt-[8px] text-[14px] font-[400] leading-none text-[#0B203F]">
         {item.label}
       </p>
     </div>
@@ -44,7 +44,7 @@ const LessonRow = ({ lesson, moduleId, index }) => {
           <img src="/icons/hand.png" alt="" className="h-[22px] w-[22px] object-contain" />
         </div>
         <div className="min-w-0">
-          <h3 className="truncate text-[18px] font-[500] leading-none text-[#1E1A2D]">
+          <h3 className="truncate text-[18px] font-[500] leading-none text-[#0B203F]">
             {lesson.title || `Lesson ${index + 1}`}
           </h3>
           <p className="mt-[10px] text-[14px] font-[400] leading-none text-[#A7A2AB]">
@@ -53,7 +53,7 @@ const LessonRow = ({ lesson, moduleId, index }) => {
         </div>
       </div>
 
-      <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full border border-[#B98A60]">
+      <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full border border-[#B58C56]">
         <img src="/icons/arrow-up-right.png" alt="" className="h-[14px] w-[14px] object-contain" />
       </span>
     </Link>
@@ -121,10 +121,10 @@ const ModulesDetailPage = () => {
         <main className="px-4 py-6 sm:px-6 lg:px-9 lg:py-8">
           <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div>
-              <p className="mt-3.5 text-base font-[500] leading-[22px] text-[#7C6A9A] sm:text-[18px]">
+              <p className="mt-3.5 text-base font-[500] leading-[22px] text-[#0B203F] sm:text-[18px]">
                 Good Morning {learning.greetingName}
               </p>
-              <h1 className="text-xl font-[600] leading-[30px] text-[#A46532] sm:text-[24px]">
+              <h1 className="text-xl font-[600] leading-[30px] text-[#0B203F] sm:text-[24px]">
                 {learning.gradeLabel || "Student"}
               </h1>
             </div>
@@ -168,8 +168,8 @@ const ModulesDetailPage = () => {
                 <div className="flex h-[96px] w-[96px] items-center justify-center overflow-hidden rounded-full bg-[#FBF4ED]">
                   <img src={module.coverImageUrl || "/icons/book.png"} alt="Module" className="h-full w-full object-cover" />
                 </div>
-                <h2 className="mt-[34px] text-center text-[24px] font-[400] leading-tight text-[#1E1A2D] sm:text-[28px]">
-                  <span className="font-semibold text-[#B27339]">
+                <h2 className="mt-[34px] text-center text-[24px] font-[400] leading-tight text-[#0B203F] sm:text-[28px]">
+                  <span className="font-semibold text-[#B58C56]">
                     {String(module.displayOrder || 1).padStart(2, "0")}.
                   </span>{" "}
                   {module.title}
@@ -194,7 +194,7 @@ const ModulesDetailPage = () => {
                 </section>
 
                 <section className="w-full">
-                  <h2 className="mb-[18px] text-[24px] font-semibold leading-none text-[#241F3D]">
+                  <h2 className="mb-[18px] text-[24px] font-semibold leading-none text-[#0B203F]">
                     All Lessons
                   </h2>
                   <div className="space-y-[14px]">
@@ -203,7 +203,7 @@ const ModulesDetailPage = () => {
                         <LessonRow key={lesson.id} lesson={lesson} moduleId={module.id} index={index} />
                       ))
                     ) : (
-                      <div className="rounded-[20px] bg-white px-[24px] py-[24px] text-[14px] font-semibold text-[#7C6A9A]">
+                      <div className="rounded-[20px] bg-white px-[24px] py-[24px] text-[14px] font-semibold text-[#0B203F]">
                         No lessons have been added to this module yet.
                       </div>
                     )}
@@ -217,24 +217,24 @@ const ModulesDetailPage = () => {
                             setQuizResult(null);
                             setActiveView("quiz");
                           }}
-                          className="flex min-h-[84px] w-full items-center justify-between rounded-[20px] border border-[#B98A60] bg-transparent px-[24px] py-[18px]"
+                          className="flex min-h-[84px] w-full items-center justify-between rounded-[20px] border border-[#B58C56] bg-transparent px-[24px] py-[18px]"
                         >
                           <span className="min-w-0 text-left">
-                            <span className="block truncate text-[20px] font-[500] leading-none text-[#B27339]">
+                            <span className="block truncate text-[20px] font-[500] leading-none text-[#B58C56]">
                               {quiz.title || `Quiz ${index + 1}`}
                             </span>
-                            <span className="mt-2 block text-[13px] font-[500] text-[#7C6A9A]">
+                            <span className="mt-2 block text-[13px] font-[500] text-[#0B203F]">
                               {quiz.questionCount || quiz.questions?.length || 0} questions
                               {quiz.passingScore ? ` - pass ${quiz.passingScore}%` : ""}
                             </span>
                           </span>
-                          <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full border border-[#B98A60]">
+                          <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full border border-[#B58C56]">
                             <img src="/icons/arrow-up-right.png" alt="" className="h-[14px] w-[14px] object-contain" />
                           </span>
                         </button>
                       ))
                     ) : (
-                      <div className="rounded-[20px] border border-[#B98A60] bg-transparent px-[24px] py-[24px] text-[14px] font-semibold text-[#7C6A9A]">
+                      <div className="rounded-[20px] border border-[#B58C56] bg-transparent px-[24px] py-[24px] text-[14px] font-semibold text-[#0B203F]">
                         No quizzes have been added to this module yet.
                       </div>
                     )}

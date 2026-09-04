@@ -14,12 +14,12 @@ export default function WellbeingShell({ title, subtitle, children }) {
           <Link
             href="/student-home"
             aria-label="Back to student home"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[#A76B3C] shadow-sm transition hover:-translate-x-0.5 hover:shadow-md"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[#0B203F] shadow-sm transition hover:-translate-x-0.5 hover:shadow-md"
           >
             <ArrowLeft size={21} />
           </Link>
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-xl font-extrabold text-[#19162F] sm:text-2xl">
+            <h1 className="truncate text-xl font-extrabold text-[#0B203F] sm:text-2xl">
               {title}
             </h1>
             {subtitle && (
